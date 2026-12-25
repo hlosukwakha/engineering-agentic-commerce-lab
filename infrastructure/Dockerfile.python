@@ -1,0 +1,19 @@
+# Engineering Agentic Commerce (EAC-2026) — Reference Python Service Image (ADR-002)
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app:/app/platform
+
+WORKDIR /app
+
+COPY infrastructure/requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir -r /app/requirements.txt
+
+COPY data/schemas /app/data/schemas
+COPY policies /app/policies
+COPY models /app/models
+COPY platform /app/platform
+
+EXPOSE 8000
+CMD ["uvicorn", "shared.app:create_fastapi_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]

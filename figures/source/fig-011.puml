@@ -1,0 +1,31 @@
+@startuml
+' FIG-011: Agentic Commerce Reference Architecture (ACRA) — C4 System Context
+' Style: Grayscale-safe, high-contrast print & EPUB 3 legible
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam rectangle {
+  RoundCorner 8
+}
+
+title FIG-011: Agentic Commerce Reference Architecture (ACRA) — System Context (C4 Level 1)
+
+actor "Consumer Principal\n(ACT-01: General, Vulnerable,\nMobile-First)" as Consumer
+rectangle "ACRA Core Ecosystem\n(Consumer Clients, Untrusted Agent Runtime,\nDeterministic Authority & Policy Enclave,\nADEF Dispute & OTel Control Plane)" as ACRA <<System>> #EEEEEE
+
+rectangle "Merchants & Marketplaces\n(ACT-02, ACT-03:\nGS1 PIM, Signed Offers, OMS, Inventory)" as Merchant <<External>>
+rectangle "PSPs, Payment Networks & Issuers\n(ACT-04, ACT-05, ACT-06:\nCard Tokens/3DS, Instant A2A/VRP/UPI,\nMobile Money)" as PSP <<External>>
+rectangle "Foundation Model Providers\n(ACT-08:\nSwappable Hosted/Local LLMs\n& Deterministic Offline Mocks)" as LLM <<External>>
+rectangle "Identity & Trust Providers\n(ACT-09:\nFIDO2/WebAuthn, OIDC, eIDAS 2.0,\nW3C VC / Visa TAP)" as IDP <<External>>
+rectangle "Fulfilment & Logistics\n(ACT-10:\nCarriers, 3PL, Proof-of-Delivery)" as Logistics <<External>>
+actor "Human Adjudicators,\nADR Bodies & Regulators\n(ACT-11)" as Regulator
+
+Consumer --> ACRA : Natural-language intent, signed DCM,\noffer_hash approvals, Kill-Switch, disputes
+ACRA --> IDP : WebAuthn SCA, OIDC/DPoP,\nmerchant/agent VC verification
+ACRA --> LLM : PII/PAN-redacted reasoning prompts\n(via M24 Redaction Gateway & M13 Adapter)
+ACRA <--> Merchant : Structured discovery (MCP/A2A/ACP/UCP),\nbounded negotiation, signed offers & orders
+ACRA <--> PSP : Surrogate tokenised payment initiation (M06),\nsettlement, refunds & reconciliation (camt.054)
+Logistics --> ACRA : Carrier milestones & verifiable PoD\n(ingested into ADEF)
+ACRA --> Regulator : Tamper-evident ADEF bundles (no private CoT),\nmandatory human adjudication & DORA audit logs
+
+@enduml

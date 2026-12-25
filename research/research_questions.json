@@ -1,0 +1,759 @@
+{
+  "central_research_question": "How can consumers, merchants, payment service providers and other commercial participants safely, efficiently and sustainably delegate commercial activities to autonomous AI agents while preserving human agency, legal accountability, financial integrity, privacy, fairness and operational resilience?",
+  "supporting_questions": [
+    {
+      "id": "RQ01",
+      "short_title": "Conventional commerce",
+      "question": "What are the architectural, economic, operational and human characteristics of existing electronic and mobile commerce ecosystems?",
+      "domains": [
+        "D01",
+        "D06"
+      ],
+      "methods": [
+        "Systematic review",
+        "Reference baseline modelling"
+      ],
+      "chapters": [
+        "CH01",
+        "CH02",
+        "CH03",
+        "CH04"
+      ],
+      "models": [
+        "M17",
+        "M18"
+      ],
+      "scenarios": [
+        "S01"
+      ],
+      "diagrams": [
+        "FIG-001",
+        "FIG-002",
+        "FIG-003",
+        "FIG-004"
+      ],
+      "labs": [
+        "LAB-01"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "RQ02",
+      "short_title": "Agentic opportunities",
+      "question": "Which existing commerce functions benefit from agentic AI, which require supervised automation, and which should remain deterministic?",
+      "domains": [
+        "D01",
+        "D04",
+        "D05"
+      ],
+      "methods": [
+        "Lifecycle opportunity assessment",
+        "Comparative ablation"
+      ],
+      "chapters": [
+        "CH04",
+        "CH05",
+        "CH16",
+        "CH17",
+        "CH18"
+      ],
+      "models": [
+        "M01",
+        "M02",
+        "M20"
+      ],
+      "scenarios": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "diagrams": [
+        "FIG-005",
+        "FIG-006",
+        "FIG-020"
+      ],
+      "labs": [
+        "LAB-02",
+        "LAB-08"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "RQ03",
+      "short_title": "Delegated authority",
+      "question": "How can natural-language consumer and organisational intent be translated into verifiable, revocable and enforceable commercial mandates?",
+      "domains": [
+        "D05",
+        "D07",
+        "D09"
+      ],
+      "methods": [
+        "Formal schema design",
+        "Policy-as-code verification",
+        "Property-based testing"
+      ],
+      "chapters": [
+        "CH09",
+        "CH10",
+        "CH13",
+        "CH19"
+      ],
+      "models": [
+        "M01",
+        "M04"
+      ],
+      "scenarios": [
+        "S04",
+        "S05",
+        "S06",
+        "S09",
+        "S17"
+      ],
+      "diagrams": [
+        "FIG-010",
+        "FIG-014",
+        "FIG-015",
+        "FIG-022"
+      ],
+      "labs": [
+        "LAB-05",
+        "LAB-09"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "RQ04",
+      "short_title": "Human oversight",
+      "question": "What levels of human involvement are appropriate for different commercial activities, transaction values, risk profiles and legal obligations?",
+      "domains": [
+        "D03",
+        "D09"
+      ],
+      "methods": [
+        "Human factors synthesis",
+        "Adaptive intervention modelling",
+        "Simulation evaluation"
+      ],
+      "chapters": [
+        "CH06",
+        "CH07",
+        "CH08",
+        "CH10",
+        "CH20"
+      ],
+      "models": [
+        "M05",
+        "M11"
+      ],
+      "scenarios": [
+        "S03",
+        "S08",
+        "S17",
+        "S24",
+        "S25"
+      ],
+      "diagrams": [
+        "FIG-007",
+        "FIG-008",
+        "FIG-009",
+        "FIG-023"
+      ],
+      "labs": [
+        "LAB-04",
+        "LAB-10"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "RQ05",
+      "short_title": "Transaction security",
+      "question": "How can agentic transactions be protected against unauthorised purchases, fraud, prompt injection, impersonation, compromised agents, manipulation and unintended consequences?",
+      "domains": [
+        "D07",
+        "D08"
+      ],
+      "methods": [
+        "Threat modelling",
+        "Adversarial testing",
+        "Invariant/state-machine verification"
+      ],
+      "chapters": [
+        "CH23",
+        "CH24",
+        "CH25",
+        "CH26",
+        "CH42"
+      ],
+      "models": [
+        "M03",
+        "M04",
+        "M07",
+        "M08"
+      ],
+      "scenarios": [
+        "S05",
+        "S06",
+        "S09",
+        "S10",
+        "S13",
+        "S14",
+        "S15"
+      ],
+      "diagrams": [
+        "FIG-027",
+        "FIG-028",
+        "FIG-029",
+        "FIG-030",
+        "FIG-031"
+      ],
+      "labs": [
+        "LAB-12",
+        "LAB-13",
+        "LAB-20"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "RQ06",
+      "short_title": "Payment interoperability",
+      "question": "How can agents interact with multiple payment systems without becoming dependent on a single payment rail, network, protocol or provider?",
+      "domains": [
+        "D06",
+        "D16"
+      ],
+      "methods": [
+        "Protocol comparative analysis",
+        "Adapter architecture",
+        "Multi-rail simulation"
+      ],
+      "chapters": [
+        "CH12",
+        "CH14",
+        "CH15",
+        "CH21",
+        "CH22"
+      ],
+      "models": [
+        "M06",
+        "M18"
+      ],
+      "scenarios": [
+        "S11",
+        "S12",
+        "S25",
+        "S29"
+      ],
+      "diagrams": [
+        "FIG-013",
+        "FIG-016",
+        "FIG-017",
+        "FIG-024",
+        "FIG-025"
+      ],
+      "labs": [
+        "LAB-06",
+        "LAB-11"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "RQ07",
+      "short_title": "Legal attribution",
+      "question": "How should commercial actions undertaken by agents be attributed to consumers, merchants, PSPs, agent providers and other participants?",
+      "domains": [
+        "D09",
+        "D12"
+      ],
+      "methods": [
+        "Comparative regulatory analysis",
+        "Regulatory-to-control traceability"
+      ],
+      "chapters": [
+        "CH29",
+        "CH30",
+        "CH31",
+        "CH32",
+        "CH33"
+      ],
+      "models": [
+        "M04",
+        "M14",
+        "M15"
+      ],
+      "scenarios": [
+        "S14",
+        "S20",
+        "S22",
+        "S27"
+      ],
+      "diagrams": [
+        "FIG-034",
+        "FIG-035",
+        "FIG-036"
+      ],
+      "labs": [
+        "LAB-15"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "RQ08",
+      "short_title": "Privacy",
+      "question": "How can agents deliver meaningful personalisation while minimising disclosure, retention and exploitation of personal information?",
+      "domains": [
+        "D10",
+        "D08"
+      ],
+      "methods": [
+        "Privacy-by-design architecture",
+        "Information-exposure modelling"
+      ],
+      "chapters": [
+        "CH27",
+        "CH28",
+        "CH31"
+      ],
+      "models": [
+        "M02",
+        "M24"
+      ],
+      "scenarios": [
+        "S02",
+        "S13",
+        "S22"
+      ],
+      "diagrams": [
+        "FIG-032",
+        "FIG-033"
+      ],
+      "labs": [
+        "LAB-14"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "RQ09",
+      "short_title": "Disputes",
+      "question": "How can agentic commerce disputes be investigated, classified and resolved fairly using reliable transaction and authorisation evidence?",
+      "domains": [
+        "D12",
+        "D09",
+        "D06"
+      ],
+      "methods": [
+        "Dispute taxonomy",
+        "ADEF evidence architecture",
+        "Simulated dispute workflows"
+      ],
+      "chapters": [
+        "CH34",
+        "CH35",
+        "CH36",
+        "CH37"
+      ],
+      "models": [
+        "M14",
+        "M15",
+        "M16"
+      ],
+      "scenarios": [
+        "S18",
+        "S19",
+        "S20",
+        "S21",
+        "S26",
+        "S27",
+        "S29"
+      ],
+      "diagrams": [
+        "FIG-037",
+        "FIG-038",
+        "FIG-039",
+        "FIG-040"
+      ],
+      "labs": [
+        "LAB-16",
+        "LAB-17"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "RQ10",
+      "short_title": "Consumer outcomes",
+      "question": "How does agentic commerce affect consumer satisfaction, trust, welfare, autonomy, cognitive workload and purchase regret?",
+      "domains": [
+        "D02",
+        "D03",
+        "D14"
+      ],
+      "methods": [
+        "Behavioural synthesis",
+        "Utility & calibration modelling",
+        "Scenario simulation"
+      ],
+      "chapters": [
+        "CH06",
+        "CH07",
+        "CH08",
+        "CH38",
+        "CH41"
+      ],
+      "models": [
+        "M05",
+        "M09",
+        "M11",
+        "M19"
+      ],
+      "scenarios": [
+        "S02",
+        "S03",
+        "S04",
+        "S08",
+        "S24",
+        "S28"
+      ],
+      "diagrams": [
+        "FIG-008",
+        "FIG-041",
+        "FIG-044"
+      ],
+      "labs": [
+        "LAB-04",
+        "LAB-18"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "RQ11",
+      "short_title": "Merchant outcomes",
+      "question": "How does agentic commerce affect merchant profitability, conversion, competition, customer acquisition costs, fraud exposure and operational efficiency?",
+      "domains": [
+        "D14",
+        "D01",
+        "D11"
+      ],
+      "methods": [
+        "Merchant economic modelling",
+        "Multi-agent simulation",
+        "Sensitivity analysis"
+      ],
+      "chapters": [
+        "CH17",
+        "CH18",
+        "CH39",
+        "CH41"
+      ],
+      "models": [
+        "M10",
+        "M17",
+        "M19",
+        "M21"
+      ],
+      "scenarios": [
+        "S07",
+        "S14",
+        "S27",
+        "S28"
+      ],
+      "diagrams": [
+        "FIG-042",
+        "FIG-044"
+      ],
+      "labs": [
+        "LAB-18",
+        "LAB-19"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "RQ12",
+      "short_title": "PSP outcomes",
+      "question": "How does agentic commerce affect payment success rates, fraud losses, transaction economics, compliance, dispute volume and operational resilience?",
+      "domains": [
+        "D06",
+        "D13",
+        "D14"
+      ],
+      "methods": [
+        "PSP unit economics modelling",
+        "Multi-rail failure simulation"
+      ],
+      "chapters": [
+        "CH21",
+        "CH22",
+        "CH40",
+        "CH41"
+      ],
+      "models": [
+        "M06",
+        "M07",
+        "M18",
+        "M19"
+      ],
+      "scenarios": [
+        "S10",
+        "S11",
+        "S12",
+        "S29"
+      ],
+      "diagrams": [
+        "FIG-024",
+        "FIG-043",
+        "FIG-044"
+      ],
+      "labs": [
+        "LAB-11",
+        "LAB-19"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "RQ13",
+      "short_title": "Bias and fairness",
+      "question": "How do model selection, training data, product presentation, commercial incentives and contextual information affect recommendations and purchasing outcomes?",
+      "domains": [
+        "D11",
+        "D02",
+        "D05"
+      ],
+      "methods": [
+        "Controlled headless/UI audit experiments",
+        "Fairness metrics & parity modelling"
+      ],
+      "chapters": [
+        "CH17",
+        "CH32",
+        "CH38",
+        "CH39"
+      ],
+      "models": [
+        "M02",
+        "M12",
+        "M21"
+      ],
+      "scenarios": [
+        "S23",
+        "S28"
+      ],
+      "diagrams": [
+        "FIG-021",
+        "FIG-036",
+        "FIG-045"
+      ],
+      "labs": [
+        "LAB-08",
+        "LAB-18"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "RQ14",
+      "short_title": "Model dependency",
+      "question": "How can organisations reduce dependency on particular models, vendors, orchestration frameworks and proprietary commerce ecosystems?",
+      "domains": [
+        "D04",
+        "D05",
+        "D16"
+      ],
+      "methods": [
+        "Adapter pattern architecture",
+        "Cross-model ablation & portability evaluation"
+      ],
+      "chapters": [
+        "CH11",
+        "CH12",
+        "CH15",
+        "CH44"
+      ],
+      "models": [
+        "M13"
+      ],
+      "scenarios": [
+        "S15",
+        "S16"
+      ],
+      "diagrams": [
+        "FIG-011",
+        "FIG-012",
+        "FIG-018",
+        "FIG-049"
+      ],
+      "labs": [
+        "LAB-07",
+        "LAB-21"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "RQ15",
+      "short_title": "Operational assurance",
+      "question": "How should agentic commerce systems be monitored, tested, operated, audited and recovered following failures?",
+      "domains": [
+        "D13",
+        "D08"
+      ],
+      "methods": [
+        "OpenTelemetry observability",
+        "Chaos/failure injection",
+        "SLI/SLO & runbook testing"
+      ],
+      "chapters": [
+        "CH42",
+        "CH43",
+        "CH44",
+        "CH45",
+        "CH46"
+      ],
+      "models": [
+        "M08"
+      ],
+      "scenarios": [
+        "S10",
+        "S11",
+        "S16",
+        "S29",
+        "S30"
+      ],
+      "diagrams": [
+        "FIG-046",
+        "FIG-047",
+        "FIG-048",
+        "FIG-049",
+        "FIG-050"
+      ],
+      "labs": [
+        "LAB-20",
+        "LAB-21",
+        "LAB-22"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "RQ16",
+      "short_title": "Adoption and migration",
+      "question": "How can conventional merchants, marketplaces, PSPs and financial institutions progressively adopt agentic capabilities without destabilising existing operations?",
+      "domains": [
+        "D17",
+        "D01"
+      ],
+      "methods": [
+        "ACMM maturity modelling",
+        "Phased migration roadmaps",
+        "Case architecture"
+      ],
+      "chapters": [
+        "CH47",
+        "CH48",
+        "CH49",
+        "CH50"
+      ],
+      "models": [
+        "M20"
+      ],
+      "scenarios": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S30"
+      ],
+      "diagrams": [
+        "FIG-051",
+        "FIG-052",
+        "FIG-053",
+        "FIG-054",
+        "FIG-055",
+        "FIG-056"
+      ],
+      "labs": [
+        "LAB-23",
+        "LAB-24"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "RQ17",
+      "short_title": "Commercial economics",
+      "question": "How will autonomous consumer agents, merchant agents and intermediary agents affect competition, pricing, negotiation, market concentration and economic value distribution?",
+      "domains": [
+        "D14",
+        "D11",
+        "D02"
+      ],
+      "methods": [
+        "Game theory",
+        "Constrained multi-objective optimisation",
+        "Agent-based market simulation"
+      ],
+      "chapters": [
+        "CH18",
+        "CH38",
+        "CH39",
+        "CH40",
+        "CH41"
+      ],
+      "models": [
+        "M10",
+        "M17",
+        "M18",
+        "M19"
+      ],
+      "scenarios": [
+        "S07",
+        "S28"
+      ],
+      "diagrams": [
+        "FIG-041",
+        "FIG-042",
+        "FIG-043",
+        "FIG-044",
+        "FIG-045"
+      ],
+      "labs": [
+        "LAB-19"
+      ],
+      "status": "OPEN"
+    },
+    {
+      "id": "RQ18",
+      "short_title": "Accessibility and inclusion",
+      "question": "How can agentic commerce improve or undermine access for consumers with disabilities, limited digital literacy, language barriers or limited access to financial services?",
+      "domains": [
+        "D15",
+        "D03",
+        "D09"
+      ],
+      "methods": [
+        "Inclusive design analysis",
+        "Comparative emerging-market study",
+        "Vulnerability modelling"
+      ],
+      "chapters": [
+        "CH03",
+        "CH08",
+        "CH33",
+        "CH48",
+        "CH50"
+      ],
+      "models": [
+        "M05",
+        "M23"
+      ],
+      "scenarios": [
+        "S22",
+        "S24",
+        "S25"
+      ],
+      "diagrams": [
+        "FIG-009",
+        "FIG-053"
+      ],
+      "labs": [
+        "LAB-04",
+        "LAB-23"
+      ],
+      "status": "OPEN"
+    }
+  ]
+}

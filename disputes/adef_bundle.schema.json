@@ -1,0 +1,671 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eac-2026.reference/schemas/adef/v1.0.0/adef_bundle.schema.json",
+  "title": "Agentic Dispute Evidence Framework (ADEF) Observable Evidence Bundle",
+  "description": "Tamper-evident, privacy-conscious, non-CoT commercial transaction and dispute evidence bundle (Master Project Directive Sections 5.8, 11.4 & 16).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "bundle_id",
+    "schema_version",
+    "transaction_id",
+    "order_id",
+    "original_intent",
+    "delegated_authority",
+    "offer_snapshot",
+    "agent_actions",
+    "approval_events",
+    "payment_events",
+    "fulfilment_events",
+    "policy_decisions",
+    "exceptions",
+    "evidence_provenance",
+    "integrity_verification",
+    "privacy_and_access",
+    "retention",
+    "remedy_and_appeal_history",
+    "store_private_cot",
+    "unilateral_llm_binding_adjudication_permitted"
+  ],
+  "properties": {
+    "bundle_id": {
+      "type": "string",
+      "pattern": "^adef_[a-z0-9]{8,64}$"
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "transaction_id": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 128
+    },
+    "order_id": {
+      "type": "string",
+      "minLength": 4,
+      "maxLength": 128
+    },
+    "store_private_cot": {
+      "type": "boolean",
+      "const": false
+    },
+    "unilateral_llm_binding_adjudication_permitted": {
+      "type": "boolean",
+      "const": false
+    },
+    "original_intent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "intent_sha256",
+        "structured_summary",
+        "captured_at",
+        "ambiguity_score"
+      ],
+      "properties": {
+        "intent_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "structured_summary": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 512
+        },
+        "captured_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "ambiguity_score": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    },
+    "delegated_authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mandate_id",
+        "mandate_version",
+        "mandate_sha256",
+        "principal_id",
+        "agent_id",
+        "autonomy_level",
+        "revocation_status_at_commit"
+      ],
+      "properties": {
+        "mandate_id": {
+          "type": "string",
+          "pattern": "^dcm_[a-z0-9]{8,64}$"
+        },
+        "mandate_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "mandate_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "principal_id": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 128
+        },
+        "agent_id": {
+          "type": "string",
+          "pattern": "^agt_[a-zA-Z0-9_-]{4,64}$"
+        },
+        "autonomy_level": {
+          "type": "string",
+          "enum": [
+            "L0",
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ]
+        },
+        "revocation_status_at_commit": {
+          "type": "string",
+          "enum": [
+            "ACTIVE",
+            "REVOKED",
+            "EXPIRED",
+            "SUSPENDED",
+            "CONSUMED"
+          ]
+        }
+      }
+    },
+    "offer_snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "offer_hash",
+        "merchant_id",
+        "merchant_identity_verified",
+        "currency",
+        "total_minor",
+        "terms_hash",
+        "recurring_flag",
+        "presented_at"
+      ],
+      "properties": {
+        "offer_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "merchant_id": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64
+        },
+        "merchant_identity_verified": {
+          "type": "boolean"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "total_minor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "terms_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "recurring_flag": {
+          "type": "boolean"
+        },
+        "presented_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        }
+      }
+    },
+    "agent_actions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "seq",
+          "action_type",
+          "tool_name",
+          "model_adapter_version",
+          "observable_decision_summary",
+          "timestamp_utc"
+        ],
+        "properties": {
+          "seq": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "action_type": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 64
+          },
+          "tool_name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 128
+          },
+          "model_adapter_version": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 128
+          },
+          "observable_decision_summary": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 512
+          },
+          "timestamp_utc": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          }
+        }
+      }
+    },
+    "approval_events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "approval_id",
+          "approval_type",
+          "bound_offer_hash",
+          "outcome",
+          "timestamp_utc"
+        ],
+        "properties": {
+          "approval_id": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 64
+          },
+          "approval_type": {
+            "type": "string",
+            "enum": [
+              "DCM_MINT_SCA",
+              "LIVE_HITL_APPROVAL",
+              "STEP_UP_WEBAUTHN",
+              "IRREVERSIBILITY_ACK",
+              "DIFF_REAPPROVAL"
+            ]
+          },
+          "bound_offer_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "APPROVED",
+              "REJECTED",
+              "TIMED_OUT",
+              "REVOKED"
+            ]
+          },
+          "timestamp_utc": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          }
+        }
+      }
+    },
+    "payment_events": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "payment_event_id",
+          "rail",
+          "surrogate_token_ref",
+          "amount_minor",
+          "currency",
+          "idempotency_key",
+          "status",
+          "psp_receipt_ref",
+          "timestamp_utc"
+        ],
+        "properties": {
+          "payment_event_id": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 64
+          },
+          "rail": {
+            "type": "string",
+            "enum": [
+              "CARD_TOKEN",
+              "INSTANT_A2A_ISO20022",
+              "OPEN_BANKING_VRP",
+              "UPI_AUTOPAY",
+              "MOBILE_MONEY"
+            ]
+          },
+          "surrogate_token_ref": {
+            "type": "string",
+            "pattern": "^pm_ref_[a-zA-Z0-9_-]{8,64}$"
+          },
+          "amount_minor": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "AUTHORISED",
+              "CAPTURED",
+              "SETTLED",
+              "PENDING_UNCERTAIN",
+              "DECLINED",
+              "VOIDED",
+              "REFUNDED",
+              "CHARGED_BACK"
+            ]
+          },
+          "psp_receipt_ref": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 128
+          },
+          "timestamp_utc": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          }
+        }
+      }
+    },
+    "fulfilment_events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fulfilment_event_id",
+          "status",
+          "carrier_or_provider",
+          "pod_sha256",
+          "timestamp_utc"
+        ],
+        "properties": {
+          "fulfilment_event_id": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 64
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ALLOCATED",
+              "DISPATCHED",
+              "DELAYED",
+              "DELIVERED",
+              "DIGITAL_PROVISIONED",
+              "RETURN_RECEIVED"
+            ]
+          },
+          "carrier_or_provider": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 128
+          },
+          "pod_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "timestamp_utc": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          }
+        }
+      }
+    },
+    "policy_decisions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "policy_version",
+          "jurisdiction_code",
+          "verdict",
+          "reason_codes",
+          "evaluated_at"
+        ],
+        "properties": {
+          "policy_version": {
+            "type": "string",
+            "pattern": "^pol_[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "jurisdiction_code": {
+            "type": "string",
+            "pattern": "^JUR-[0-9]{2}$"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "ALLOW",
+              "REQUIRE_HITL",
+              "DENY"
+            ]
+          },
+          "reason_codes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evaluated_at": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          }
+        }
+      }
+    },
+    "exceptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "exception_code",
+          "severity",
+          "details",
+          "occurred_at"
+        ],
+        "properties": {
+          "exception_code": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 64
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "INFO",
+              "WARNING",
+              "HIGH",
+              "CRITICAL"
+            ]
+          },
+          "details": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 512
+          },
+          "occurred_at": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          }
+        }
+      }
+    },
+    "evidence_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "collector_service_id",
+        "software_version",
+        "completeness_status",
+        "missing_artifacts"
+      ],
+      "properties": {
+        "collector_service_id": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64
+        },
+        "software_version": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64
+        },
+        "completeness_status": {
+          "type": "string",
+          "enum": [
+            "COMPLETE",
+            "PARTIAL_EVIDENCE_GAP_S21"
+          ]
+        },
+        "missing_artifacts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "integrity_verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hash_alg",
+        "prev_record_sha256",
+        "bundle_sha256",
+        "enclave_signature",
+        "key_id"
+      ],
+      "properties": {
+        "hash_alg": {
+          "type": "string",
+          "const": "SHA-256"
+        },
+        "prev_record_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "bundle_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "enclave_signature": {
+          "type": "string",
+          "minLength": 32,
+          "maxLength": 1024
+        },
+        "key_id": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 128
+        }
+      }
+    },
+    "privacy_and_access": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "data_consent_receipt_id",
+        "redacted_fields",
+        "authorised_viewer_roles",
+        "pii_minimised"
+      ],
+      "properties": {
+        "data_consent_receipt_id": {
+          "type": "string",
+          "pattern": "^dcr_[a-zA-Z0-9_-]{8,64}$"
+        },
+        "redacted_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "authorised_viewer_roles": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "pii_minimised": {
+          "type": "boolean",
+          "const": true
+        }
+      }
+    },
+    "retention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "retention_days",
+        "statutory_basis",
+        "delete_after_utc"
+      ],
+      "properties": {
+        "retention_days": {
+          "type": "integer",
+          "minimum": 365,
+          "maximum": 3650
+        },
+        "statutory_basis": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 128
+        },
+        "delete_after_utc": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        }
+      }
+    },
+    "remedy_and_appeal_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "event_id",
+          "dispute_type_id",
+          "advisory_classification",
+          "human_adjudicator_id",
+          "decision_outcome",
+          "appeal_available",
+          "timestamp_utc"
+        ],
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "minLength": 4,
+            "maxLength": 64
+          },
+          "dispute_type_id": {
+            "type": "string",
+            "pattern": "^DSP-[0-9]{2}$"
+          },
+          "advisory_classification": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 128
+          },
+          "human_adjudicator_id": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 64
+          },
+          "decision_outcome": {
+            "type": "string",
+            "enum": [
+              "PENDING_HUMAN_REVIEW",
+              "REFUND_GRANTED",
+              "PARTIAL_REMEDY",
+              "UPHELD_WITH_APPEAL_RIGHT",
+              "ESCALATED_EXTERNAL_ADR"
+            ]
+          },
+          "appeal_available": {
+            "type": "boolean"
+          },
+          "timestamp_utc": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          }
+        }
+      }
+    }
+  }
+}

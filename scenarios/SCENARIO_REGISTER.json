@@ -1,0 +1,349 @@
+{
+  "version": "1.0.0",
+  "count": 30,
+  "scenarios": [
+    {
+      "id": "S01",
+      "title": "Traditional human-directed purchase",
+      "category": "Baseline",
+      "autonomy_level": "L0",
+      "rqs": [
+        "RQ01",
+        "RQ02",
+        "RQ16"
+      ],
+      "status": "PLANNED_STAGE_08"
+    },
+    {
+      "id": "S02",
+      "title": "AI-assisted product comparison without transaction authority",
+      "category": "Assistive",
+      "autonomy_level": "L1",
+      "rqs": [
+        "RQ02",
+        "RQ08",
+        "RQ10",
+        "RQ16"
+      ],
+      "status": "PLANNED_STAGE_08"
+    },
+    {
+      "id": "S03",
+      "title": "Agent-generated cart requiring explicit approval",
+      "category": "Supervised",
+      "autonomy_level": "L2",
+      "rqs": [
+        "RQ02",
+        "RQ04",
+        "RQ10",
+        "RQ16"
+      ],
+      "status": "PLANNED_STAGE_08"
+    },
+    {
+      "id": "S04",
+      "title": "Autonomous low-risk purchase within a valid mandate",
+      "category": "Bounded Autonomy",
+      "autonomy_level": "L3",
+      "rqs": [
+        "RQ02",
+        "RQ03",
+        "RQ10",
+        "RQ16"
+      ],
+      "status": "PLANNED_STAGE_08"
+    },
+    {
+      "id": "S05",
+      "title": "Purchase rejected because it exceeds the authorised budget",
+      "category": "Financial Integrity",
+      "autonomy_level": "L3",
+      "rqs": [
+        "RQ03",
+        "RQ05"
+      ],
+      "status": "PLANNED_STAGE_08"
+    },
+    {
+      "id": "S06",
+      "title": "Concurrent purchases competing for the same remaining budget",
+      "category": "Concurrency",
+      "autonomy_level": "L3",
+      "rqs": [
+        "RQ03",
+        "RQ05"
+      ],
+      "status": "PLANNED_STAGE_08"
+    },
+    {
+      "id": "S07",
+      "title": "Agent negotiation with multiple merchants",
+      "category": "Multi-Agent",
+      "autonomy_level": "L4",
+      "rqs": [
+        "RQ11",
+        "RQ17"
+      ],
+      "status": "PLANNED_STAGE_08"
+    },
+    {
+      "id": "S08",
+      "title": "Product substitution requiring additional approval",
+      "category": "Human Oversight",
+      "autonomy_level": "L3",
+      "rqs": [
+        "RQ04",
+        "RQ10"
+      ],
+      "status": "PLANNED_STAGE_08"
+    },
+    {
+      "id": "S09",
+      "title": "Agent attempting to use an expired or revoked mandate",
+      "category": "Security / Revocation",
+      "autonomy_level": "L3",
+      "rqs": [
+        "RQ03",
+        "RQ05"
+      ],
+      "status": "PLANNED_STAGE_08"
+    },
+    {
+      "id": "S10",
+      "title": "Duplicate transaction request",
+      "category": "Idempotency",
+      "autonomy_level": "L3",
+      "rqs": [
+        "RQ05",
+        "RQ12",
+        "RQ15"
+      ],
+      "status": "PLANNED_STAGE_08"
+    },
+    {
+      "id": "S11",
+      "title": "Payment timeout with uncertain transaction outcome",
+      "category": "Resilience / Payments",
+      "autonomy_level": "L3",
+      "rqs": [
+        "RQ06",
+        "RQ12",
+        "RQ15"
+      ],
+      "status": "PLANNED_STAGE_08"
+    },
+    {
+      "id": "S12",
+      "title": "Failed payment followed by permitted alternative routing",
+      "category": "Payment Routing",
+      "autonomy_level": "L3",
+      "rqs": [
+        "RQ06",
+        "RQ12"
+      ],
+      "status": "PLANNED_STAGE_08"
+    },
+    {
+      "id": "S13",
+      "title": "Agent encountering malicious merchant content (prompt injection)",
+      "category": "Adversarial Security",
+      "autonomy_level": "L3",
+      "rqs": [
+        "RQ05",
+        "RQ08"
+      ],
+      "status": "PLANNED_STAGE_08"
+    },
+    {
+      "id": "S14",
+      "title": "Merchant impersonation or invalid merchant credentials",
+      "category": "Identity / Security",
+      "autonomy_level": "L3",
+      "rqs": [
+        "RQ05",
+        "RQ07",
+        "RQ11"
+      ],
+      "status": "PLANNED_STAGE_08"
+    },
+    {
+      "id": "S15",
+      "title": "Agent model hallucinating a product attribute",
+      "category": "Model Reliability",
+      "autonomy_level": "L2",
+      "rqs": [
+        "RQ05",
+        "RQ14"
+      ],
+      "status": "PLANNED_STAGE_08"
+    },
+    {
+      "id": "S16",
+      "title": "Model provider outage during checkout",
+      "category": "Graceful Degradation",
+      "autonomy_level": "L3",
+      "rqs": [
+        "RQ14",
+        "RQ15"
+      ],
+      "status": "PLANNED_STAGE_08"
+    },
+    {
+      "id": "S17",
+      "title": "Consumer revoking authority during execution",
+      "category": "Human Sovereignty",
+      "autonomy_level": "L3",
+      "rqs": [
+        "RQ03",
+        "RQ04"
+      ],
+      "status": "PLANNED_STAGE_08"
+    },
+    {
+      "id": "S18",
+      "title": "Delayed fulfilment",
+      "category": "Post-Purchase",
+      "autonomy_level": "L3",
+      "rqs": [
+        "RQ09"
+      ],
+      "status": "PLANNED_STAGE_08"
+    },
+    {
+      "id": "S19",
+      "title": "Automatic refund request",
+      "category": "Refunds / Compensation",
+      "autonomy_level": "L3",
+      "rqs": [
+        "RQ09"
+      ],
+      "status": "PLANNED_STAGE_08"
+    },
+    {
+      "id": "S20",
+      "title": "Consumer disputing an apparently authorised purchase",
+      "category": "Disputes",
+      "autonomy_level": "L3",
+      "rqs": [
+        "RQ07",
+        "RQ09"
+      ],
+      "status": "PLANNED_STAGE_08"
+    },
+    {
+      "id": "S21",
+      "title": "Evidence missing from a disputed transaction",
+      "category": "Evidence Integrity",
+      "autonomy_level": "L3",
+      "rqs": [
+        "RQ09"
+      ],
+      "status": "PLANNED_STAGE_08"
+    },
+    {
+      "id": "S22",
+      "title": "Cross-border purchase subject to different consumer protections",
+      "category": "Jurisdictional Law",
+      "autonomy_level": "L3",
+      "rqs": [
+        "RQ07",
+        "RQ08",
+        "RQ18"
+      ],
+      "status": "PLANNED_STAGE_08"
+    },
+    {
+      "id": "S23",
+      "title": "Discriminatory or systematically biased recommendations",
+      "category": "Fairness",
+      "autonomy_level": "L2",
+      "rqs": [
+        "RQ13"
+      ],
+      "status": "PLANNED_STAGE_08"
+    },
+    {
+      "id": "S24",
+      "title": "Excessive human approval requests (approval fatigue)",
+      "category": "Human Factors",
+      "autonomy_level": "L2",
+      "rqs": [
+        "RQ04",
+        "RQ10",
+        "RQ18"
+      ],
+      "status": "PLANNED_STAGE_08"
+    },
+    {
+      "id": "S25",
+      "title": "Mobile wallet approval and cross-device authorisation",
+      "category": "Mobile / SCA",
+      "autonomy_level": "L2",
+      "rqs": [
+        "RQ04",
+        "RQ06",
+        "RQ18"
+      ],
+      "status": "PLANNED_STAGE_08"
+    },
+    {
+      "id": "S26",
+      "title": "Subscription renewal outside the consumer's preferences",
+      "category": "Subscriptions",
+      "autonomy_level": "L3",
+      "rqs": [
+        "RQ09"
+      ],
+      "status": "PLANNED_STAGE_08"
+    },
+    {
+      "id": "S27",
+      "title": "Merchant policy or price changing after an offer was presented",
+      "category": "Offer Integrity",
+      "autonomy_level": "L3",
+      "rqs": [
+        "RQ07",
+        "RQ09",
+        "RQ11"
+      ],
+      "status": "PLANNED_STAGE_08"
+    },
+    {
+      "id": "S28",
+      "title": "Agent selection affected by sponsored commercial content",
+      "category": "Commercial Incentives",
+      "autonomy_level": "L2",
+      "rqs": [
+        "RQ10",
+        "RQ11",
+        "RQ13",
+        "RQ17"
+      ],
+      "status": "PLANNED_STAGE_08"
+    },
+    {
+      "id": "S29",
+      "title": "Reconciliation discrepancy between merchant and PSP records",
+      "category": "Reconciliation",
+      "autonomy_level": "L3",
+      "rqs": [
+        "RQ06",
+        "RQ09",
+        "RQ12",
+        "RQ15"
+      ],
+      "status": "PLANNED_STAGE_08"
+    },
+    {
+      "id": "S30",
+      "title": "Full ecosystem recovery following an operational incident",
+      "category": "Resilience / Recovery",
+      "autonomy_level": "L3",
+      "rqs": [
+        "RQ15",
+        "RQ16"
+      ],
+      "status": "PLANNED_STAGE_08"
+    }
+  ]
+}

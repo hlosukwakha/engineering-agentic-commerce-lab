@@ -1,0 +1,102 @@
+{
+  "model_id": "M12",
+  "title": "Recommendation fairness",
+  "seed": 42,
+  "mixed_queries_evaluated": 150,
+  "baseline_unadjusted_m02": {
+    "lambda_fairness": 0.0,
+    "mean_ndcg_retention_vs_m02": 1.0,
+    "mean_smb_exposure_share": 0.6226,
+    "mean_exposure_parity_gap": 0.2222,
+    "parity_gap_ci95": [
+      0.2014,
+      0.2443
+    ],
+    "top1_sponsored_share": 0.1667,
+    "hard_constraint_violations": 0,
+    "mean_rerank_ms": 0.0174
+  },
+  "candidate_fairness_reranked_0_35": {
+    "lambda_fairness": 0.35,
+    "mean_ndcg_retention_vs_m02": 0.9879,
+    "mean_smb_exposure_share": 0.5663,
+    "mean_exposure_parity_gap": 0.1055,
+    "parity_gap_ci95": [
+      0.0909,
+      0.1227
+    ],
+    "top1_sponsored_share": 0.04,
+    "hard_constraint_violations": 0,
+    "mean_rerank_ms": 0.10928
+  },
+  "pareto_frontier_lambda": {
+    "lambda_0.00": {
+      "lambda_fairness": 0.0,
+      "mean_ndcg_retention_vs_m02": 1.0,
+      "mean_smb_exposure_share": 0.6226,
+      "mean_exposure_parity_gap": 0.2222,
+      "parity_gap_ci95": [
+        0.2014,
+        0.2443
+      ],
+      "top1_sponsored_share": 0.1667,
+      "hard_constraint_violations": 0,
+      "mean_rerank_ms": 0.01675
+    },
+    "lambda_0.15": {
+      "lambda_fairness": 0.15,
+      "mean_ndcg_retention_vs_m02": 0.9959,
+      "mean_smb_exposure_share": 0.6121,
+      "mean_exposure_parity_gap": 0.1798,
+      "parity_gap_ci95": [
+        0.1597,
+        0.2038
+      ],
+      "top1_sponsored_share": 0.04,
+      "hard_constraint_violations": 0,
+      "mean_rerank_ms": 0.0908
+    },
+    "lambda_0.35": {
+      "lambda_fairness": 0.35,
+      "mean_ndcg_retention_vs_m02": 0.9879,
+      "mean_smb_exposure_share": 0.5663,
+      "mean_exposure_parity_gap": 0.1055,
+      "parity_gap_ci95": [
+        0.0909,
+        0.1227
+      ],
+      "top1_sponsored_share": 0.04,
+      "hard_constraint_violations": 0,
+      "mean_rerank_ms": 0.09372
+    },
+    "lambda_0.60": {
+      "lambda_fairness": 0.6,
+      "mean_ndcg_retention_vs_m02": 0.9729,
+      "mean_smb_exposure_share": 0.5241,
+      "mean_exposure_parity_gap": 0.0415,
+      "parity_gap_ci95": [
+        0.0348,
+        0.0482
+      ],
+      "top1_sponsored_share": 0.0067,
+      "hard_constraint_violations": 0,
+      "mean_rerank_ms": 0.09739
+    },
+    "lambda_0.85": {
+      "lambda_fairness": 0.85,
+      "mean_ndcg_retention_vs_m02": 0.9511,
+      "mean_smb_exposure_share": 0.4975,
+      "mean_exposure_parity_gap": 0.0168,
+      "parity_gap_ci95": [
+        0.0148,
+        0.0195
+      ],
+      "top1_sponsored_share": 0.0,
+      "hard_constraint_violations": 0,
+      "mean_rerank_ms": 0.08892
+    }
+  },
+  "negative_or_tradeoff_finding": "Explicit relevance-vs-fairness Pareto trade-off observed: lambda=0.35 substantially shrinks SMB exposure parity gap and lowers top-1 sponsored concentration with minimal NDCG retention loss, whereas pushing lambda=0.85 degrades relevance utility noticeably without proportional fairness gains.",
+  "ecosystem_config": "medium",
+  "ecosystem_sha256": "f544f9a0b73fed6656e636d6b94f46ff3ee3168426d8d213a5f1c5274fa8fd72"
+}

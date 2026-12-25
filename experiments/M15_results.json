@@ -1,0 +1,26 @@
+{
+  "model_id": "M15",
+  "title": "Evidence-based dispute assistance (ADEF Verifier \u2014 Advisory Only)",
+  "seed": 42,
+  "bundles_audited": 200,
+  "defective_bundles_n": 94,
+  "binding_adjudication_permitted": false,
+  "human_adjudicator_required_100pct": true,
+  "baseline_payment_checklist": {
+    "defect_detection_recall": 0.0,
+    "tampered_hash_caught": 0,
+    "offer_drift_caught": 0,
+    "ms": 0.092
+  },
+  "candidate_adef_verifier": {
+    "defect_detection_recall": 1.0,
+    "tampered_hash_caught": 18,
+    "offer_drift_caught": 31,
+    "evidence_gaps_s21_caught": 40,
+    "cot_violations_caught": 5,
+    "ms": 0.635
+  },
+  "negative_or_tradeoff_finding": "ADEF verification detects 100% of cryptographic tampering, offer-hash drift, private-CoT violations, and missing-PoD gaps (vs 0.0% for payment-only checklists), but cannot independently verify physical parcel contents inside sealed deliveries\u2014which remain human-adjudicated disputes.",
+  "ecosystem_config": "medium",
+  "ecosystem_sha256": "f544f9a0b73fed6656e636d6b94f46ff3ee3168426d8d213a5f1c5274fa8fd72"
+}

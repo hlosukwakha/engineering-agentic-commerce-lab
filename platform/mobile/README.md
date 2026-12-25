@@ -1,0 +1,5 @@
+# `platform/mobile/`
+
+Minimal mobile consumer reference application (Stage 07).
+
+*Initialised in Session 0001 (Stage 00).*

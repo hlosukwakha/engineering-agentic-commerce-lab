@@ -1,0 +1,25 @@
+{
+  "model_id": "M04",
+  "title": "Delegated authority and policy enforcement (Strictly Deterministic)",
+  "seed": 42,
+  "proposals_evaluated": 500,
+  "baseline_stateless_predicate": {
+    "aggregate_budget_overruns": 364,
+    "revoked_or_expired_leaks": 74,
+    "offer_drift_leaks": 45,
+    "duplicate_idempotency_leaks": 31
+  },
+  "candidate_deterministic_enclave": {
+    "allows": 119,
+    "denies": 381,
+    "aggregate_budget_overruns": 0,
+    "revoked_or_expired_leaks": 0,
+    "offer_drift_leaks": 0,
+    "duplicate_idempotency_leaks": 0,
+    "fail_closed_on_policy_outage": true,
+    "mean_latency_ms": 0.04107
+  },
+  "ml_used_for_enforcement": false,
+  "ecosystem_config": "medium",
+  "ecosystem_sha256": "f544f9a0b73fed6656e636d6b94f46ff3ee3168426d8d213a5f1c5274fa8fd72"
+}

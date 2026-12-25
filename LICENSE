@@ -1,0 +1,10 @@
+# Engineering Agentic Commerce: licensing notice
+
+Author: Mpumelelo Ndlovu.
+
+- Companion source code and infrastructure: Apache License 2.0 (see LICENSE-APACHE-2.0.txt).
+- Synthetic datasets, schemas, technical specifications, research documentation, and vector diagrams: Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/).
+- Book manuscript: all rights reserved; it is not included in this repository.
+- The book-excerpts directory (book-examples/) contains implementation listings separated from the manuscript at the author's request. Treat these examples as educational companion source excerpts; confirm their public licensing with the author before release.
+
+Third-party dependencies have their own licensing terms. This repository contains simulated adapters and is not certified for live payment use.

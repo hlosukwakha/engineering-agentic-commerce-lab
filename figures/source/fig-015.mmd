@@ -1,0 +1,26 @@
+%% FIG-015: DCM Lifecycle State Machine
+%% Grayscale-safe editable Mermaid state diagram
+stateDiagram-v2
+    [*] --> DRAFT : Principal drafts intent (M01)
+    DRAFT --> ACTIVE : WebAuthn/SCA signed & schema/policy valid
+    DRAFT --> REVOKED : Principal cancels draft
+
+    state ACTIVE {
+        [*] --> IDLE
+        IDLE --> BUDGET_RESERVED : Atomic SERIALIZABLE lock (ACRA-C06)
+        BUDGET_RESERVED --> COMMITTED_STEP : Payment settled & ADEF sealed
+        BUDGET_RESERVED --> IDLE : Declined / Aborted / TTL expired (release lock)
+        COMMITTED_STEP --> IDLE : Remaining budget > 0 & recurring/multi-use
+    }
+
+    ACTIVE --> SUSPENDED : Principal pause OR M08 anomaly auto-suspend (AIF-09)
+    SUSPENDED --> ACTIVE : Explicit principal manual resume (post-review)
+    SUSPENDED --> REVOKED : Principal permanent kill-switch
+
+    ACTIVE --> REVOKED : Principal instant kill-switch (S09, S17)
+    ACTIVE --> EXPIRED : current_utc >= valid_until (S09)
+    ACTIVE --> CONSUMED : Single-use committed OR remaining_aggregate == 0
+
+    REVOKED --> [*] : Terminal (all future & uncommitted proposals fail-closed)
+    EXPIRED --> [*] : Terminal (all future proposals fail-closed)
+    CONSUMED --> [*] : Terminal (remedy_authority persists if independently scoped)

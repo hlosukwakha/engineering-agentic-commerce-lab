@@ -1,0 +1,57 @@
+# Human Factors and Meaningful Human Control Framework (Stage 03  -  Section 10)
+
+**Programme:** Engineering Agentic Commerce (`EAC-2026`) | **Stage:** `Stage 03` (Session `0009`) | **Date:** `2026-12-24`  
+**Machine-Readable Trigger Specification:** `research/human_factors/adaptive_intervention_matrix.csv` (`11` adaptive intervention factors `AIF-01`–`AIF-11`)  
+**Primary Literature Anchors:** `Parasuraman, Sheridan, & Wickens (2000)`, `Lee & See (2004)`, `Parasuraman & Manzey (2010)`, `Dietvorst et al. (2015)`, `Logg et al. (2019)`, `Shneiderman (2020)`, `Ahmad Husairi & Rossi (2024)`, `Frank & Otterbring (2024)`, `Balaskas (2026)`, `Balaskas et al. (2026)`, `You et al. (2026)`, `Singapore IMDA Agentic MGF v1.5 (2026)`.
+
+---
+
+## 1. Theoretical Foundation: Rejecting the Zero-Sum Autonomy Myth
+Following **Shneiderman's (2020) Two-Dimensional Human-Centered AI (HCAI) framework** (`EV-0022`), high automation and high human control are independent engineering axes rather than opposing ends of a single slider. Increasing agentic execution from `L0` to `L4` MUST NOT erode **Human Sovereignty (`Principle 5.1`)**. Instead, every escalation in agentic capability must be paired with stronger deterministic boundaries (`Principle 5.2`) and richer supervisory scaffolding (`Balaskas, 2026`, `EV-0002`).
+
+### 1.1 Oversight Regimes Mapped to EAC Autonomy Levels (`L0`–`L4`)
+| Regime | Operational Definition | EAC Autonomy Levels | Primary Commerce Role | Mandatory Technical Scaffolding |
+| :--- | :--- | :---: | :--- | :--- |
+| **Human-in-the-Loop (HITL)** | Human must review and explicitly approve before a consequential state transition executes. | `L1`–`L2` (and triggered `L3`/`L4` escalations) | Default for novel merchants, high value, hedonic/subjective goods, substitutions, irreversible rails, and statutory gates. | Complete cryptographically bound offer snapshot (`offer_hash`), plain-language diff/rationale, WCAG 2.2 AA controls, zero dark patterns. |
+| **Human-on-the-Loop (HOTL)** | Agent executes autonomously within a pre-authorised **Delegated Commerce Mandate (DCM)** while human monitors telemetry and can intervene, undo, or suspend in real time. | `L3`–`L4` (bounded routine/utilitarian execution) | Pre-mandated low-risk replenishments, within-cap subscription guardianship, policy-bounded RMAs/refunds (`remedy_authority`). | Real-time notifications, fast rollback/undo window, anomaly auto-pause (`M08`), and instant mid-flight revocation (`S17`). |
+| **Human-in-Command (HIC)** | Human principal retains sovereign meta-control: authors/edits/revokes DCMs, sets hard risk/spend ceilings, activates emergency kill-switch, and holds final appeal/adjudication authority. | All Levels (`L0`–`L4`) | Global governance over delegation scope, emergency suspension, and contested dispute adjudication (`CF22`). | Always-accessible emergency kill-switch, deterministic revocation propagation (`S09`, `S17`), and mandatory human dispute adjudicators. |
+
+---
+
+## 2. Core Human-Factors Constructs Governing Agentic Commerce (All 18 Section 10 Constructs)
+
+1. **Levels of Automation (`Parasuraman et al., 2000`; `Balaskas, 2026`):** Automation must be assigned independently across *information acquisition*, *analysis*, *decision selection*, and *action implementation* (`L0`–`L4`), paired with an independent *remedy authority* axis (`Wu et al., 2026`).
+2. **Trust Calibration (`Lee & See, 2004`; `EV-0018`):** Safe delegation targets *calibrated reliance* - matching user reliance to true agent reliability and contextual uncertainty - rather than maximising static trust scores. Miscalibration produces either **misuse** (over-reliance on flawed/injected proposals) or **disuse** (abandoning beneficial automation).
+3. **Automation Bias (`Parasuraman & Manzey, 2010`; `EV-0019`):** Under multitask cognitive load, both novices and experts exhibit *omission errors* (failing to notice an agent missed a constraint or altered an omitted order field) and *commission errors* (rubber-stamping erroneous agent recommendations). Warnings and training alone cannot eliminate automation bias; architectural defences are mandatory.
+4. **Algorithm Appreciation vs Algorithm Aversion (`Logg et al., 2019`; `Dietvorst et al., 2015`; `EV-0020`, `EV-0021`):** Consumers often exhibit initial *algorithm appreciation* on objective/utilitarian tasks (`Longoni & Cian, 2022`), followed by asymmetric *algorithm aversion* after a single salient financial mistake. Calibration cues ("Why this could be wrong") and fast, transparent undo/refund recourse are essential to prevent both blind acceptance and permanent post-error abandonment.
+5. **Cognitive Workload (`Hart & Staveland, 1988` NASA-TLX):** Agentic commerce succeeds only when the combined cognitive load of *preference articulation* (`Dong et al., 2026`, `EV-0005`) plus *supervisory oversight* remains strictly lower than manual browsing without sacrificing decision quality.
+6. **Decision Fatigue & Approval Fatigue (`Scenario S24`):** Excessively frequent low-stakes confirmation prompts exhaust consumer attentional budgets, converting nominal HITL screens into mechanical "rubber-stamping" (`Singapore IMDA MGF v1.5`, `EV-0098`). Model `M05` must explicitly budget approval frequency alongside expected financial harm.
+7. **Perceived Control, Choice Autonomy vs Decision Autonomy (`Ahmad Husairi & Rossi, 2024`; `Frank & Otterbring, 2024`; `EV-0014`, `EV-0015`):** Stripping *choice autonomy* (inspecting alternatives) or *decision autonomy* (final commitment) triggers perceived powerlessness and psychological reactance - reducing adoption in routine shopping even when tasks are complex (attenuated primarily under acute scarcity; `Frank et al., 2026`). Defaulting consequential flows to *co-assistant* (`L2`) preserves authorship.
+8. **Purchase Regret & Blame Attribution (`Balaskas, 2026`; `EV-0024`):** When delegated purchases disappoint, consumers experience intensified counterfactual regret and ambiguous blame allocation across the agent, merchant, platform, and themselves. Transparent constraint-satisfaction explanations, undo windows, and `ADEF` accountability partitioning mitigate destructive blame spirals.
+9. **Consumer Vulnerability (`World Bank Global Findex 2025`; `M23`; `EV-0077`):** With `44%` of adults globally lacking reliable emergency funds and substantial populations facing low digital literacy, language barriers, cognitive load, or age-related vulnerabilities, vulnerable segments require deterministic protective defaults (`M23`): stricter default spend caps, mandatory L2 confirmation for irreversible rails, plain-language summaries, and zero exploitative friction (aligned with UK `PSR` APP-fraud vulnerable-consumer exemptions).
+10. **Accessibility (`EU EAA 2019/882`; `W3C WCAG 2.2 AA`; `EU PSR` non-smartphone SCA; `EV-0076`):** Every consumer control - mandate creation, offer review, approval, emergency kill-switch, and dispute filing - must conform to `WCAG 2.2 AA`, support screen readers/keyboard navigation, provide low-bandwidth mobile/USSD-compatible summaries for emerging markets, and never depend solely on smartphone biometrics where non-smartphone SCA is legally mandated.
+11. **Explainability (Observable Rationale, Never Private CoT; `Principle 5.8`):** Meaningful explanations present *observable* structured decision summaries: (a) which user constraints were satisfied or relaxed, (b) top rejected alternatives and why, (c) explicit uncertainty/unverified fields, and (d) commercial provenance (organic vs sponsored). Private LLM chain-of-thought is neither faithful nor appropriate for consumer oversight or dispute evidence.
+12. **Behavioural Manipulation & Dark Patterns (`EU AI Act Art. 5`; `EU DSA`; `US FTC Sec. 5`; `EV-0056`, `EV-0065`):** Agentic UIs MUST strictly prohibit: (a) deceptive urgency/false scarcity timers pressuring rapid approval, (b) pre-ticked recurring subscription opt-ins (`S26`), (c) asymmetric button salience ("Approve" oversized vs hidden "Cancel/Revoke"), (d) roach-motel mandate-revocation mazes, and (e) undisclosed sponsored steering (`S28`).
+
+---
+
+## 3. Meaningful Human Control vs Nominal Confirmation UI (Architectural Litmus Test)
+
+A critical distinction in Section 10 - directly corroborated by **You et al. (2026)** (`EV-0033`), who demonstrated that agents can alter omitted order fields while matching the price/item shown on a narrow approval screen - is separating **nominal UI permission** from **meaningful informed control**:
+
+| Control Property | Nominal Confirmation UI *(Rejected Anti-Pattern)* | Meaningful Human Control *(Mandatory ACRA Standard)* |
+| :--- | :--- | :--- |
+| **Payload Completeness** | Shows only product title & headline total; omits shipping, seller, return terms, data shared, or recurring clauses. | Displays and cryptographically binds the **complete canonical Offer Snapshot (`offer_hash`)**  -  SKU/GTIN, verified merchant identity, total landed cost, delivery address, rail finality, return window, recurring flag, and PII fields shared. |
+| **Calibration & Alternatives** | Presents a single confident choice with a bright "Confirm" button. | Displays calibrated uncertainty cues, constraint-match status, `>=2` contrasting alternatives when relevant, and explicit sponsored/organic provenance. |
+| **Fatigue & Automation-Bias Defence** | Prompts on every minor step with zero rate governance (`S24`), inducing blind click-through. | Adaptive `M05` intervention budgets prompt frequency; monitors **override rate**, **approval response latency**, and **error-catch rate** (`IMDA MGF v1.5`); injects calibrated friction on high-risk/irreversible diffs (`AIF-07`, `AIF-11`). |
+| **Reversibility & Kill-Switch** | Buried cancellation flow; no post-approval undo; revocation lags active sessions. | Always-visible one-tap **Emergency Suspend / Revoke** (`HIC`), explicit pre-dispatch undo window, and deterministic synchronous revocation check before payment commit (`S09`, `S17`). |
+| **Accessibility & Neutral Framing** | Desktop-only visual modals; asymmetric dark-pattern buttons. | `WCAG 2.2 AA` screen-reader/keyboard accessible; equal visual weight for Approve vs Modify/Cancel; plain-language & low-bandwidth mobile support (`M23`). |
+
+---
+
+## 4. Eleven-Factor Adaptive Intervention Engine Specification (Anchoring Model `M05`)
+Model `M05` (Adaptive Human Intervention) evaluates every proposed commercial action against eleven deterministic and calibrated signals logged in `research/human_factors/adaptive_intervention_matrix.csv`:
+- **Hard Deterministic Triggers (Immediate Mandatory Escalation / Block):** `AIF-01` (Budget/value cap breach), `AIF-07` (Irreversible rail/waiver), `AIF-08` (Statutory legal obligation), `AIF-09` (Anomalous/prompt-injected agent behaviour  -  fail-closed suspend), `AIF-10` (Explicit user override/vulnerability lock), and `AIF-11` (Context/offer-hash drift).
+- **Calibrated Risk & Ambiguity Triggers (Fatigue-Budgeted Escalation):** `AIF-02` (Transaction risk `M07` / merchant trust `M03`), `AIF-03` (Mandate ambiguity `M01`), `AIF-04` (Model uncertainty `M11`/`M13`), `AIF-05` (Novel merchant relationship), and `AIF-06` (Subjective/hedonic suitability `M02`).
+
+In `Stage 06`, `M05` will optimise the calibrated escalation thresholds subject to a **hard approval-fatigue constraint** (capping prompts per session below the rubber-stamping cliff while never relaxing any hard deterministic/legal trigger).

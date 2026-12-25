@@ -1,0 +1,2 @@
+# Optional: regenerate the companion SVG chart and diagram artefacts
+matplotlib>=3.8,<4

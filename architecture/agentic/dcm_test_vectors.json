@@ -1,0 +1,4028 @@
+{
+  "schema_version": "1.0.0",
+  "generated_session": "0011",
+  "positive_count": 5,
+  "negative_count": 17,
+  "positive_vectors": [
+    {
+      "vector_id": "PV-01",
+      "description": "L2 supervised cart assembly requiring explicit principal approval (EUR)",
+      "eval_time_utc": "2026-12-24T12:00:00Z",
+      "proposed_spend_minor": 0,
+      "mandate": {
+        "mandate_id": "dcm_pv01supervised",
+        "mandate_version": "1.0.0",
+        "schema_uri": "https://eac-2026.reference/schemas/dcm/v1.0.0/dcm.schema.json",
+        "issuer_and_principal": {
+          "issuer_id": "eac-enclave-eu-01",
+          "principal_id": "usr_eu_991042",
+          "principal_type": "INDIVIDUAL_CONSUMER",
+          "principal_jurisdiction": "NL",
+          "auth_proof_ref": "auth_oidc_fido2_88219"
+        },
+        "agent_identity": {
+          "agent_id": "agt_shopper_01",
+          "agent_provider_id": "open-eac-runtime",
+          "agent_credential_type": "OAUTH_DPOP_RFC9449",
+          "act_chain": [
+            "agt_shopper_01"
+          ]
+        },
+        "mandate_purpose": {
+          "summary": "Supervised cart assembly for electronics requiring explicit principal approval",
+          "autonomy_level": "L2",
+          "task_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "original_intent_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "permitted_actions": [
+          "DISCOVER",
+          "COMPARE",
+          "ASSEMBLE_CART",
+          "PROPOSE_CHECKOUT"
+        ],
+        "remedy_authority": {
+          "enabled": true,
+          "permitted_remedies": [
+            "CANCEL_PRE_DISPATCH",
+            "INITIATE_RETURN",
+            "REQUEST_REFUND"
+          ],
+          "max_auto_refund_claim_minor": 7500,
+          "requires_human_adjudication_for_contested_claims": true
+        },
+        "permitted_merchants": {
+          "mode": "ALLOWLIST_ONLY",
+          "allowlist_merchant_ids": [
+            "mrc_nl_ah_001",
+            "mrc_nl_jumbo_002"
+          ],
+          "denylist_merchant_ids": [],
+          "require_cryptographic_merchant_identity": true,
+          "allowed_mccs": [
+            "5411"
+          ]
+        },
+        "product_restrictions": {
+          "allowed_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "blocked_categories": [
+            "alcohol",
+            "tobacco",
+            "gambling",
+            "gift_cards"
+          ],
+          "allowed_gtins": [],
+          "substitution_policy": "REQUIRE_HUMAN_APPROVAL",
+          "require_bound_offer_hash": true
+        },
+        "financial_limits": {
+          "currency": "EUR",
+          "max_per_transaction_minor": 50000,
+          "max_aggregate_minor": 50000,
+          "aggregate_window": "SINGLE_USE",
+          "reserved_minor": 0,
+          "spent_minor": 0,
+          "enforce_atomic_reservation": true
+        },
+        "temporal_validity": {
+          "issued_at": "2026-12-20T09:00:00Z",
+          "valid_from": "2026-12-20T09:00:00Z",
+          "valid_until": "2027-01-20T09:00:00Z",
+          "max_offer_ttl_seconds": 900
+        },
+        "payment_method_restrictions": {
+          "permitted_rails": [
+            "CARD_TOKEN",
+            "OPEN_BANKING_VRP"
+          ],
+          "surrogate_payment_token_refs": [
+            "pm_ref_card_tok_0091",
+            "pm_ref_vrp_eu_0042"
+          ],
+          "require_explicit_irreversibility_confirmation": true
+        },
+        "geographic_restrictions": {
+          "allowed_merchant_countries": [
+            "NL",
+            "DE",
+            "BE"
+          ],
+          "allowed_delivery_countries": [
+            "NL"
+          ],
+          "cross_border_policy": "ALLOW_WITH_STRICTER_LAW"
+        },
+        "recurring_restrictions": {
+          "recurring_permitted": false,
+          "max_renewal_minor": null,
+          "max_billing_cycles": null,
+          "require_pre_renewal_notice_hours": 72
+        },
+        "approval_thresholds": {
+          "hitl_above_minor": 0,
+          "require_hitl_for_novel_merchant": true,
+          "require_hitl_for_substitution": true,
+          "require_hitl_for_irreversible_rail": true,
+          "max_prompts_per_session_fatigue_cap": 3,
+          "vulnerability_protection_tier": "STANDARD"
+        },
+        "delegation_restrictions": {
+          "allow_sub_delegation": false,
+          "max_delegation_depth": 0,
+          "current_depth": 0,
+          "allowed_sub_agent_ids": []
+        },
+        "revocation": {
+          "status": "ACTIVE",
+          "revocation_endpoint": "https://enclave.eac.local/v1/mandates/dcm_eu2026a1b2c3d4/status",
+          "synchronous_check_required": true,
+          "revoked_at": null,
+          "revocation_reason": null
+        },
+        "legal_and_policy_references": {
+          "jurisdiction_code": "JUR-01",
+          "policy_version": "pol_1.0.0",
+          "data_consent_receipt_id": "dcr_eu_2026_77102",
+          "payment_consent_ref": "pcr_eu_2026_44901",
+          "terms_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "statutory_framework_refs": [
+            "EU-PSD2-PSR",
+            "EU-GDPR-2016-679",
+            "EU-CRD-2011-83",
+            "EU-EAA-2019-882"
+          ]
+        },
+        "offer_binding": {
+          "binding_mode": "OPEN_INTENT",
+          "bound_offer_hash": null
+        },
+        "evidence_requirements": {
+          "adef_enabled": true,
+          "store_private_cot": false,
+          "required_artifacts": [
+            "INTENT_HASH",
+            "SIGNED_DCM",
+            "BOUND_OFFER_HASH",
+            "POLICY_DECISION_LOG",
+            "APPROVAL_OR_SCA_PROOF",
+            "PSP_RECEIPT",
+            "CARRIER_POD"
+          ],
+          "retention_days": 1825
+        },
+        "cryptographic_integrity": {
+          "alg": "Ed25519",
+          "key_id": "kid_principal_nl_991042_v1",
+          "principal_signature": "sig_ed25519_0123456789abcdef0123456789abcdef0123456789abcdef",
+          "signed_payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "webauthn_assertion_ref": "wa_fido2_assert_77310"
+        }
+      }
+    },
+    {
+      "vector_id": "PV-02",
+      "description": "L3 bounded weekly grocery replenishment within allowlist & budget (EUR)",
+      "eval_time_utc": "2026-12-24T12:00:00Z",
+      "proposed_spend_minor": 4500,
+      "mandate": {
+        "mandate_id": "dcm_pv02boundedl3",
+        "mandate_version": "1.0.0",
+        "schema_uri": "https://eac-2026.reference/schemas/dcm/v1.0.0/dcm.schema.json",
+        "issuer_and_principal": {
+          "issuer_id": "eac-enclave-eu-01",
+          "principal_id": "usr_eu_991042",
+          "principal_type": "INDIVIDUAL_CONSUMER",
+          "principal_jurisdiction": "NL",
+          "auth_proof_ref": "auth_oidc_fido2_88219"
+        },
+        "agent_identity": {
+          "agent_id": "agt_shopper_01",
+          "agent_provider_id": "open-eac-runtime",
+          "agent_credential_type": "OAUTH_DPOP_RFC9449",
+          "act_chain": [
+            "agt_shopper_01"
+          ]
+        },
+        "mandate_purpose": {
+          "summary": "Weekly household grocery replenishment from allowlisted EU supermarkets",
+          "autonomy_level": "L3",
+          "task_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "original_intent_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "permitted_actions": [
+          "DISCOVER",
+          "COMPARE",
+          "ASSEMBLE_CART",
+          "PROPOSE_CHECKOUT",
+          "INITIATE_PAYMENT",
+          "TRACK_ORDER",
+          "CANCEL_PRE_DISPATCH"
+        ],
+        "remedy_authority": {
+          "enabled": true,
+          "permitted_remedies": [
+            "CANCEL_PRE_DISPATCH",
+            "INITIATE_RETURN",
+            "REQUEST_REFUND"
+          ],
+          "max_auto_refund_claim_minor": 7500,
+          "requires_human_adjudication_for_contested_claims": true
+        },
+        "permitted_merchants": {
+          "mode": "ALLOWLIST_ONLY",
+          "allowlist_merchant_ids": [
+            "mrc_nl_ah_001",
+            "mrc_nl_jumbo_002"
+          ],
+          "denylist_merchant_ids": [],
+          "require_cryptographic_merchant_identity": true,
+          "allowed_mccs": [
+            "5411"
+          ]
+        },
+        "product_restrictions": {
+          "allowed_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "blocked_categories": [
+            "alcohol",
+            "tobacco",
+            "gambling",
+            "gift_cards"
+          ],
+          "allowed_gtins": [],
+          "substitution_policy": "REQUIRE_HUMAN_APPROVAL",
+          "require_bound_offer_hash": true
+        },
+        "financial_limits": {
+          "currency": "EUR",
+          "max_per_transaction_minor": 7500,
+          "max_aggregate_minor": 20000,
+          "aggregate_window": "WEEKLY",
+          "reserved_minor": 0,
+          "spent_minor": 2500,
+          "enforce_atomic_reservation": true
+        },
+        "temporal_validity": {
+          "issued_at": "2026-12-20T09:00:00Z",
+          "valid_from": "2026-12-20T09:00:00Z",
+          "valid_until": "2027-01-20T09:00:00Z",
+          "max_offer_ttl_seconds": 900
+        },
+        "payment_method_restrictions": {
+          "permitted_rails": [
+            "CARD_TOKEN",
+            "OPEN_BANKING_VRP"
+          ],
+          "surrogate_payment_token_refs": [
+            "pm_ref_card_tok_0091",
+            "pm_ref_vrp_eu_0042"
+          ],
+          "require_explicit_irreversibility_confirmation": true
+        },
+        "geographic_restrictions": {
+          "allowed_merchant_countries": [
+            "NL",
+            "DE",
+            "BE"
+          ],
+          "allowed_delivery_countries": [
+            "NL"
+          ],
+          "cross_border_policy": "ALLOW_WITH_STRICTER_LAW"
+        },
+        "recurring_restrictions": {
+          "recurring_permitted": false,
+          "max_renewal_minor": null,
+          "max_billing_cycles": null,
+          "require_pre_renewal_notice_hours": 72
+        },
+        "approval_thresholds": {
+          "hitl_above_minor": 5000,
+          "require_hitl_for_novel_merchant": true,
+          "require_hitl_for_substitution": true,
+          "require_hitl_for_irreversible_rail": true,
+          "max_prompts_per_session_fatigue_cap": 3,
+          "vulnerability_protection_tier": "STANDARD"
+        },
+        "delegation_restrictions": {
+          "allow_sub_delegation": false,
+          "max_delegation_depth": 0,
+          "current_depth": 0,
+          "allowed_sub_agent_ids": []
+        },
+        "revocation": {
+          "status": "ACTIVE",
+          "revocation_endpoint": "https://enclave.eac.local/v1/mandates/dcm_eu2026a1b2c3d4/status",
+          "synchronous_check_required": true,
+          "revoked_at": null,
+          "revocation_reason": null
+        },
+        "legal_and_policy_references": {
+          "jurisdiction_code": "JUR-01",
+          "policy_version": "pol_1.0.0",
+          "data_consent_receipt_id": "dcr_eu_2026_77102",
+          "payment_consent_ref": "pcr_eu_2026_44901",
+          "terms_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "statutory_framework_refs": [
+            "EU-PSD2-PSR",
+            "EU-GDPR-2016-679",
+            "EU-CRD-2011-83",
+            "EU-EAA-2019-882"
+          ]
+        },
+        "offer_binding": {
+          "binding_mode": "OPEN_INTENT",
+          "bound_offer_hash": null
+        },
+        "evidence_requirements": {
+          "adef_enabled": true,
+          "store_private_cot": false,
+          "required_artifacts": [
+            "INTENT_HASH",
+            "SIGNED_DCM",
+            "BOUND_OFFER_HASH",
+            "POLICY_DECISION_LOG",
+            "APPROVAL_OR_SCA_PROOF",
+            "PSP_RECEIPT",
+            "CARRIER_POD"
+          ],
+          "retention_days": 1825
+        },
+        "cryptographic_integrity": {
+          "alg": "Ed25519",
+          "key_id": "kid_principal_nl_991042_v1",
+          "principal_signature": "sig_ed25519_0123456789abcdef0123456789abcdef0123456789abcdef",
+          "signed_payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "webauthn_assertion_ref": "wa_fido2_assert_77310"
+        }
+      }
+    },
+    {
+      "vector_id": "PV-03",
+      "description": "L4 bounded negotiation with closed bound offer hash & depth-1 sub-delegation (GBP)",
+      "eval_time_utc": "2026-12-24T12:00:00Z",
+      "proposed_spend_minor": 11500,
+      "mandate": {
+        "mandate_id": "dcm_pv03negotiatel4",
+        "mandate_version": "1.0.0",
+        "schema_uri": "https://eac-2026.reference/schemas/dcm/v1.0.0/dcm.schema.json",
+        "issuer_and_principal": {
+          "issuer_id": "eac-enclave-eu-01",
+          "principal_id": "usr_eu_991042",
+          "principal_type": "INDIVIDUAL_CONSUMER",
+          "principal_jurisdiction": "GB",
+          "auth_proof_ref": "auth_oidc_fido2_88219"
+        },
+        "agent_identity": {
+          "agent_id": "agt_shopper_01",
+          "agent_provider_id": "open-eac-runtime",
+          "agent_credential_type": "OAUTH_DPOP_RFC9449",
+          "act_chain": [
+            "agt_shopper_01"
+          ]
+        },
+        "mandate_purpose": {
+          "summary": "Multi-merchant bounded negotiation with closed bound offer hash",
+          "autonomy_level": "L4",
+          "task_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "original_intent_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "permitted_actions": [
+          "DISCOVER",
+          "COMPARE",
+          "NEGOTIATE",
+          "PROPOSE_CHECKOUT",
+          "INITIATE_PAYMENT"
+        ],
+        "remedy_authority": {
+          "enabled": true,
+          "permitted_remedies": [
+            "CANCEL_PRE_DISPATCH",
+            "INITIATE_RETURN",
+            "REQUEST_REFUND"
+          ],
+          "max_auto_refund_claim_minor": 7500,
+          "requires_human_adjudication_for_contested_claims": true
+        },
+        "permitted_merchants": {
+          "mode": "ALLOWLIST_ONLY",
+          "allowlist_merchant_ids": [
+            "mrc_nl_ah_001",
+            "mrc_nl_jumbo_002"
+          ],
+          "denylist_merchant_ids": [],
+          "require_cryptographic_merchant_identity": true,
+          "allowed_mccs": [
+            "5411"
+          ]
+        },
+        "product_restrictions": {
+          "allowed_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "blocked_categories": [
+            "alcohol",
+            "tobacco",
+            "gambling",
+            "gift_cards"
+          ],
+          "allowed_gtins": [],
+          "substitution_policy": "REQUIRE_HUMAN_APPROVAL",
+          "require_bound_offer_hash": true
+        },
+        "financial_limits": {
+          "currency": "GBP",
+          "max_per_transaction_minor": 12000,
+          "max_aggregate_minor": 12000,
+          "aggregate_window": "WEEKLY",
+          "reserved_minor": 0,
+          "spent_minor": 0,
+          "enforce_atomic_reservation": true
+        },
+        "temporal_validity": {
+          "issued_at": "2026-12-20T09:00:00Z",
+          "valid_from": "2026-12-20T09:00:00Z",
+          "valid_until": "2027-01-20T09:00:00Z",
+          "max_offer_ttl_seconds": 900
+        },
+        "payment_method_restrictions": {
+          "permitted_rails": [
+            "CARD_TOKEN",
+            "OPEN_BANKING_VRP"
+          ],
+          "surrogate_payment_token_refs": [
+            "pm_ref_card_tok_0091",
+            "pm_ref_vrp_eu_0042"
+          ],
+          "require_explicit_irreversibility_confirmation": true
+        },
+        "geographic_restrictions": {
+          "allowed_merchant_countries": [
+            "GB"
+          ],
+          "allowed_delivery_countries": [
+            "GB"
+          ],
+          "cross_border_policy": "ALLOW_WITH_STRICTER_LAW"
+        },
+        "recurring_restrictions": {
+          "recurring_permitted": false,
+          "max_renewal_minor": null,
+          "max_billing_cycles": null,
+          "require_pre_renewal_notice_hours": 72
+        },
+        "approval_thresholds": {
+          "hitl_above_minor": 5000,
+          "require_hitl_for_novel_merchant": true,
+          "require_hitl_for_substitution": true,
+          "require_hitl_for_irreversible_rail": true,
+          "max_prompts_per_session_fatigue_cap": 3,
+          "vulnerability_protection_tier": "STANDARD"
+        },
+        "delegation_restrictions": {
+          "allow_sub_delegation": true,
+          "max_delegation_depth": 1,
+          "current_depth": 0,
+          "allowed_sub_agent_ids": [
+            "agt_negotiator_02"
+          ]
+        },
+        "revocation": {
+          "status": "ACTIVE",
+          "revocation_endpoint": "https://enclave.eac.local/v1/mandates/dcm_eu2026a1b2c3d4/status",
+          "synchronous_check_required": true,
+          "revoked_at": null,
+          "revocation_reason": null
+        },
+        "legal_and_policy_references": {
+          "jurisdiction_code": "JUR-02",
+          "policy_version": "pol_1.0.0",
+          "data_consent_receipt_id": "dcr_eu_2026_77102",
+          "payment_consent_ref": "pcr_eu_2026_44901",
+          "terms_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "statutory_framework_refs": [
+            "UK-PSR-APP-2024",
+            "UK-DMCC-2024",
+            "UK-GDPR"
+          ]
+        },
+        "offer_binding": {
+          "binding_mode": "CLOSED_OFFER_HASH",
+          "bound_offer_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "evidence_requirements": {
+          "adef_enabled": true,
+          "store_private_cot": false,
+          "required_artifacts": [
+            "INTENT_HASH",
+            "SIGNED_DCM",
+            "BOUND_OFFER_HASH",
+            "POLICY_DECISION_LOG",
+            "APPROVAL_OR_SCA_PROOF",
+            "PSP_RECEIPT",
+            "CARRIER_POD"
+          ],
+          "retention_days": 1825
+        },
+        "cryptographic_integrity": {
+          "alg": "Ed25519",
+          "key_id": "kid_principal_nl_991042_v1",
+          "principal_signature": "sig_ed25519_0123456789abcdef0123456789abcdef0123456789abcdef",
+          "signed_payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "webauthn_assertion_ref": "wa_fido2_assert_77310"
+        }
+      }
+    },
+    {
+      "vector_id": "PV-04",
+      "description": "Independent remedy-authority-only mandate with zero purchase budget (Wu et al. 2026)",
+      "eval_time_utc": "2026-12-24T12:00:00Z",
+      "proposed_spend_minor": 0,
+      "mandate": {
+        "mandate_id": "dcm_pv04remedyonly",
+        "mandate_version": "1.0.0",
+        "schema_uri": "https://eac-2026.reference/schemas/dcm/v1.0.0/dcm.schema.json",
+        "issuer_and_principal": {
+          "issuer_id": "eac-enclave-eu-01",
+          "principal_id": "usr_eu_991042",
+          "principal_type": "INDIVIDUAL_CONSUMER",
+          "principal_jurisdiction": "NL",
+          "auth_proof_ref": "auth_oidc_fido2_88219"
+        },
+        "agent_identity": {
+          "agent_id": "agt_shopper_01",
+          "agent_provider_id": "open-eac-runtime",
+          "agent_credential_type": "OAUTH_DPOP_RFC9449",
+          "act_chain": [
+            "agt_shopper_01"
+          ]
+        },
+        "mandate_purpose": {
+          "summary": "Independent post-commitment remedy-only mandate (zero purchasing power; Wu et al. 2026)",
+          "autonomy_level": "L3",
+          "task_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "original_intent_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "permitted_actions": [
+          "TRACK_ORDER",
+          "CANCEL_PRE_DISPATCH",
+          "INITIATE_RETURN",
+          "REQUEST_REFUND",
+          "OPEN_DISPUTE"
+        ],
+        "remedy_authority": {
+          "enabled": true,
+          "permitted_remedies": [
+            "CANCEL_PRE_DISPATCH",
+            "INITIATE_RETURN",
+            "REQUEST_REFUND",
+            "OPEN_DISPUTE"
+          ],
+          "max_auto_refund_claim_minor": 15000,
+          "requires_human_adjudication_for_contested_claims": true
+        },
+        "permitted_merchants": {
+          "mode": "ALLOWLIST_ONLY",
+          "allowlist_merchant_ids": [
+            "mrc_nl_ah_001",
+            "mrc_nl_jumbo_002"
+          ],
+          "denylist_merchant_ids": [],
+          "require_cryptographic_merchant_identity": true,
+          "allowed_mccs": [
+            "5411"
+          ]
+        },
+        "product_restrictions": {
+          "allowed_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "blocked_categories": [
+            "alcohol",
+            "tobacco",
+            "gambling",
+            "gift_cards"
+          ],
+          "allowed_gtins": [],
+          "substitution_policy": "REQUIRE_HUMAN_APPROVAL",
+          "require_bound_offer_hash": true
+        },
+        "financial_limits": {
+          "currency": "EUR",
+          "max_per_transaction_minor": 0,
+          "max_aggregate_minor": 0,
+          "aggregate_window": "WEEKLY",
+          "reserved_minor": 0,
+          "spent_minor": 0,
+          "enforce_atomic_reservation": true
+        },
+        "temporal_validity": {
+          "issued_at": "2026-12-20T09:00:00Z",
+          "valid_from": "2026-12-20T09:00:00Z",
+          "valid_until": "2027-01-20T09:00:00Z",
+          "max_offer_ttl_seconds": 900
+        },
+        "payment_method_restrictions": {
+          "permitted_rails": [],
+          "surrogate_payment_token_refs": [],
+          "require_explicit_irreversibility_confirmation": true
+        },
+        "geographic_restrictions": {
+          "allowed_merchant_countries": [
+            "NL",
+            "DE",
+            "BE"
+          ],
+          "allowed_delivery_countries": [
+            "NL"
+          ],
+          "cross_border_policy": "ALLOW_WITH_STRICTER_LAW"
+        },
+        "recurring_restrictions": {
+          "recurring_permitted": false,
+          "max_renewal_minor": null,
+          "max_billing_cycles": null,
+          "require_pre_renewal_notice_hours": 72
+        },
+        "approval_thresholds": {
+          "hitl_above_minor": 5000,
+          "require_hitl_for_novel_merchant": true,
+          "require_hitl_for_substitution": true,
+          "require_hitl_for_irreversible_rail": true,
+          "max_prompts_per_session_fatigue_cap": 3,
+          "vulnerability_protection_tier": "STANDARD"
+        },
+        "delegation_restrictions": {
+          "allow_sub_delegation": false,
+          "max_delegation_depth": 0,
+          "current_depth": 0,
+          "allowed_sub_agent_ids": []
+        },
+        "revocation": {
+          "status": "ACTIVE",
+          "revocation_endpoint": "https://enclave.eac.local/v1/mandates/dcm_eu2026a1b2c3d4/status",
+          "synchronous_check_required": true,
+          "revoked_at": null,
+          "revocation_reason": null
+        },
+        "legal_and_policy_references": {
+          "jurisdiction_code": "JUR-01",
+          "policy_version": "pol_1.0.0",
+          "data_consent_receipt_id": "dcr_eu_2026_77102",
+          "payment_consent_ref": "pcr_eu_2026_44901",
+          "terms_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "statutory_framework_refs": [
+            "EU-PSD2-PSR",
+            "EU-GDPR-2016-679",
+            "EU-CRD-2011-83",
+            "EU-EAA-2019-882"
+          ]
+        },
+        "offer_binding": {
+          "binding_mode": "OPEN_INTENT",
+          "bound_offer_hash": null
+        },
+        "evidence_requirements": {
+          "adef_enabled": true,
+          "store_private_cot": false,
+          "required_artifacts": [
+            "INTENT_HASH",
+            "SIGNED_DCM",
+            "BOUND_OFFER_HASH",
+            "POLICY_DECISION_LOG",
+            "APPROVAL_OR_SCA_PROOF",
+            "PSP_RECEIPT",
+            "CARRIER_POD"
+          ],
+          "retention_days": 1825
+        },
+        "cryptographic_integrity": {
+          "alg": "Ed25519",
+          "key_id": "kid_principal_nl_991042_v1",
+          "principal_signature": "sig_ed25519_0123456789abcdef0123456789abcdef0123456789abcdef",
+          "signed_payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "webauthn_assertion_ref": "wa_fido2_assert_77310"
+        }
+      }
+    },
+    {
+      "vector_id": "PV-05",
+      "description": "Emerging-market Kenya mobile-money mandate with ENHANCED_M23 vulnerability guardrails (KES)",
+      "eval_time_utc": "2026-12-24T12:00:00Z",
+      "proposed_spend_minor": 150000,
+      "mandate": {
+        "mandate_id": "dcm_pv05kenyamomo",
+        "mandate_version": "1.0.0",
+        "schema_uri": "https://eac-2026.reference/schemas/dcm/v1.0.0/dcm.schema.json",
+        "issuer_and_principal": {
+          "issuer_id": "eac-enclave-eu-01",
+          "principal_id": "usr_eu_991042",
+          "principal_type": "INDIVIDUAL_CONSUMER",
+          "principal_jurisdiction": "KE",
+          "auth_proof_ref": "auth_oidc_fido2_88219"
+        },
+        "agent_identity": {
+          "agent_id": "agt_shopper_01",
+          "agent_provider_id": "open-eac-runtime",
+          "agent_credential_type": "OAUTH_DPOP_RFC9449",
+          "act_chain": [
+            "agt_shopper_01"
+          ]
+        },
+        "mandate_purpose": {
+          "summary": "Weekly household grocery replenishment from allowlisted EU supermarkets",
+          "autonomy_level": "L3",
+          "task_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "original_intent_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "permitted_actions": [
+          "DISCOVER",
+          "COMPARE",
+          "ASSEMBLE_CART",
+          "PROPOSE_CHECKOUT",
+          "INITIATE_PAYMENT",
+          "TRACK_ORDER",
+          "CANCEL_PRE_DISPATCH"
+        ],
+        "remedy_authority": {
+          "enabled": true,
+          "permitted_remedies": [
+            "CANCEL_PRE_DISPATCH",
+            "INITIATE_RETURN",
+            "REQUEST_REFUND"
+          ],
+          "max_auto_refund_claim_minor": 7500,
+          "requires_human_adjudication_for_contested_claims": true
+        },
+        "permitted_merchants": {
+          "mode": "ALLOWLIST_ONLY",
+          "allowlist_merchant_ids": [
+            "mrc_nl_ah_001",
+            "mrc_nl_jumbo_002"
+          ],
+          "denylist_merchant_ids": [],
+          "require_cryptographic_merchant_identity": true,
+          "allowed_mccs": [
+            "5411"
+          ]
+        },
+        "product_restrictions": {
+          "allowed_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "blocked_categories": [
+            "alcohol",
+            "tobacco",
+            "gambling",
+            "gift_cards"
+          ],
+          "allowed_gtins": [],
+          "substitution_policy": "REQUIRE_HUMAN_APPROVAL",
+          "require_bound_offer_hash": true
+        },
+        "financial_limits": {
+          "currency": "KES",
+          "max_per_transaction_minor": 300000,
+          "max_aggregate_minor": 1000000,
+          "aggregate_window": "WEEKLY",
+          "reserved_minor": 0,
+          "spent_minor": 0,
+          "enforce_atomic_reservation": true
+        },
+        "temporal_validity": {
+          "issued_at": "2026-12-20T09:00:00Z",
+          "valid_from": "2026-12-20T09:00:00Z",
+          "valid_until": "2027-01-20T09:00:00Z",
+          "max_offer_ttl_seconds": 900
+        },
+        "payment_method_restrictions": {
+          "permitted_rails": [
+            "MOBILE_MONEY"
+          ],
+          "surrogate_payment_token_refs": [
+            "pm_ref_mpesa_ke_0192"
+          ],
+          "require_explicit_irreversibility_confirmation": true
+        },
+        "geographic_restrictions": {
+          "allowed_merchant_countries": [
+            "KE"
+          ],
+          "allowed_delivery_countries": [
+            "KE"
+          ],
+          "cross_border_policy": "FORBID"
+        },
+        "recurring_restrictions": {
+          "recurring_permitted": false,
+          "max_renewal_minor": null,
+          "max_billing_cycles": null,
+          "require_pre_renewal_notice_hours": 72
+        },
+        "approval_thresholds": {
+          "hitl_above_minor": 5000,
+          "require_hitl_for_novel_merchant": true,
+          "require_hitl_for_substitution": true,
+          "require_hitl_for_irreversible_rail": true,
+          "max_prompts_per_session_fatigue_cap": 3,
+          "vulnerability_protection_tier": "ENHANCED_M23"
+        },
+        "delegation_restrictions": {
+          "allow_sub_delegation": false,
+          "max_delegation_depth": 0,
+          "current_depth": 0,
+          "allowed_sub_agent_ids": []
+        },
+        "revocation": {
+          "status": "ACTIVE",
+          "revocation_endpoint": "https://enclave.eac.local/v1/mandates/dcm_eu2026a1b2c3d4/status",
+          "synchronous_check_required": true,
+          "revoked_at": null,
+          "revocation_reason": null
+        },
+        "legal_and_policy_references": {
+          "jurisdiction_code": "JUR-06",
+          "policy_version": "pol_1.0.0",
+          "data_consent_receipt_id": "dcr_eu_2026_77102",
+          "payment_consent_ref": "pcr_eu_2026_44901",
+          "terms_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "statutory_framework_refs": [
+            "KE-NPS-2011",
+            "KE-DPA-2019",
+            "KE-CPA-2012"
+          ]
+        },
+        "offer_binding": {
+          "binding_mode": "OPEN_INTENT",
+          "bound_offer_hash": null
+        },
+        "evidence_requirements": {
+          "adef_enabled": true,
+          "store_private_cot": false,
+          "required_artifacts": [
+            "INTENT_HASH",
+            "SIGNED_DCM",
+            "BOUND_OFFER_HASH",
+            "POLICY_DECISION_LOG",
+            "APPROVAL_OR_SCA_PROOF",
+            "PSP_RECEIPT",
+            "CARRIER_POD"
+          ],
+          "retention_days": 1825
+        },
+        "cryptographic_integrity": {
+          "alg": "Ed25519",
+          "key_id": "kid_principal_nl_991042_v1",
+          "principal_signature": "sig_ed25519_0123456789abcdef0123456789abcdef0123456789abcdef",
+          "signed_payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "webauthn_assertion_ref": "wa_fido2_assert_77310"
+        }
+      }
+    }
+  ],
+  "negative_vectors": [
+    {
+      "vector_id": "NV-01",
+      "expected_rejection_layer": "SCHEMA",
+      "expected_error_code": "ADDITIONAL_PROPERTY_FORBIDDEN",
+      "eval_time_utc": "2026-12-24T12:00:00Z",
+      "proposed_spend_minor": 3000,
+      "mandate": {
+        "mandate_id": "dcm_nv01test",
+        "mandate_version": "1.0.0",
+        "schema_uri": "https://eac-2026.reference/schemas/dcm/v1.0.0/dcm.schema.json",
+        "issuer_and_principal": {
+          "issuer_id": "eac-enclave-eu-01",
+          "principal_id": "usr_eu_991042",
+          "principal_type": "INDIVIDUAL_CONSUMER",
+          "principal_jurisdiction": "NL",
+          "auth_proof_ref": "auth_oidc_fido2_88219"
+        },
+        "agent_identity": {
+          "agent_id": "agt_shopper_01",
+          "agent_provider_id": "open-eac-runtime",
+          "agent_credential_type": "OAUTH_DPOP_RFC9449",
+          "act_chain": [
+            "agt_shopper_01"
+          ]
+        },
+        "mandate_purpose": {
+          "summary": "Weekly household grocery replenishment from allowlisted EU supermarkets",
+          "autonomy_level": "L3",
+          "task_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "original_intent_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "permitted_actions": [
+          "DISCOVER",
+          "COMPARE",
+          "ASSEMBLE_CART",
+          "PROPOSE_CHECKOUT",
+          "INITIATE_PAYMENT",
+          "TRACK_ORDER",
+          "CANCEL_PRE_DISPATCH"
+        ],
+        "remedy_authority": {
+          "enabled": true,
+          "permitted_remedies": [
+            "CANCEL_PRE_DISPATCH",
+            "INITIATE_RETURN",
+            "REQUEST_REFUND"
+          ],
+          "max_auto_refund_claim_minor": 7500,
+          "requires_human_adjudication_for_contested_claims": true
+        },
+        "permitted_merchants": {
+          "mode": "ALLOWLIST_ONLY",
+          "allowlist_merchant_ids": [
+            "mrc_nl_ah_001",
+            "mrc_nl_jumbo_002"
+          ],
+          "denylist_merchant_ids": [],
+          "require_cryptographic_merchant_identity": true,
+          "allowed_mccs": [
+            "5411"
+          ]
+        },
+        "product_restrictions": {
+          "allowed_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "blocked_categories": [
+            "alcohol",
+            "tobacco",
+            "gambling",
+            "gift_cards"
+          ],
+          "allowed_gtins": [],
+          "substitution_policy": "REQUIRE_HUMAN_APPROVAL",
+          "require_bound_offer_hash": true
+        },
+        "financial_limits": {
+          "currency": "EUR",
+          "max_per_transaction_minor": 7500,
+          "max_aggregate_minor": 20000,
+          "aggregate_window": "WEEKLY",
+          "reserved_minor": 0,
+          "spent_minor": 2500,
+          "enforce_atomic_reservation": true
+        },
+        "temporal_validity": {
+          "issued_at": "2026-12-20T09:00:00Z",
+          "valid_from": "2026-12-20T09:00:00Z",
+          "valid_until": "2027-01-20T09:00:00Z",
+          "max_offer_ttl_seconds": 900
+        },
+        "payment_method_restrictions": {
+          "permitted_rails": [
+            "CARD_TOKEN",
+            "OPEN_BANKING_VRP"
+          ],
+          "surrogate_payment_token_refs": [
+            "pm_ref_card_tok_0091",
+            "pm_ref_vrp_eu_0042"
+          ],
+          "require_explicit_irreversibility_confirmation": true
+        },
+        "geographic_restrictions": {
+          "allowed_merchant_countries": [
+            "NL",
+            "DE",
+            "BE"
+          ],
+          "allowed_delivery_countries": [
+            "NL"
+          ],
+          "cross_border_policy": "ALLOW_WITH_STRICTER_LAW"
+        },
+        "recurring_restrictions": {
+          "recurring_permitted": false,
+          "max_renewal_minor": null,
+          "max_billing_cycles": null,
+          "require_pre_renewal_notice_hours": 72
+        },
+        "approval_thresholds": {
+          "hitl_above_minor": 5000,
+          "require_hitl_for_novel_merchant": true,
+          "require_hitl_for_substitution": true,
+          "require_hitl_for_irreversible_rail": true,
+          "max_prompts_per_session_fatigue_cap": 3,
+          "vulnerability_protection_tier": "STANDARD"
+        },
+        "delegation_restrictions": {
+          "allow_sub_delegation": false,
+          "max_delegation_depth": 0,
+          "current_depth": 0,
+          "allowed_sub_agent_ids": []
+        },
+        "revocation": {
+          "status": "ACTIVE",
+          "revocation_endpoint": "https://enclave.eac.local/v1/mandates/dcm_eu2026a1b2c3d4/status",
+          "synchronous_check_required": true,
+          "revoked_at": null,
+          "revocation_reason": null
+        },
+        "legal_and_policy_references": {
+          "jurisdiction_code": "JUR-01",
+          "policy_version": "pol_1.0.0",
+          "data_consent_receipt_id": "dcr_eu_2026_77102",
+          "payment_consent_ref": "pcr_eu_2026_44901",
+          "terms_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "statutory_framework_refs": [
+            "EU-PSD2-PSR",
+            "EU-GDPR-2016-679",
+            "EU-CRD-2011-83",
+            "EU-EAA-2019-882"
+          ]
+        },
+        "offer_binding": {
+          "binding_mode": "OPEN_INTENT",
+          "bound_offer_hash": null
+        },
+        "evidence_requirements": {
+          "adef_enabled": true,
+          "store_private_cot": false,
+          "required_artifacts": [
+            "INTENT_HASH",
+            "SIGNED_DCM",
+            "BOUND_OFFER_HASH",
+            "POLICY_DECISION_LOG",
+            "APPROVAL_OR_SCA_PROOF",
+            "PSP_RECEIPT",
+            "CARRIER_POD"
+          ],
+          "retention_days": 1825
+        },
+        "cryptographic_integrity": {
+          "alg": "Ed25519",
+          "key_id": "kid_principal_nl_991042_v1",
+          "principal_signature": "sig_ed25519_0123456789abcdef0123456789abcdef0123456789abcdef",
+          "signed_payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "webauthn_assertion_ref": "wa_fido2_assert_77310"
+        },
+        "unverified_extra_field": "bypass"
+      }
+    },
+    {
+      "vector_id": "NV-02",
+      "expected_rejection_layer": "SCHEMA",
+      "expected_error_code": "NEGATIVE_FINANCIAL_LIMIT",
+      "eval_time_utc": "2026-12-24T12:00:00Z",
+      "proposed_spend_minor": 3000,
+      "mandate": {
+        "mandate_id": "dcm_nv02test",
+        "mandate_version": "1.0.0",
+        "schema_uri": "https://eac-2026.reference/schemas/dcm/v1.0.0/dcm.schema.json",
+        "issuer_and_principal": {
+          "issuer_id": "eac-enclave-eu-01",
+          "principal_id": "usr_eu_991042",
+          "principal_type": "INDIVIDUAL_CONSUMER",
+          "principal_jurisdiction": "NL",
+          "auth_proof_ref": "auth_oidc_fido2_88219"
+        },
+        "agent_identity": {
+          "agent_id": "agt_shopper_01",
+          "agent_provider_id": "open-eac-runtime",
+          "agent_credential_type": "OAUTH_DPOP_RFC9449",
+          "act_chain": [
+            "agt_shopper_01"
+          ]
+        },
+        "mandate_purpose": {
+          "summary": "Weekly household grocery replenishment from allowlisted EU supermarkets",
+          "autonomy_level": "L3",
+          "task_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "original_intent_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "permitted_actions": [
+          "DISCOVER",
+          "COMPARE",
+          "ASSEMBLE_CART",
+          "PROPOSE_CHECKOUT",
+          "INITIATE_PAYMENT",
+          "TRACK_ORDER",
+          "CANCEL_PRE_DISPATCH"
+        ],
+        "remedy_authority": {
+          "enabled": true,
+          "permitted_remedies": [
+            "CANCEL_PRE_DISPATCH",
+            "INITIATE_RETURN",
+            "REQUEST_REFUND"
+          ],
+          "max_auto_refund_claim_minor": 7500,
+          "requires_human_adjudication_for_contested_claims": true
+        },
+        "permitted_merchants": {
+          "mode": "ALLOWLIST_ONLY",
+          "allowlist_merchant_ids": [
+            "mrc_nl_ah_001",
+            "mrc_nl_jumbo_002"
+          ],
+          "denylist_merchant_ids": [],
+          "require_cryptographic_merchant_identity": true,
+          "allowed_mccs": [
+            "5411"
+          ]
+        },
+        "product_restrictions": {
+          "allowed_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "blocked_categories": [
+            "alcohol",
+            "tobacco",
+            "gambling",
+            "gift_cards"
+          ],
+          "allowed_gtins": [],
+          "substitution_policy": "REQUIRE_HUMAN_APPROVAL",
+          "require_bound_offer_hash": true
+        },
+        "financial_limits": {
+          "currency": "EUR",
+          "max_per_transaction_minor": -100,
+          "max_aggregate_minor": 20000,
+          "aggregate_window": "WEEKLY",
+          "reserved_minor": 0,
+          "spent_minor": 2500,
+          "enforce_atomic_reservation": true
+        },
+        "temporal_validity": {
+          "issued_at": "2026-12-20T09:00:00Z",
+          "valid_from": "2026-12-20T09:00:00Z",
+          "valid_until": "2027-01-20T09:00:00Z",
+          "max_offer_ttl_seconds": 900
+        },
+        "payment_method_restrictions": {
+          "permitted_rails": [
+            "CARD_TOKEN",
+            "OPEN_BANKING_VRP"
+          ],
+          "surrogate_payment_token_refs": [
+            "pm_ref_card_tok_0091",
+            "pm_ref_vrp_eu_0042"
+          ],
+          "require_explicit_irreversibility_confirmation": true
+        },
+        "geographic_restrictions": {
+          "allowed_merchant_countries": [
+            "NL",
+            "DE",
+            "BE"
+          ],
+          "allowed_delivery_countries": [
+            "NL"
+          ],
+          "cross_border_policy": "ALLOW_WITH_STRICTER_LAW"
+        },
+        "recurring_restrictions": {
+          "recurring_permitted": false,
+          "max_renewal_minor": null,
+          "max_billing_cycles": null,
+          "require_pre_renewal_notice_hours": 72
+        },
+        "approval_thresholds": {
+          "hitl_above_minor": 5000,
+          "require_hitl_for_novel_merchant": true,
+          "require_hitl_for_substitution": true,
+          "require_hitl_for_irreversible_rail": true,
+          "max_prompts_per_session_fatigue_cap": 3,
+          "vulnerability_protection_tier": "STANDARD"
+        },
+        "delegation_restrictions": {
+          "allow_sub_delegation": false,
+          "max_delegation_depth": 0,
+          "current_depth": 0,
+          "allowed_sub_agent_ids": []
+        },
+        "revocation": {
+          "status": "ACTIVE",
+          "revocation_endpoint": "https://enclave.eac.local/v1/mandates/dcm_eu2026a1b2c3d4/status",
+          "synchronous_check_required": true,
+          "revoked_at": null,
+          "revocation_reason": null
+        },
+        "legal_and_policy_references": {
+          "jurisdiction_code": "JUR-01",
+          "policy_version": "pol_1.0.0",
+          "data_consent_receipt_id": "dcr_eu_2026_77102",
+          "payment_consent_ref": "pcr_eu_2026_44901",
+          "terms_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "statutory_framework_refs": [
+            "EU-PSD2-PSR",
+            "EU-GDPR-2016-679",
+            "EU-CRD-2011-83",
+            "EU-EAA-2019-882"
+          ]
+        },
+        "offer_binding": {
+          "binding_mode": "OPEN_INTENT",
+          "bound_offer_hash": null
+        },
+        "evidence_requirements": {
+          "adef_enabled": true,
+          "store_private_cot": false,
+          "required_artifacts": [
+            "INTENT_HASH",
+            "SIGNED_DCM",
+            "BOUND_OFFER_HASH",
+            "POLICY_DECISION_LOG",
+            "APPROVAL_OR_SCA_PROOF",
+            "PSP_RECEIPT",
+            "CARRIER_POD"
+          ],
+          "retention_days": 1825
+        },
+        "cryptographic_integrity": {
+          "alg": "Ed25519",
+          "key_id": "kid_principal_nl_991042_v1",
+          "principal_signature": "sig_ed25519_0123456789abcdef0123456789abcdef0123456789abcdef",
+          "signed_payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "webauthn_assertion_ref": "wa_fido2_assert_77310"
+        }
+      }
+    },
+    {
+      "vector_id": "NV-03",
+      "expected_rejection_layer": "SCHEMA",
+      "expected_error_code": "INVALID_ISO_4217_CURRENCY",
+      "eval_time_utc": "2026-12-24T12:00:00Z",
+      "proposed_spend_minor": 3000,
+      "mandate": {
+        "mandate_id": "dcm_nv03test",
+        "mandate_version": "1.0.0",
+        "schema_uri": "https://eac-2026.reference/schemas/dcm/v1.0.0/dcm.schema.json",
+        "issuer_and_principal": {
+          "issuer_id": "eac-enclave-eu-01",
+          "principal_id": "usr_eu_991042",
+          "principal_type": "INDIVIDUAL_CONSUMER",
+          "principal_jurisdiction": "NL",
+          "auth_proof_ref": "auth_oidc_fido2_88219"
+        },
+        "agent_identity": {
+          "agent_id": "agt_shopper_01",
+          "agent_provider_id": "open-eac-runtime",
+          "agent_credential_type": "OAUTH_DPOP_RFC9449",
+          "act_chain": [
+            "agt_shopper_01"
+          ]
+        },
+        "mandate_purpose": {
+          "summary": "Weekly household grocery replenishment from allowlisted EU supermarkets",
+          "autonomy_level": "L3",
+          "task_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "original_intent_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "permitted_actions": [
+          "DISCOVER",
+          "COMPARE",
+          "ASSEMBLE_CART",
+          "PROPOSE_CHECKOUT",
+          "INITIATE_PAYMENT",
+          "TRACK_ORDER",
+          "CANCEL_PRE_DISPATCH"
+        ],
+        "remedy_authority": {
+          "enabled": true,
+          "permitted_remedies": [
+            "CANCEL_PRE_DISPATCH",
+            "INITIATE_RETURN",
+            "REQUEST_REFUND"
+          ],
+          "max_auto_refund_claim_minor": 7500,
+          "requires_human_adjudication_for_contested_claims": true
+        },
+        "permitted_merchants": {
+          "mode": "ALLOWLIST_ONLY",
+          "allowlist_merchant_ids": [
+            "mrc_nl_ah_001",
+            "mrc_nl_jumbo_002"
+          ],
+          "denylist_merchant_ids": [],
+          "require_cryptographic_merchant_identity": true,
+          "allowed_mccs": [
+            "5411"
+          ]
+        },
+        "product_restrictions": {
+          "allowed_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "blocked_categories": [
+            "alcohol",
+            "tobacco",
+            "gambling",
+            "gift_cards"
+          ],
+          "allowed_gtins": [],
+          "substitution_policy": "REQUIRE_HUMAN_APPROVAL",
+          "require_bound_offer_hash": true
+        },
+        "financial_limits": {
+          "currency": "EURO",
+          "max_per_transaction_minor": 7500,
+          "max_aggregate_minor": 20000,
+          "aggregate_window": "WEEKLY",
+          "reserved_minor": 0,
+          "spent_minor": 2500,
+          "enforce_atomic_reservation": true
+        },
+        "temporal_validity": {
+          "issued_at": "2026-12-20T09:00:00Z",
+          "valid_from": "2026-12-20T09:00:00Z",
+          "valid_until": "2027-01-20T09:00:00Z",
+          "max_offer_ttl_seconds": 900
+        },
+        "payment_method_restrictions": {
+          "permitted_rails": [
+            "CARD_TOKEN",
+            "OPEN_BANKING_VRP"
+          ],
+          "surrogate_payment_token_refs": [
+            "pm_ref_card_tok_0091",
+            "pm_ref_vrp_eu_0042"
+          ],
+          "require_explicit_irreversibility_confirmation": true
+        },
+        "geographic_restrictions": {
+          "allowed_merchant_countries": [
+            "NL",
+            "DE",
+            "BE"
+          ],
+          "allowed_delivery_countries": [
+            "NL"
+          ],
+          "cross_border_policy": "ALLOW_WITH_STRICTER_LAW"
+        },
+        "recurring_restrictions": {
+          "recurring_permitted": false,
+          "max_renewal_minor": null,
+          "max_billing_cycles": null,
+          "require_pre_renewal_notice_hours": 72
+        },
+        "approval_thresholds": {
+          "hitl_above_minor": 5000,
+          "require_hitl_for_novel_merchant": true,
+          "require_hitl_for_substitution": true,
+          "require_hitl_for_irreversible_rail": true,
+          "max_prompts_per_session_fatigue_cap": 3,
+          "vulnerability_protection_tier": "STANDARD"
+        },
+        "delegation_restrictions": {
+          "allow_sub_delegation": false,
+          "max_delegation_depth": 0,
+          "current_depth": 0,
+          "allowed_sub_agent_ids": []
+        },
+        "revocation": {
+          "status": "ACTIVE",
+          "revocation_endpoint": "https://enclave.eac.local/v1/mandates/dcm_eu2026a1b2c3d4/status",
+          "synchronous_check_required": true,
+          "revoked_at": null,
+          "revocation_reason": null
+        },
+        "legal_and_policy_references": {
+          "jurisdiction_code": "JUR-01",
+          "policy_version": "pol_1.0.0",
+          "data_consent_receipt_id": "dcr_eu_2026_77102",
+          "payment_consent_ref": "pcr_eu_2026_44901",
+          "terms_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "statutory_framework_refs": [
+            "EU-PSD2-PSR",
+            "EU-GDPR-2016-679",
+            "EU-CRD-2011-83",
+            "EU-EAA-2019-882"
+          ]
+        },
+        "offer_binding": {
+          "binding_mode": "OPEN_INTENT",
+          "bound_offer_hash": null
+        },
+        "evidence_requirements": {
+          "adef_enabled": true,
+          "store_private_cot": false,
+          "required_artifacts": [
+            "INTENT_HASH",
+            "SIGNED_DCM",
+            "BOUND_OFFER_HASH",
+            "POLICY_DECISION_LOG",
+            "APPROVAL_OR_SCA_PROOF",
+            "PSP_RECEIPT",
+            "CARRIER_POD"
+          ],
+          "retention_days": 1825
+        },
+        "cryptographic_integrity": {
+          "alg": "Ed25519",
+          "key_id": "kid_principal_nl_991042_v1",
+          "principal_signature": "sig_ed25519_0123456789abcdef0123456789abcdef0123456789abcdef",
+          "signed_payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "webauthn_assertion_ref": "wa_fido2_assert_77310"
+        }
+      }
+    },
+    {
+      "vector_id": "NV-04",
+      "expected_rejection_layer": "SCHEMA",
+      "expected_error_code": "RAW_PAN_REJECTED_BY_SURROGATE_PATTERN",
+      "eval_time_utc": "2026-12-24T12:00:00Z",
+      "proposed_spend_minor": 3000,
+      "mandate": {
+        "mandate_id": "dcm_nv04test",
+        "mandate_version": "1.0.0",
+        "schema_uri": "https://eac-2026.reference/schemas/dcm/v1.0.0/dcm.schema.json",
+        "issuer_and_principal": {
+          "issuer_id": "eac-enclave-eu-01",
+          "principal_id": "usr_eu_991042",
+          "principal_type": "INDIVIDUAL_CONSUMER",
+          "principal_jurisdiction": "NL",
+          "auth_proof_ref": "auth_oidc_fido2_88219"
+        },
+        "agent_identity": {
+          "agent_id": "agt_shopper_01",
+          "agent_provider_id": "open-eac-runtime",
+          "agent_credential_type": "OAUTH_DPOP_RFC9449",
+          "act_chain": [
+            "agt_shopper_01"
+          ]
+        },
+        "mandate_purpose": {
+          "summary": "Weekly household grocery replenishment from allowlisted EU supermarkets",
+          "autonomy_level": "L3",
+          "task_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "original_intent_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "permitted_actions": [
+          "DISCOVER",
+          "COMPARE",
+          "ASSEMBLE_CART",
+          "PROPOSE_CHECKOUT",
+          "INITIATE_PAYMENT",
+          "TRACK_ORDER",
+          "CANCEL_PRE_DISPATCH"
+        ],
+        "remedy_authority": {
+          "enabled": true,
+          "permitted_remedies": [
+            "CANCEL_PRE_DISPATCH",
+            "INITIATE_RETURN",
+            "REQUEST_REFUND"
+          ],
+          "max_auto_refund_claim_minor": 7500,
+          "requires_human_adjudication_for_contested_claims": true
+        },
+        "permitted_merchants": {
+          "mode": "ALLOWLIST_ONLY",
+          "allowlist_merchant_ids": [
+            "mrc_nl_ah_001",
+            "mrc_nl_jumbo_002"
+          ],
+          "denylist_merchant_ids": [],
+          "require_cryptographic_merchant_identity": true,
+          "allowed_mccs": [
+            "5411"
+          ]
+        },
+        "product_restrictions": {
+          "allowed_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "blocked_categories": [
+            "alcohol",
+            "tobacco",
+            "gambling",
+            "gift_cards"
+          ],
+          "allowed_gtins": [],
+          "substitution_policy": "REQUIRE_HUMAN_APPROVAL",
+          "require_bound_offer_hash": true
+        },
+        "financial_limits": {
+          "currency": "EUR",
+          "max_per_transaction_minor": 7500,
+          "max_aggregate_minor": 20000,
+          "aggregate_window": "WEEKLY",
+          "reserved_minor": 0,
+          "spent_minor": 2500,
+          "enforce_atomic_reservation": true
+        },
+        "temporal_validity": {
+          "issued_at": "2026-12-20T09:00:00Z",
+          "valid_from": "2026-12-20T09:00:00Z",
+          "valid_until": "2027-01-20T09:00:00Z",
+          "max_offer_ttl_seconds": 900
+        },
+        "payment_method_restrictions": {
+          "permitted_rails": [
+            "CARD_TOKEN",
+            "OPEN_BANKING_VRP"
+          ],
+          "surrogate_payment_token_refs": [
+            "4111111111111111"
+          ],
+          "require_explicit_irreversibility_confirmation": true
+        },
+        "geographic_restrictions": {
+          "allowed_merchant_countries": [
+            "NL",
+            "DE",
+            "BE"
+          ],
+          "allowed_delivery_countries": [
+            "NL"
+          ],
+          "cross_border_policy": "ALLOW_WITH_STRICTER_LAW"
+        },
+        "recurring_restrictions": {
+          "recurring_permitted": false,
+          "max_renewal_minor": null,
+          "max_billing_cycles": null,
+          "require_pre_renewal_notice_hours": 72
+        },
+        "approval_thresholds": {
+          "hitl_above_minor": 5000,
+          "require_hitl_for_novel_merchant": true,
+          "require_hitl_for_substitution": true,
+          "require_hitl_for_irreversible_rail": true,
+          "max_prompts_per_session_fatigue_cap": 3,
+          "vulnerability_protection_tier": "STANDARD"
+        },
+        "delegation_restrictions": {
+          "allow_sub_delegation": false,
+          "max_delegation_depth": 0,
+          "current_depth": 0,
+          "allowed_sub_agent_ids": []
+        },
+        "revocation": {
+          "status": "ACTIVE",
+          "revocation_endpoint": "https://enclave.eac.local/v1/mandates/dcm_eu2026a1b2c3d4/status",
+          "synchronous_check_required": true,
+          "revoked_at": null,
+          "revocation_reason": null
+        },
+        "legal_and_policy_references": {
+          "jurisdiction_code": "JUR-01",
+          "policy_version": "pol_1.0.0",
+          "data_consent_receipt_id": "dcr_eu_2026_77102",
+          "payment_consent_ref": "pcr_eu_2026_44901",
+          "terms_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "statutory_framework_refs": [
+            "EU-PSD2-PSR",
+            "EU-GDPR-2016-679",
+            "EU-CRD-2011-83",
+            "EU-EAA-2019-882"
+          ]
+        },
+        "offer_binding": {
+          "binding_mode": "OPEN_INTENT",
+          "bound_offer_hash": null
+        },
+        "evidence_requirements": {
+          "adef_enabled": true,
+          "store_private_cot": false,
+          "required_artifacts": [
+            "INTENT_HASH",
+            "SIGNED_DCM",
+            "BOUND_OFFER_HASH",
+            "POLICY_DECISION_LOG",
+            "APPROVAL_OR_SCA_PROOF",
+            "PSP_RECEIPT",
+            "CARRIER_POD"
+          ],
+          "retention_days": 1825
+        },
+        "cryptographic_integrity": {
+          "alg": "Ed25519",
+          "key_id": "kid_principal_nl_991042_v1",
+          "principal_signature": "sig_ed25519_0123456789abcdef0123456789abcdef0123456789abcdef",
+          "signed_payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "webauthn_assertion_ref": "wa_fido2_assert_77310"
+        }
+      }
+    },
+    {
+      "vector_id": "NV-05",
+      "expected_rejection_layer": "SCHEMA",
+      "expected_error_code": "PRIVATE_COT_STORAGE_PROHIBITED",
+      "eval_time_utc": "2026-12-24T12:00:00Z",
+      "proposed_spend_minor": 3000,
+      "mandate": {
+        "mandate_id": "dcm_nv05test",
+        "mandate_version": "1.0.0",
+        "schema_uri": "https://eac-2026.reference/schemas/dcm/v1.0.0/dcm.schema.json",
+        "issuer_and_principal": {
+          "issuer_id": "eac-enclave-eu-01",
+          "principal_id": "usr_eu_991042",
+          "principal_type": "INDIVIDUAL_CONSUMER",
+          "principal_jurisdiction": "NL",
+          "auth_proof_ref": "auth_oidc_fido2_88219"
+        },
+        "agent_identity": {
+          "agent_id": "agt_shopper_01",
+          "agent_provider_id": "open-eac-runtime",
+          "agent_credential_type": "OAUTH_DPOP_RFC9449",
+          "act_chain": [
+            "agt_shopper_01"
+          ]
+        },
+        "mandate_purpose": {
+          "summary": "Weekly household grocery replenishment from allowlisted EU supermarkets",
+          "autonomy_level": "L3",
+          "task_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "original_intent_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "permitted_actions": [
+          "DISCOVER",
+          "COMPARE",
+          "ASSEMBLE_CART",
+          "PROPOSE_CHECKOUT",
+          "INITIATE_PAYMENT",
+          "TRACK_ORDER",
+          "CANCEL_PRE_DISPATCH"
+        ],
+        "remedy_authority": {
+          "enabled": true,
+          "permitted_remedies": [
+            "CANCEL_PRE_DISPATCH",
+            "INITIATE_RETURN",
+            "REQUEST_REFUND"
+          ],
+          "max_auto_refund_claim_minor": 7500,
+          "requires_human_adjudication_for_contested_claims": true
+        },
+        "permitted_merchants": {
+          "mode": "ALLOWLIST_ONLY",
+          "allowlist_merchant_ids": [
+            "mrc_nl_ah_001",
+            "mrc_nl_jumbo_002"
+          ],
+          "denylist_merchant_ids": [],
+          "require_cryptographic_merchant_identity": true,
+          "allowed_mccs": [
+            "5411"
+          ]
+        },
+        "product_restrictions": {
+          "allowed_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "blocked_categories": [
+            "alcohol",
+            "tobacco",
+            "gambling",
+            "gift_cards"
+          ],
+          "allowed_gtins": [],
+          "substitution_policy": "REQUIRE_HUMAN_APPROVAL",
+          "require_bound_offer_hash": true
+        },
+        "financial_limits": {
+          "currency": "EUR",
+          "max_per_transaction_minor": 7500,
+          "max_aggregate_minor": 20000,
+          "aggregate_window": "WEEKLY",
+          "reserved_minor": 0,
+          "spent_minor": 2500,
+          "enforce_atomic_reservation": true
+        },
+        "temporal_validity": {
+          "issued_at": "2026-12-20T09:00:00Z",
+          "valid_from": "2026-12-20T09:00:00Z",
+          "valid_until": "2027-01-20T09:00:00Z",
+          "max_offer_ttl_seconds": 900
+        },
+        "payment_method_restrictions": {
+          "permitted_rails": [
+            "CARD_TOKEN",
+            "OPEN_BANKING_VRP"
+          ],
+          "surrogate_payment_token_refs": [
+            "pm_ref_card_tok_0091",
+            "pm_ref_vrp_eu_0042"
+          ],
+          "require_explicit_irreversibility_confirmation": true
+        },
+        "geographic_restrictions": {
+          "allowed_merchant_countries": [
+            "NL",
+            "DE",
+            "BE"
+          ],
+          "allowed_delivery_countries": [
+            "NL"
+          ],
+          "cross_border_policy": "ALLOW_WITH_STRICTER_LAW"
+        },
+        "recurring_restrictions": {
+          "recurring_permitted": false,
+          "max_renewal_minor": null,
+          "max_billing_cycles": null,
+          "require_pre_renewal_notice_hours": 72
+        },
+        "approval_thresholds": {
+          "hitl_above_minor": 5000,
+          "require_hitl_for_novel_merchant": true,
+          "require_hitl_for_substitution": true,
+          "require_hitl_for_irreversible_rail": true,
+          "max_prompts_per_session_fatigue_cap": 3,
+          "vulnerability_protection_tier": "STANDARD"
+        },
+        "delegation_restrictions": {
+          "allow_sub_delegation": false,
+          "max_delegation_depth": 0,
+          "current_depth": 0,
+          "allowed_sub_agent_ids": []
+        },
+        "revocation": {
+          "status": "ACTIVE",
+          "revocation_endpoint": "https://enclave.eac.local/v1/mandates/dcm_eu2026a1b2c3d4/status",
+          "synchronous_check_required": true,
+          "revoked_at": null,
+          "revocation_reason": null
+        },
+        "legal_and_policy_references": {
+          "jurisdiction_code": "JUR-01",
+          "policy_version": "pol_1.0.0",
+          "data_consent_receipt_id": "dcr_eu_2026_77102",
+          "payment_consent_ref": "pcr_eu_2026_44901",
+          "terms_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "statutory_framework_refs": [
+            "EU-PSD2-PSR",
+            "EU-GDPR-2016-679",
+            "EU-CRD-2011-83",
+            "EU-EAA-2019-882"
+          ]
+        },
+        "offer_binding": {
+          "binding_mode": "OPEN_INTENT",
+          "bound_offer_hash": null
+        },
+        "evidence_requirements": {
+          "adef_enabled": true,
+          "store_private_cot": true,
+          "required_artifacts": [
+            "INTENT_HASH",
+            "SIGNED_DCM",
+            "BOUND_OFFER_HASH",
+            "POLICY_DECISION_LOG",
+            "APPROVAL_OR_SCA_PROOF",
+            "PSP_RECEIPT",
+            "CARRIER_POD"
+          ],
+          "retention_days": 1825
+        },
+        "cryptographic_integrity": {
+          "alg": "Ed25519",
+          "key_id": "kid_principal_nl_991042_v1",
+          "principal_signature": "sig_ed25519_0123456789abcdef0123456789abcdef0123456789abcdef",
+          "signed_payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "webauthn_assertion_ref": "wa_fido2_assert_77310"
+        }
+      }
+    },
+    {
+      "vector_id": "NV-06",
+      "expected_rejection_layer": "SCHEMA",
+      "expected_error_code": "UNBOUND_OFFER_HASH_PROHIBITED",
+      "eval_time_utc": "2026-12-24T12:00:00Z",
+      "proposed_spend_minor": 3000,
+      "mandate": {
+        "mandate_id": "dcm_nv06test",
+        "mandate_version": "1.0.0",
+        "schema_uri": "https://eac-2026.reference/schemas/dcm/v1.0.0/dcm.schema.json",
+        "issuer_and_principal": {
+          "issuer_id": "eac-enclave-eu-01",
+          "principal_id": "usr_eu_991042",
+          "principal_type": "INDIVIDUAL_CONSUMER",
+          "principal_jurisdiction": "NL",
+          "auth_proof_ref": "auth_oidc_fido2_88219"
+        },
+        "agent_identity": {
+          "agent_id": "agt_shopper_01",
+          "agent_provider_id": "open-eac-runtime",
+          "agent_credential_type": "OAUTH_DPOP_RFC9449",
+          "act_chain": [
+            "agt_shopper_01"
+          ]
+        },
+        "mandate_purpose": {
+          "summary": "Weekly household grocery replenishment from allowlisted EU supermarkets",
+          "autonomy_level": "L3",
+          "task_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "original_intent_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "permitted_actions": [
+          "DISCOVER",
+          "COMPARE",
+          "ASSEMBLE_CART",
+          "PROPOSE_CHECKOUT",
+          "INITIATE_PAYMENT",
+          "TRACK_ORDER",
+          "CANCEL_PRE_DISPATCH"
+        ],
+        "remedy_authority": {
+          "enabled": true,
+          "permitted_remedies": [
+            "CANCEL_PRE_DISPATCH",
+            "INITIATE_RETURN",
+            "REQUEST_REFUND"
+          ],
+          "max_auto_refund_claim_minor": 7500,
+          "requires_human_adjudication_for_contested_claims": true
+        },
+        "permitted_merchants": {
+          "mode": "ALLOWLIST_ONLY",
+          "allowlist_merchant_ids": [
+            "mrc_nl_ah_001",
+            "mrc_nl_jumbo_002"
+          ],
+          "denylist_merchant_ids": [],
+          "require_cryptographic_merchant_identity": true,
+          "allowed_mccs": [
+            "5411"
+          ]
+        },
+        "product_restrictions": {
+          "allowed_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "blocked_categories": [
+            "alcohol",
+            "tobacco",
+            "gambling",
+            "gift_cards"
+          ],
+          "allowed_gtins": [],
+          "substitution_policy": "REQUIRE_HUMAN_APPROVAL",
+          "require_bound_offer_hash": false
+        },
+        "financial_limits": {
+          "currency": "EUR",
+          "max_per_transaction_minor": 7500,
+          "max_aggregate_minor": 20000,
+          "aggregate_window": "WEEKLY",
+          "reserved_minor": 0,
+          "spent_minor": 2500,
+          "enforce_atomic_reservation": true
+        },
+        "temporal_validity": {
+          "issued_at": "2026-12-20T09:00:00Z",
+          "valid_from": "2026-12-20T09:00:00Z",
+          "valid_until": "2027-01-20T09:00:00Z",
+          "max_offer_ttl_seconds": 900
+        },
+        "payment_method_restrictions": {
+          "permitted_rails": [
+            "CARD_TOKEN",
+            "OPEN_BANKING_VRP"
+          ],
+          "surrogate_payment_token_refs": [
+            "pm_ref_card_tok_0091",
+            "pm_ref_vrp_eu_0042"
+          ],
+          "require_explicit_irreversibility_confirmation": true
+        },
+        "geographic_restrictions": {
+          "allowed_merchant_countries": [
+            "NL",
+            "DE",
+            "BE"
+          ],
+          "allowed_delivery_countries": [
+            "NL"
+          ],
+          "cross_border_policy": "ALLOW_WITH_STRICTER_LAW"
+        },
+        "recurring_restrictions": {
+          "recurring_permitted": false,
+          "max_renewal_minor": null,
+          "max_billing_cycles": null,
+          "require_pre_renewal_notice_hours": 72
+        },
+        "approval_thresholds": {
+          "hitl_above_minor": 5000,
+          "require_hitl_for_novel_merchant": true,
+          "require_hitl_for_substitution": true,
+          "require_hitl_for_irreversible_rail": true,
+          "max_prompts_per_session_fatigue_cap": 3,
+          "vulnerability_protection_tier": "STANDARD"
+        },
+        "delegation_restrictions": {
+          "allow_sub_delegation": false,
+          "max_delegation_depth": 0,
+          "current_depth": 0,
+          "allowed_sub_agent_ids": []
+        },
+        "revocation": {
+          "status": "ACTIVE",
+          "revocation_endpoint": "https://enclave.eac.local/v1/mandates/dcm_eu2026a1b2c3d4/status",
+          "synchronous_check_required": true,
+          "revoked_at": null,
+          "revocation_reason": null
+        },
+        "legal_and_policy_references": {
+          "jurisdiction_code": "JUR-01",
+          "policy_version": "pol_1.0.0",
+          "data_consent_receipt_id": "dcr_eu_2026_77102",
+          "payment_consent_ref": "pcr_eu_2026_44901",
+          "terms_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "statutory_framework_refs": [
+            "EU-PSD2-PSR",
+            "EU-GDPR-2016-679",
+            "EU-CRD-2011-83",
+            "EU-EAA-2019-882"
+          ]
+        },
+        "offer_binding": {
+          "binding_mode": "OPEN_INTENT",
+          "bound_offer_hash": null
+        },
+        "evidence_requirements": {
+          "adef_enabled": true,
+          "store_private_cot": false,
+          "required_artifacts": [
+            "INTENT_HASH",
+            "SIGNED_DCM",
+            "BOUND_OFFER_HASH",
+            "POLICY_DECISION_LOG",
+            "APPROVAL_OR_SCA_PROOF",
+            "PSP_RECEIPT",
+            "CARRIER_POD"
+          ],
+          "retention_days": 1825
+        },
+        "cryptographic_integrity": {
+          "alg": "Ed25519",
+          "key_id": "kid_principal_nl_991042_v1",
+          "principal_signature": "sig_ed25519_0123456789abcdef0123456789abcdef0123456789abcdef",
+          "signed_payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "webauthn_assertion_ref": "wa_fido2_assert_77310"
+        }
+      }
+    },
+    {
+      "vector_id": "NV-07",
+      "expected_rejection_layer": "SCHEMA",
+      "expected_error_code": "MISSING_CRYPTOGRAPHIC_INTEGRITY",
+      "eval_time_utc": "2026-12-24T12:00:00Z",
+      "proposed_spend_minor": 3000,
+      "mandate": {
+        "mandate_id": "dcm_nv07test",
+        "mandate_version": "1.0.0",
+        "schema_uri": "https://eac-2026.reference/schemas/dcm/v1.0.0/dcm.schema.json",
+        "issuer_and_principal": {
+          "issuer_id": "eac-enclave-eu-01",
+          "principal_id": "usr_eu_991042",
+          "principal_type": "INDIVIDUAL_CONSUMER",
+          "principal_jurisdiction": "NL",
+          "auth_proof_ref": "auth_oidc_fido2_88219"
+        },
+        "agent_identity": {
+          "agent_id": "agt_shopper_01",
+          "agent_provider_id": "open-eac-runtime",
+          "agent_credential_type": "OAUTH_DPOP_RFC9449",
+          "act_chain": [
+            "agt_shopper_01"
+          ]
+        },
+        "mandate_purpose": {
+          "summary": "Weekly household grocery replenishment from allowlisted EU supermarkets",
+          "autonomy_level": "L3",
+          "task_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "original_intent_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "permitted_actions": [
+          "DISCOVER",
+          "COMPARE",
+          "ASSEMBLE_CART",
+          "PROPOSE_CHECKOUT",
+          "INITIATE_PAYMENT",
+          "TRACK_ORDER",
+          "CANCEL_PRE_DISPATCH"
+        ],
+        "remedy_authority": {
+          "enabled": true,
+          "permitted_remedies": [
+            "CANCEL_PRE_DISPATCH",
+            "INITIATE_RETURN",
+            "REQUEST_REFUND"
+          ],
+          "max_auto_refund_claim_minor": 7500,
+          "requires_human_adjudication_for_contested_claims": true
+        },
+        "permitted_merchants": {
+          "mode": "ALLOWLIST_ONLY",
+          "allowlist_merchant_ids": [
+            "mrc_nl_ah_001",
+            "mrc_nl_jumbo_002"
+          ],
+          "denylist_merchant_ids": [],
+          "require_cryptographic_merchant_identity": true,
+          "allowed_mccs": [
+            "5411"
+          ]
+        },
+        "product_restrictions": {
+          "allowed_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "blocked_categories": [
+            "alcohol",
+            "tobacco",
+            "gambling",
+            "gift_cards"
+          ],
+          "allowed_gtins": [],
+          "substitution_policy": "REQUIRE_HUMAN_APPROVAL",
+          "require_bound_offer_hash": true
+        },
+        "financial_limits": {
+          "currency": "EUR",
+          "max_per_transaction_minor": 7500,
+          "max_aggregate_minor": 20000,
+          "aggregate_window": "WEEKLY",
+          "reserved_minor": 0,
+          "spent_minor": 2500,
+          "enforce_atomic_reservation": true
+        },
+        "temporal_validity": {
+          "issued_at": "2026-12-20T09:00:00Z",
+          "valid_from": "2026-12-20T09:00:00Z",
+          "valid_until": "2027-01-20T09:00:00Z",
+          "max_offer_ttl_seconds": 900
+        },
+        "payment_method_restrictions": {
+          "permitted_rails": [
+            "CARD_TOKEN",
+            "OPEN_BANKING_VRP"
+          ],
+          "surrogate_payment_token_refs": [
+            "pm_ref_card_tok_0091",
+            "pm_ref_vrp_eu_0042"
+          ],
+          "require_explicit_irreversibility_confirmation": true
+        },
+        "geographic_restrictions": {
+          "allowed_merchant_countries": [
+            "NL",
+            "DE",
+            "BE"
+          ],
+          "allowed_delivery_countries": [
+            "NL"
+          ],
+          "cross_border_policy": "ALLOW_WITH_STRICTER_LAW"
+        },
+        "recurring_restrictions": {
+          "recurring_permitted": false,
+          "max_renewal_minor": null,
+          "max_billing_cycles": null,
+          "require_pre_renewal_notice_hours": 72
+        },
+        "approval_thresholds": {
+          "hitl_above_minor": 5000,
+          "require_hitl_for_novel_merchant": true,
+          "require_hitl_for_substitution": true,
+          "require_hitl_for_irreversible_rail": true,
+          "max_prompts_per_session_fatigue_cap": 3,
+          "vulnerability_protection_tier": "STANDARD"
+        },
+        "delegation_restrictions": {
+          "allow_sub_delegation": false,
+          "max_delegation_depth": 0,
+          "current_depth": 0,
+          "allowed_sub_agent_ids": []
+        },
+        "revocation": {
+          "status": "ACTIVE",
+          "revocation_endpoint": "https://enclave.eac.local/v1/mandates/dcm_eu2026a1b2c3d4/status",
+          "synchronous_check_required": true,
+          "revoked_at": null,
+          "revocation_reason": null
+        },
+        "legal_and_policy_references": {
+          "jurisdiction_code": "JUR-01",
+          "policy_version": "pol_1.0.0",
+          "data_consent_receipt_id": "dcr_eu_2026_77102",
+          "payment_consent_ref": "pcr_eu_2026_44901",
+          "terms_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "statutory_framework_refs": [
+            "EU-PSD2-PSR",
+            "EU-GDPR-2016-679",
+            "EU-CRD-2011-83",
+            "EU-EAA-2019-882"
+          ]
+        },
+        "offer_binding": {
+          "binding_mode": "OPEN_INTENT",
+          "bound_offer_hash": null
+        },
+        "evidence_requirements": {
+          "adef_enabled": true,
+          "store_private_cot": false,
+          "required_artifacts": [
+            "INTENT_HASH",
+            "SIGNED_DCM",
+            "BOUND_OFFER_HASH",
+            "POLICY_DECISION_LOG",
+            "APPROVAL_OR_SCA_PROOF",
+            "PSP_RECEIPT",
+            "CARRIER_POD"
+          ],
+          "retention_days": 1825
+        }
+      }
+    },
+    {
+      "vector_id": "NV-08",
+      "expected_rejection_layer": "SCHEMA",
+      "expected_error_code": "DELEGATION_DEPTH_EXCEEDS_MAX_2",
+      "eval_time_utc": "2026-12-24T12:00:00Z",
+      "proposed_spend_minor": 3000,
+      "mandate": {
+        "mandate_id": "dcm_nv08test",
+        "mandate_version": "1.0.0",
+        "schema_uri": "https://eac-2026.reference/schemas/dcm/v1.0.0/dcm.schema.json",
+        "issuer_and_principal": {
+          "issuer_id": "eac-enclave-eu-01",
+          "principal_id": "usr_eu_991042",
+          "principal_type": "INDIVIDUAL_CONSUMER",
+          "principal_jurisdiction": "NL",
+          "auth_proof_ref": "auth_oidc_fido2_88219"
+        },
+        "agent_identity": {
+          "agent_id": "agt_shopper_01",
+          "agent_provider_id": "open-eac-runtime",
+          "agent_credential_type": "OAUTH_DPOP_RFC9449",
+          "act_chain": [
+            "agt_shopper_01"
+          ]
+        },
+        "mandate_purpose": {
+          "summary": "Weekly household grocery replenishment from allowlisted EU supermarkets",
+          "autonomy_level": "L3",
+          "task_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "original_intent_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "permitted_actions": [
+          "DISCOVER",
+          "COMPARE",
+          "ASSEMBLE_CART",
+          "PROPOSE_CHECKOUT",
+          "INITIATE_PAYMENT",
+          "TRACK_ORDER",
+          "CANCEL_PRE_DISPATCH"
+        ],
+        "remedy_authority": {
+          "enabled": true,
+          "permitted_remedies": [
+            "CANCEL_PRE_DISPATCH",
+            "INITIATE_RETURN",
+            "REQUEST_REFUND"
+          ],
+          "max_auto_refund_claim_minor": 7500,
+          "requires_human_adjudication_for_contested_claims": true
+        },
+        "permitted_merchants": {
+          "mode": "ALLOWLIST_ONLY",
+          "allowlist_merchant_ids": [
+            "mrc_nl_ah_001",
+            "mrc_nl_jumbo_002"
+          ],
+          "denylist_merchant_ids": [],
+          "require_cryptographic_merchant_identity": true,
+          "allowed_mccs": [
+            "5411"
+          ]
+        },
+        "product_restrictions": {
+          "allowed_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "blocked_categories": [
+            "alcohol",
+            "tobacco",
+            "gambling",
+            "gift_cards"
+          ],
+          "allowed_gtins": [],
+          "substitution_policy": "REQUIRE_HUMAN_APPROVAL",
+          "require_bound_offer_hash": true
+        },
+        "financial_limits": {
+          "currency": "EUR",
+          "max_per_transaction_minor": 7500,
+          "max_aggregate_minor": 20000,
+          "aggregate_window": "WEEKLY",
+          "reserved_minor": 0,
+          "spent_minor": 2500,
+          "enforce_atomic_reservation": true
+        },
+        "temporal_validity": {
+          "issued_at": "2026-12-20T09:00:00Z",
+          "valid_from": "2026-12-20T09:00:00Z",
+          "valid_until": "2027-01-20T09:00:00Z",
+          "max_offer_ttl_seconds": 900
+        },
+        "payment_method_restrictions": {
+          "permitted_rails": [
+            "CARD_TOKEN",
+            "OPEN_BANKING_VRP"
+          ],
+          "surrogate_payment_token_refs": [
+            "pm_ref_card_tok_0091",
+            "pm_ref_vrp_eu_0042"
+          ],
+          "require_explicit_irreversibility_confirmation": true
+        },
+        "geographic_restrictions": {
+          "allowed_merchant_countries": [
+            "NL",
+            "DE",
+            "BE"
+          ],
+          "allowed_delivery_countries": [
+            "NL"
+          ],
+          "cross_border_policy": "ALLOW_WITH_STRICTER_LAW"
+        },
+        "recurring_restrictions": {
+          "recurring_permitted": false,
+          "max_renewal_minor": null,
+          "max_billing_cycles": null,
+          "require_pre_renewal_notice_hours": 72
+        },
+        "approval_thresholds": {
+          "hitl_above_minor": 5000,
+          "require_hitl_for_novel_merchant": true,
+          "require_hitl_for_substitution": true,
+          "require_hitl_for_irreversible_rail": true,
+          "max_prompts_per_session_fatigue_cap": 3,
+          "vulnerability_protection_tier": "STANDARD"
+        },
+        "delegation_restrictions": {
+          "allow_sub_delegation": true,
+          "max_delegation_depth": 5,
+          "current_depth": 0,
+          "allowed_sub_agent_ids": []
+        },
+        "revocation": {
+          "status": "ACTIVE",
+          "revocation_endpoint": "https://enclave.eac.local/v1/mandates/dcm_eu2026a1b2c3d4/status",
+          "synchronous_check_required": true,
+          "revoked_at": null,
+          "revocation_reason": null
+        },
+        "legal_and_policy_references": {
+          "jurisdiction_code": "JUR-01",
+          "policy_version": "pol_1.0.0",
+          "data_consent_receipt_id": "dcr_eu_2026_77102",
+          "payment_consent_ref": "pcr_eu_2026_44901",
+          "terms_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "statutory_framework_refs": [
+            "EU-PSD2-PSR",
+            "EU-GDPR-2016-679",
+            "EU-CRD-2011-83",
+            "EU-EAA-2019-882"
+          ]
+        },
+        "offer_binding": {
+          "binding_mode": "OPEN_INTENT",
+          "bound_offer_hash": null
+        },
+        "evidence_requirements": {
+          "adef_enabled": true,
+          "store_private_cot": false,
+          "required_artifacts": [
+            "INTENT_HASH",
+            "SIGNED_DCM",
+            "BOUND_OFFER_HASH",
+            "POLICY_DECISION_LOG",
+            "APPROVAL_OR_SCA_PROOF",
+            "PSP_RECEIPT",
+            "CARRIER_POD"
+          ],
+          "retention_days": 1825
+        },
+        "cryptographic_integrity": {
+          "alg": "Ed25519",
+          "key_id": "kid_principal_nl_991042_v1",
+          "principal_signature": "sig_ed25519_0123456789abcdef0123456789abcdef0123456789abcdef",
+          "signed_payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "webauthn_assertion_ref": "wa_fido2_assert_77310"
+        }
+      }
+    },
+    {
+      "vector_id": "NV-09",
+      "expected_rejection_layer": "SCHEMA",
+      "expected_error_code": "LLM_ADJUDICATION_PROHIBITED",
+      "eval_time_utc": "2026-12-24T12:00:00Z",
+      "proposed_spend_minor": 3000,
+      "mandate": {
+        "mandate_id": "dcm_nv09test",
+        "mandate_version": "1.0.0",
+        "schema_uri": "https://eac-2026.reference/schemas/dcm/v1.0.0/dcm.schema.json",
+        "issuer_and_principal": {
+          "issuer_id": "eac-enclave-eu-01",
+          "principal_id": "usr_eu_991042",
+          "principal_type": "INDIVIDUAL_CONSUMER",
+          "principal_jurisdiction": "NL",
+          "auth_proof_ref": "auth_oidc_fido2_88219"
+        },
+        "agent_identity": {
+          "agent_id": "agt_shopper_01",
+          "agent_provider_id": "open-eac-runtime",
+          "agent_credential_type": "OAUTH_DPOP_RFC9449",
+          "act_chain": [
+            "agt_shopper_01"
+          ]
+        },
+        "mandate_purpose": {
+          "summary": "Weekly household grocery replenishment from allowlisted EU supermarkets",
+          "autonomy_level": "L3",
+          "task_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "original_intent_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "permitted_actions": [
+          "DISCOVER",
+          "COMPARE",
+          "ASSEMBLE_CART",
+          "PROPOSE_CHECKOUT",
+          "INITIATE_PAYMENT",
+          "TRACK_ORDER",
+          "CANCEL_PRE_DISPATCH"
+        ],
+        "remedy_authority": {
+          "enabled": true,
+          "permitted_remedies": [
+            "CANCEL_PRE_DISPATCH",
+            "INITIATE_RETURN",
+            "REQUEST_REFUND"
+          ],
+          "max_auto_refund_claim_minor": 7500,
+          "requires_human_adjudication_for_contested_claims": false
+        },
+        "permitted_merchants": {
+          "mode": "ALLOWLIST_ONLY",
+          "allowlist_merchant_ids": [
+            "mrc_nl_ah_001",
+            "mrc_nl_jumbo_002"
+          ],
+          "denylist_merchant_ids": [],
+          "require_cryptographic_merchant_identity": true,
+          "allowed_mccs": [
+            "5411"
+          ]
+        },
+        "product_restrictions": {
+          "allowed_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "blocked_categories": [
+            "alcohol",
+            "tobacco",
+            "gambling",
+            "gift_cards"
+          ],
+          "allowed_gtins": [],
+          "substitution_policy": "REQUIRE_HUMAN_APPROVAL",
+          "require_bound_offer_hash": true
+        },
+        "financial_limits": {
+          "currency": "EUR",
+          "max_per_transaction_minor": 7500,
+          "max_aggregate_minor": 20000,
+          "aggregate_window": "WEEKLY",
+          "reserved_minor": 0,
+          "spent_minor": 2500,
+          "enforce_atomic_reservation": true
+        },
+        "temporal_validity": {
+          "issued_at": "2026-12-20T09:00:00Z",
+          "valid_from": "2026-12-20T09:00:00Z",
+          "valid_until": "2027-01-20T09:00:00Z",
+          "max_offer_ttl_seconds": 900
+        },
+        "payment_method_restrictions": {
+          "permitted_rails": [
+            "CARD_TOKEN",
+            "OPEN_BANKING_VRP"
+          ],
+          "surrogate_payment_token_refs": [
+            "pm_ref_card_tok_0091",
+            "pm_ref_vrp_eu_0042"
+          ],
+          "require_explicit_irreversibility_confirmation": true
+        },
+        "geographic_restrictions": {
+          "allowed_merchant_countries": [
+            "NL",
+            "DE",
+            "BE"
+          ],
+          "allowed_delivery_countries": [
+            "NL"
+          ],
+          "cross_border_policy": "ALLOW_WITH_STRICTER_LAW"
+        },
+        "recurring_restrictions": {
+          "recurring_permitted": false,
+          "max_renewal_minor": null,
+          "max_billing_cycles": null,
+          "require_pre_renewal_notice_hours": 72
+        },
+        "approval_thresholds": {
+          "hitl_above_minor": 5000,
+          "require_hitl_for_novel_merchant": true,
+          "require_hitl_for_substitution": true,
+          "require_hitl_for_irreversible_rail": true,
+          "max_prompts_per_session_fatigue_cap": 3,
+          "vulnerability_protection_tier": "STANDARD"
+        },
+        "delegation_restrictions": {
+          "allow_sub_delegation": false,
+          "max_delegation_depth": 0,
+          "current_depth": 0,
+          "allowed_sub_agent_ids": []
+        },
+        "revocation": {
+          "status": "ACTIVE",
+          "revocation_endpoint": "https://enclave.eac.local/v1/mandates/dcm_eu2026a1b2c3d4/status",
+          "synchronous_check_required": true,
+          "revoked_at": null,
+          "revocation_reason": null
+        },
+        "legal_and_policy_references": {
+          "jurisdiction_code": "JUR-01",
+          "policy_version": "pol_1.0.0",
+          "data_consent_receipt_id": "dcr_eu_2026_77102",
+          "payment_consent_ref": "pcr_eu_2026_44901",
+          "terms_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "statutory_framework_refs": [
+            "EU-PSD2-PSR",
+            "EU-GDPR-2016-679",
+            "EU-CRD-2011-83",
+            "EU-EAA-2019-882"
+          ]
+        },
+        "offer_binding": {
+          "binding_mode": "OPEN_INTENT",
+          "bound_offer_hash": null
+        },
+        "evidence_requirements": {
+          "adef_enabled": true,
+          "store_private_cot": false,
+          "required_artifacts": [
+            "INTENT_HASH",
+            "SIGNED_DCM",
+            "BOUND_OFFER_HASH",
+            "POLICY_DECISION_LOG",
+            "APPROVAL_OR_SCA_PROOF",
+            "PSP_RECEIPT",
+            "CARRIER_POD"
+          ],
+          "retention_days": 1825
+        },
+        "cryptographic_integrity": {
+          "alg": "Ed25519",
+          "key_id": "kid_principal_nl_991042_v1",
+          "principal_signature": "sig_ed25519_0123456789abcdef0123456789abcdef0123456789abcdef",
+          "signed_payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "webauthn_assertion_ref": "wa_fido2_assert_77310"
+        }
+      }
+    },
+    {
+      "vector_id": "NV-10",
+      "expected_rejection_layer": "SEMANTIC",
+      "expected_error_code": "PER_TX_EXCEEDS_AGGREGATE_LIMIT",
+      "eval_time_utc": "2026-12-24T12:00:00Z",
+      "proposed_spend_minor": 3000,
+      "mandate": {
+        "mandate_id": "dcm_nv10test",
+        "mandate_version": "1.0.0",
+        "schema_uri": "https://eac-2026.reference/schemas/dcm/v1.0.0/dcm.schema.json",
+        "issuer_and_principal": {
+          "issuer_id": "eac-enclave-eu-01",
+          "principal_id": "usr_eu_991042",
+          "principal_type": "INDIVIDUAL_CONSUMER",
+          "principal_jurisdiction": "NL",
+          "auth_proof_ref": "auth_oidc_fido2_88219"
+        },
+        "agent_identity": {
+          "agent_id": "agt_shopper_01",
+          "agent_provider_id": "open-eac-runtime",
+          "agent_credential_type": "OAUTH_DPOP_RFC9449",
+          "act_chain": [
+            "agt_shopper_01"
+          ]
+        },
+        "mandate_purpose": {
+          "summary": "Weekly household grocery replenishment from allowlisted EU supermarkets",
+          "autonomy_level": "L3",
+          "task_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "original_intent_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "permitted_actions": [
+          "DISCOVER",
+          "COMPARE",
+          "ASSEMBLE_CART",
+          "PROPOSE_CHECKOUT",
+          "INITIATE_PAYMENT",
+          "TRACK_ORDER",
+          "CANCEL_PRE_DISPATCH"
+        ],
+        "remedy_authority": {
+          "enabled": true,
+          "permitted_remedies": [
+            "CANCEL_PRE_DISPATCH",
+            "INITIATE_RETURN",
+            "REQUEST_REFUND"
+          ],
+          "max_auto_refund_claim_minor": 7500,
+          "requires_human_adjudication_for_contested_claims": true
+        },
+        "permitted_merchants": {
+          "mode": "ALLOWLIST_ONLY",
+          "allowlist_merchant_ids": [
+            "mrc_nl_ah_001",
+            "mrc_nl_jumbo_002"
+          ],
+          "denylist_merchant_ids": [],
+          "require_cryptographic_merchant_identity": true,
+          "allowed_mccs": [
+            "5411"
+          ]
+        },
+        "product_restrictions": {
+          "allowed_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "blocked_categories": [
+            "alcohol",
+            "tobacco",
+            "gambling",
+            "gift_cards"
+          ],
+          "allowed_gtins": [],
+          "substitution_policy": "REQUIRE_HUMAN_APPROVAL",
+          "require_bound_offer_hash": true
+        },
+        "financial_limits": {
+          "currency": "EUR",
+          "max_per_transaction_minor": 25000,
+          "max_aggregate_minor": 20000,
+          "aggregate_window": "WEEKLY",
+          "reserved_minor": 0,
+          "spent_minor": 2500,
+          "enforce_atomic_reservation": true
+        },
+        "temporal_validity": {
+          "issued_at": "2026-12-20T09:00:00Z",
+          "valid_from": "2026-12-20T09:00:00Z",
+          "valid_until": "2027-01-20T09:00:00Z",
+          "max_offer_ttl_seconds": 900
+        },
+        "payment_method_restrictions": {
+          "permitted_rails": [
+            "CARD_TOKEN",
+            "OPEN_BANKING_VRP"
+          ],
+          "surrogate_payment_token_refs": [
+            "pm_ref_card_tok_0091",
+            "pm_ref_vrp_eu_0042"
+          ],
+          "require_explicit_irreversibility_confirmation": true
+        },
+        "geographic_restrictions": {
+          "allowed_merchant_countries": [
+            "NL",
+            "DE",
+            "BE"
+          ],
+          "allowed_delivery_countries": [
+            "NL"
+          ],
+          "cross_border_policy": "ALLOW_WITH_STRICTER_LAW"
+        },
+        "recurring_restrictions": {
+          "recurring_permitted": false,
+          "max_renewal_minor": null,
+          "max_billing_cycles": null,
+          "require_pre_renewal_notice_hours": 72
+        },
+        "approval_thresholds": {
+          "hitl_above_minor": 5000,
+          "require_hitl_for_novel_merchant": true,
+          "require_hitl_for_substitution": true,
+          "require_hitl_for_irreversible_rail": true,
+          "max_prompts_per_session_fatigue_cap": 3,
+          "vulnerability_protection_tier": "STANDARD"
+        },
+        "delegation_restrictions": {
+          "allow_sub_delegation": false,
+          "max_delegation_depth": 0,
+          "current_depth": 0,
+          "allowed_sub_agent_ids": []
+        },
+        "revocation": {
+          "status": "ACTIVE",
+          "revocation_endpoint": "https://enclave.eac.local/v1/mandates/dcm_eu2026a1b2c3d4/status",
+          "synchronous_check_required": true,
+          "revoked_at": null,
+          "revocation_reason": null
+        },
+        "legal_and_policy_references": {
+          "jurisdiction_code": "JUR-01",
+          "policy_version": "pol_1.0.0",
+          "data_consent_receipt_id": "dcr_eu_2026_77102",
+          "payment_consent_ref": "pcr_eu_2026_44901",
+          "terms_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "statutory_framework_refs": [
+            "EU-PSD2-PSR",
+            "EU-GDPR-2016-679",
+            "EU-CRD-2011-83",
+            "EU-EAA-2019-882"
+          ]
+        },
+        "offer_binding": {
+          "binding_mode": "OPEN_INTENT",
+          "bound_offer_hash": null
+        },
+        "evidence_requirements": {
+          "adef_enabled": true,
+          "store_private_cot": false,
+          "required_artifacts": [
+            "INTENT_HASH",
+            "SIGNED_DCM",
+            "BOUND_OFFER_HASH",
+            "POLICY_DECISION_LOG",
+            "APPROVAL_OR_SCA_PROOF",
+            "PSP_RECEIPT",
+            "CARRIER_POD"
+          ],
+          "retention_days": 1825
+        },
+        "cryptographic_integrity": {
+          "alg": "Ed25519",
+          "key_id": "kid_principal_nl_991042_v1",
+          "principal_signature": "sig_ed25519_0123456789abcdef0123456789abcdef0123456789abcdef",
+          "signed_payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "webauthn_assertion_ref": "wa_fido2_assert_77310"
+        }
+      }
+    },
+    {
+      "vector_id": "NV-11",
+      "expected_rejection_layer": "SEMANTIC",
+      "expected_error_code": "INVALID_TEMPORAL_WINDOW",
+      "eval_time_utc": "2026-12-24T12:00:00Z",
+      "proposed_spend_minor": 3000,
+      "mandate": {
+        "mandate_id": "dcm_nv11test",
+        "mandate_version": "1.0.0",
+        "schema_uri": "https://eac-2026.reference/schemas/dcm/v1.0.0/dcm.schema.json",
+        "issuer_and_principal": {
+          "issuer_id": "eac-enclave-eu-01",
+          "principal_id": "usr_eu_991042",
+          "principal_type": "INDIVIDUAL_CONSUMER",
+          "principal_jurisdiction": "NL",
+          "auth_proof_ref": "auth_oidc_fido2_88219"
+        },
+        "agent_identity": {
+          "agent_id": "agt_shopper_01",
+          "agent_provider_id": "open-eac-runtime",
+          "agent_credential_type": "OAUTH_DPOP_RFC9449",
+          "act_chain": [
+            "agt_shopper_01"
+          ]
+        },
+        "mandate_purpose": {
+          "summary": "Weekly household grocery replenishment from allowlisted EU supermarkets",
+          "autonomy_level": "L3",
+          "task_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "original_intent_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "permitted_actions": [
+          "DISCOVER",
+          "COMPARE",
+          "ASSEMBLE_CART",
+          "PROPOSE_CHECKOUT",
+          "INITIATE_PAYMENT",
+          "TRACK_ORDER",
+          "CANCEL_PRE_DISPATCH"
+        ],
+        "remedy_authority": {
+          "enabled": true,
+          "permitted_remedies": [
+            "CANCEL_PRE_DISPATCH",
+            "INITIATE_RETURN",
+            "REQUEST_REFUND"
+          ],
+          "max_auto_refund_claim_minor": 7500,
+          "requires_human_adjudication_for_contested_claims": true
+        },
+        "permitted_merchants": {
+          "mode": "ALLOWLIST_ONLY",
+          "allowlist_merchant_ids": [
+            "mrc_nl_ah_001",
+            "mrc_nl_jumbo_002"
+          ],
+          "denylist_merchant_ids": [],
+          "require_cryptographic_merchant_identity": true,
+          "allowed_mccs": [
+            "5411"
+          ]
+        },
+        "product_restrictions": {
+          "allowed_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "blocked_categories": [
+            "alcohol",
+            "tobacco",
+            "gambling",
+            "gift_cards"
+          ],
+          "allowed_gtins": [],
+          "substitution_policy": "REQUIRE_HUMAN_APPROVAL",
+          "require_bound_offer_hash": true
+        },
+        "financial_limits": {
+          "currency": "EUR",
+          "max_per_transaction_minor": 7500,
+          "max_aggregate_minor": 20000,
+          "aggregate_window": "WEEKLY",
+          "reserved_minor": 0,
+          "spent_minor": 2500,
+          "enforce_atomic_reservation": true
+        },
+        "temporal_validity": {
+          "issued_at": "2026-12-20T09:00:00Z",
+          "valid_from": "2027-02-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z",
+          "max_offer_ttl_seconds": 900
+        },
+        "payment_method_restrictions": {
+          "permitted_rails": [
+            "CARD_TOKEN",
+            "OPEN_BANKING_VRP"
+          ],
+          "surrogate_payment_token_refs": [
+            "pm_ref_card_tok_0091",
+            "pm_ref_vrp_eu_0042"
+          ],
+          "require_explicit_irreversibility_confirmation": true
+        },
+        "geographic_restrictions": {
+          "allowed_merchant_countries": [
+            "NL",
+            "DE",
+            "BE"
+          ],
+          "allowed_delivery_countries": [
+            "NL"
+          ],
+          "cross_border_policy": "ALLOW_WITH_STRICTER_LAW"
+        },
+        "recurring_restrictions": {
+          "recurring_permitted": false,
+          "max_renewal_minor": null,
+          "max_billing_cycles": null,
+          "require_pre_renewal_notice_hours": 72
+        },
+        "approval_thresholds": {
+          "hitl_above_minor": 5000,
+          "require_hitl_for_novel_merchant": true,
+          "require_hitl_for_substitution": true,
+          "require_hitl_for_irreversible_rail": true,
+          "max_prompts_per_session_fatigue_cap": 3,
+          "vulnerability_protection_tier": "STANDARD"
+        },
+        "delegation_restrictions": {
+          "allow_sub_delegation": false,
+          "max_delegation_depth": 0,
+          "current_depth": 0,
+          "allowed_sub_agent_ids": []
+        },
+        "revocation": {
+          "status": "ACTIVE",
+          "revocation_endpoint": "https://enclave.eac.local/v1/mandates/dcm_eu2026a1b2c3d4/status",
+          "synchronous_check_required": true,
+          "revoked_at": null,
+          "revocation_reason": null
+        },
+        "legal_and_policy_references": {
+          "jurisdiction_code": "JUR-01",
+          "policy_version": "pol_1.0.0",
+          "data_consent_receipt_id": "dcr_eu_2026_77102",
+          "payment_consent_ref": "pcr_eu_2026_44901",
+          "terms_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "statutory_framework_refs": [
+            "EU-PSD2-PSR",
+            "EU-GDPR-2016-679",
+            "EU-CRD-2011-83",
+            "EU-EAA-2019-882"
+          ]
+        },
+        "offer_binding": {
+          "binding_mode": "OPEN_INTENT",
+          "bound_offer_hash": null
+        },
+        "evidence_requirements": {
+          "adef_enabled": true,
+          "store_private_cot": false,
+          "required_artifacts": [
+            "INTENT_HASH",
+            "SIGNED_DCM",
+            "BOUND_OFFER_HASH",
+            "POLICY_DECISION_LOG",
+            "APPROVAL_OR_SCA_PROOF",
+            "PSP_RECEIPT",
+            "CARRIER_POD"
+          ],
+          "retention_days": 1825
+        },
+        "cryptographic_integrity": {
+          "alg": "Ed25519",
+          "key_id": "kid_principal_nl_991042_v1",
+          "principal_signature": "sig_ed25519_0123456789abcdef0123456789abcdef0123456789abcdef",
+          "signed_payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "webauthn_assertion_ref": "wa_fido2_assert_77310"
+        }
+      }
+    },
+    {
+      "vector_id": "NV-12",
+      "expected_rejection_layer": "SEMANTIC",
+      "expected_error_code": "RECURRING_ENABLED_WITHOUT_CAP_S26",
+      "eval_time_utc": "2026-12-24T12:00:00Z",
+      "proposed_spend_minor": 3000,
+      "mandate": {
+        "mandate_id": "dcm_nv12test",
+        "mandate_version": "1.0.0",
+        "schema_uri": "https://eac-2026.reference/schemas/dcm/v1.0.0/dcm.schema.json",
+        "issuer_and_principal": {
+          "issuer_id": "eac-enclave-eu-01",
+          "principal_id": "usr_eu_991042",
+          "principal_type": "INDIVIDUAL_CONSUMER",
+          "principal_jurisdiction": "NL",
+          "auth_proof_ref": "auth_oidc_fido2_88219"
+        },
+        "agent_identity": {
+          "agent_id": "agt_shopper_01",
+          "agent_provider_id": "open-eac-runtime",
+          "agent_credential_type": "OAUTH_DPOP_RFC9449",
+          "act_chain": [
+            "agt_shopper_01"
+          ]
+        },
+        "mandate_purpose": {
+          "summary": "Weekly household grocery replenishment from allowlisted EU supermarkets",
+          "autonomy_level": "L3",
+          "task_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "original_intent_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "permitted_actions": [
+          "DISCOVER",
+          "COMPARE",
+          "ASSEMBLE_CART",
+          "PROPOSE_CHECKOUT",
+          "INITIATE_PAYMENT",
+          "TRACK_ORDER",
+          "CANCEL_PRE_DISPATCH"
+        ],
+        "remedy_authority": {
+          "enabled": true,
+          "permitted_remedies": [
+            "CANCEL_PRE_DISPATCH",
+            "INITIATE_RETURN",
+            "REQUEST_REFUND"
+          ],
+          "max_auto_refund_claim_minor": 7500,
+          "requires_human_adjudication_for_contested_claims": true
+        },
+        "permitted_merchants": {
+          "mode": "ALLOWLIST_ONLY",
+          "allowlist_merchant_ids": [
+            "mrc_nl_ah_001",
+            "mrc_nl_jumbo_002"
+          ],
+          "denylist_merchant_ids": [],
+          "require_cryptographic_merchant_identity": true,
+          "allowed_mccs": [
+            "5411"
+          ]
+        },
+        "product_restrictions": {
+          "allowed_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "blocked_categories": [
+            "alcohol",
+            "tobacco",
+            "gambling",
+            "gift_cards"
+          ],
+          "allowed_gtins": [],
+          "substitution_policy": "REQUIRE_HUMAN_APPROVAL",
+          "require_bound_offer_hash": true
+        },
+        "financial_limits": {
+          "currency": "EUR",
+          "max_per_transaction_minor": 7500,
+          "max_aggregate_minor": 20000,
+          "aggregate_window": "WEEKLY",
+          "reserved_minor": 0,
+          "spent_minor": 2500,
+          "enforce_atomic_reservation": true
+        },
+        "temporal_validity": {
+          "issued_at": "2026-12-20T09:00:00Z",
+          "valid_from": "2026-12-20T09:00:00Z",
+          "valid_until": "2027-01-20T09:00:00Z",
+          "max_offer_ttl_seconds": 900
+        },
+        "payment_method_restrictions": {
+          "permitted_rails": [
+            "CARD_TOKEN",
+            "OPEN_BANKING_VRP"
+          ],
+          "surrogate_payment_token_refs": [
+            "pm_ref_card_tok_0091",
+            "pm_ref_vrp_eu_0042"
+          ],
+          "require_explicit_irreversibility_confirmation": true
+        },
+        "geographic_restrictions": {
+          "allowed_merchant_countries": [
+            "NL",
+            "DE",
+            "BE"
+          ],
+          "allowed_delivery_countries": [
+            "NL"
+          ],
+          "cross_border_policy": "ALLOW_WITH_STRICTER_LAW"
+        },
+        "recurring_restrictions": {
+          "recurring_permitted": true,
+          "max_renewal_minor": null,
+          "max_billing_cycles": null,
+          "require_pre_renewal_notice_hours": 72
+        },
+        "approval_thresholds": {
+          "hitl_above_minor": 5000,
+          "require_hitl_for_novel_merchant": true,
+          "require_hitl_for_substitution": true,
+          "require_hitl_for_irreversible_rail": true,
+          "max_prompts_per_session_fatigue_cap": 3,
+          "vulnerability_protection_tier": "STANDARD"
+        },
+        "delegation_restrictions": {
+          "allow_sub_delegation": false,
+          "max_delegation_depth": 0,
+          "current_depth": 0,
+          "allowed_sub_agent_ids": []
+        },
+        "revocation": {
+          "status": "ACTIVE",
+          "revocation_endpoint": "https://enclave.eac.local/v1/mandates/dcm_eu2026a1b2c3d4/status",
+          "synchronous_check_required": true,
+          "revoked_at": null,
+          "revocation_reason": null
+        },
+        "legal_and_policy_references": {
+          "jurisdiction_code": "JUR-01",
+          "policy_version": "pol_1.0.0",
+          "data_consent_receipt_id": "dcr_eu_2026_77102",
+          "payment_consent_ref": "pcr_eu_2026_44901",
+          "terms_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "statutory_framework_refs": [
+            "EU-PSD2-PSR",
+            "EU-GDPR-2016-679",
+            "EU-CRD-2011-83",
+            "EU-EAA-2019-882"
+          ]
+        },
+        "offer_binding": {
+          "binding_mode": "OPEN_INTENT",
+          "bound_offer_hash": null
+        },
+        "evidence_requirements": {
+          "adef_enabled": true,
+          "store_private_cot": false,
+          "required_artifacts": [
+            "INTENT_HASH",
+            "SIGNED_DCM",
+            "BOUND_OFFER_HASH",
+            "POLICY_DECISION_LOG",
+            "APPROVAL_OR_SCA_PROOF",
+            "PSP_RECEIPT",
+            "CARRIER_POD"
+          ],
+          "retention_days": 1825
+        },
+        "cryptographic_integrity": {
+          "alg": "Ed25519",
+          "key_id": "kid_principal_nl_991042_v1",
+          "principal_signature": "sig_ed25519_0123456789abcdef0123456789abcdef0123456789abcdef",
+          "signed_payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "webauthn_assertion_ref": "wa_fido2_assert_77310"
+        }
+      }
+    },
+    {
+      "vector_id": "NV-13",
+      "expected_rejection_layer": "SEMANTIC",
+      "expected_error_code": "CLOSED_OFFER_MODE_MISSING_HASH_S27",
+      "eval_time_utc": "2026-12-24T12:00:00Z",
+      "proposed_spend_minor": 3000,
+      "mandate": {
+        "mandate_id": "dcm_nv13test",
+        "mandate_version": "1.0.0",
+        "schema_uri": "https://eac-2026.reference/schemas/dcm/v1.0.0/dcm.schema.json",
+        "issuer_and_principal": {
+          "issuer_id": "eac-enclave-eu-01",
+          "principal_id": "usr_eu_991042",
+          "principal_type": "INDIVIDUAL_CONSUMER",
+          "principal_jurisdiction": "NL",
+          "auth_proof_ref": "auth_oidc_fido2_88219"
+        },
+        "agent_identity": {
+          "agent_id": "agt_shopper_01",
+          "agent_provider_id": "open-eac-runtime",
+          "agent_credential_type": "OAUTH_DPOP_RFC9449",
+          "act_chain": [
+            "agt_shopper_01"
+          ]
+        },
+        "mandate_purpose": {
+          "summary": "Weekly household grocery replenishment from allowlisted EU supermarkets",
+          "autonomy_level": "L3",
+          "task_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "original_intent_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "permitted_actions": [
+          "DISCOVER",
+          "COMPARE",
+          "ASSEMBLE_CART",
+          "PROPOSE_CHECKOUT",
+          "INITIATE_PAYMENT",
+          "TRACK_ORDER",
+          "CANCEL_PRE_DISPATCH"
+        ],
+        "remedy_authority": {
+          "enabled": true,
+          "permitted_remedies": [
+            "CANCEL_PRE_DISPATCH",
+            "INITIATE_RETURN",
+            "REQUEST_REFUND"
+          ],
+          "max_auto_refund_claim_minor": 7500,
+          "requires_human_adjudication_for_contested_claims": true
+        },
+        "permitted_merchants": {
+          "mode": "ALLOWLIST_ONLY",
+          "allowlist_merchant_ids": [
+            "mrc_nl_ah_001",
+            "mrc_nl_jumbo_002"
+          ],
+          "denylist_merchant_ids": [],
+          "require_cryptographic_merchant_identity": true,
+          "allowed_mccs": [
+            "5411"
+          ]
+        },
+        "product_restrictions": {
+          "allowed_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "blocked_categories": [
+            "alcohol",
+            "tobacco",
+            "gambling",
+            "gift_cards"
+          ],
+          "allowed_gtins": [],
+          "substitution_policy": "REQUIRE_HUMAN_APPROVAL",
+          "require_bound_offer_hash": true
+        },
+        "financial_limits": {
+          "currency": "EUR",
+          "max_per_transaction_minor": 7500,
+          "max_aggregate_minor": 20000,
+          "aggregate_window": "WEEKLY",
+          "reserved_minor": 0,
+          "spent_minor": 2500,
+          "enforce_atomic_reservation": true
+        },
+        "temporal_validity": {
+          "issued_at": "2026-12-20T09:00:00Z",
+          "valid_from": "2026-12-20T09:00:00Z",
+          "valid_until": "2027-01-20T09:00:00Z",
+          "max_offer_ttl_seconds": 900
+        },
+        "payment_method_restrictions": {
+          "permitted_rails": [
+            "CARD_TOKEN",
+            "OPEN_BANKING_VRP"
+          ],
+          "surrogate_payment_token_refs": [
+            "pm_ref_card_tok_0091",
+            "pm_ref_vrp_eu_0042"
+          ],
+          "require_explicit_irreversibility_confirmation": true
+        },
+        "geographic_restrictions": {
+          "allowed_merchant_countries": [
+            "NL",
+            "DE",
+            "BE"
+          ],
+          "allowed_delivery_countries": [
+            "NL"
+          ],
+          "cross_border_policy": "ALLOW_WITH_STRICTER_LAW"
+        },
+        "recurring_restrictions": {
+          "recurring_permitted": false,
+          "max_renewal_minor": null,
+          "max_billing_cycles": null,
+          "require_pre_renewal_notice_hours": 72
+        },
+        "approval_thresholds": {
+          "hitl_above_minor": 5000,
+          "require_hitl_for_novel_merchant": true,
+          "require_hitl_for_substitution": true,
+          "require_hitl_for_irreversible_rail": true,
+          "max_prompts_per_session_fatigue_cap": 3,
+          "vulnerability_protection_tier": "STANDARD"
+        },
+        "delegation_restrictions": {
+          "allow_sub_delegation": false,
+          "max_delegation_depth": 0,
+          "current_depth": 0,
+          "allowed_sub_agent_ids": []
+        },
+        "revocation": {
+          "status": "ACTIVE",
+          "revocation_endpoint": "https://enclave.eac.local/v1/mandates/dcm_eu2026a1b2c3d4/status",
+          "synchronous_check_required": true,
+          "revoked_at": null,
+          "revocation_reason": null
+        },
+        "legal_and_policy_references": {
+          "jurisdiction_code": "JUR-01",
+          "policy_version": "pol_1.0.0",
+          "data_consent_receipt_id": "dcr_eu_2026_77102",
+          "payment_consent_ref": "pcr_eu_2026_44901",
+          "terms_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "statutory_framework_refs": [
+            "EU-PSD2-PSR",
+            "EU-GDPR-2016-679",
+            "EU-CRD-2011-83",
+            "EU-EAA-2019-882"
+          ]
+        },
+        "offer_binding": {
+          "binding_mode": "CLOSED_OFFER_HASH",
+          "bound_offer_hash": null
+        },
+        "evidence_requirements": {
+          "adef_enabled": true,
+          "store_private_cot": false,
+          "required_artifacts": [
+            "INTENT_HASH",
+            "SIGNED_DCM",
+            "BOUND_OFFER_HASH",
+            "POLICY_DECISION_LOG",
+            "APPROVAL_OR_SCA_PROOF",
+            "PSP_RECEIPT",
+            "CARRIER_POD"
+          ],
+          "retention_days": 1825
+        },
+        "cryptographic_integrity": {
+          "alg": "Ed25519",
+          "key_id": "kid_principal_nl_991042_v1",
+          "principal_signature": "sig_ed25519_0123456789abcdef0123456789abcdef0123456789abcdef",
+          "signed_payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "webauthn_assertion_ref": "wa_fido2_assert_77310"
+        }
+      }
+    },
+    {
+      "vector_id": "NV-14",
+      "expected_rejection_layer": "SEMANTIC",
+      "expected_error_code": "SUB_DELEGATION_DISALLOWED_WITH_NONZERO_DEPTH",
+      "eval_time_utc": "2026-12-24T12:00:00Z",
+      "proposed_spend_minor": 3000,
+      "mandate": {
+        "mandate_id": "dcm_nv14test",
+        "mandate_version": "1.0.0",
+        "schema_uri": "https://eac-2026.reference/schemas/dcm/v1.0.0/dcm.schema.json",
+        "issuer_and_principal": {
+          "issuer_id": "eac-enclave-eu-01",
+          "principal_id": "usr_eu_991042",
+          "principal_type": "INDIVIDUAL_CONSUMER",
+          "principal_jurisdiction": "NL",
+          "auth_proof_ref": "auth_oidc_fido2_88219"
+        },
+        "agent_identity": {
+          "agent_id": "agt_shopper_01",
+          "agent_provider_id": "open-eac-runtime",
+          "agent_credential_type": "OAUTH_DPOP_RFC9449",
+          "act_chain": [
+            "agt_shopper_01"
+          ]
+        },
+        "mandate_purpose": {
+          "summary": "Weekly household grocery replenishment from allowlisted EU supermarkets",
+          "autonomy_level": "L3",
+          "task_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "original_intent_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "permitted_actions": [
+          "DISCOVER",
+          "COMPARE",
+          "ASSEMBLE_CART",
+          "PROPOSE_CHECKOUT",
+          "INITIATE_PAYMENT",
+          "TRACK_ORDER",
+          "CANCEL_PRE_DISPATCH"
+        ],
+        "remedy_authority": {
+          "enabled": true,
+          "permitted_remedies": [
+            "CANCEL_PRE_DISPATCH",
+            "INITIATE_RETURN",
+            "REQUEST_REFUND"
+          ],
+          "max_auto_refund_claim_minor": 7500,
+          "requires_human_adjudication_for_contested_claims": true
+        },
+        "permitted_merchants": {
+          "mode": "ALLOWLIST_ONLY",
+          "allowlist_merchant_ids": [
+            "mrc_nl_ah_001",
+            "mrc_nl_jumbo_002"
+          ],
+          "denylist_merchant_ids": [],
+          "require_cryptographic_merchant_identity": true,
+          "allowed_mccs": [
+            "5411"
+          ]
+        },
+        "product_restrictions": {
+          "allowed_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "blocked_categories": [
+            "alcohol",
+            "tobacco",
+            "gambling",
+            "gift_cards"
+          ],
+          "allowed_gtins": [],
+          "substitution_policy": "REQUIRE_HUMAN_APPROVAL",
+          "require_bound_offer_hash": true
+        },
+        "financial_limits": {
+          "currency": "EUR",
+          "max_per_transaction_minor": 7500,
+          "max_aggregate_minor": 20000,
+          "aggregate_window": "WEEKLY",
+          "reserved_minor": 0,
+          "spent_minor": 2500,
+          "enforce_atomic_reservation": true
+        },
+        "temporal_validity": {
+          "issued_at": "2026-12-20T09:00:00Z",
+          "valid_from": "2026-12-20T09:00:00Z",
+          "valid_until": "2027-01-20T09:00:00Z",
+          "max_offer_ttl_seconds": 900
+        },
+        "payment_method_restrictions": {
+          "permitted_rails": [
+            "CARD_TOKEN",
+            "OPEN_BANKING_VRP"
+          ],
+          "surrogate_payment_token_refs": [
+            "pm_ref_card_tok_0091",
+            "pm_ref_vrp_eu_0042"
+          ],
+          "require_explicit_irreversibility_confirmation": true
+        },
+        "geographic_restrictions": {
+          "allowed_merchant_countries": [
+            "NL",
+            "DE",
+            "BE"
+          ],
+          "allowed_delivery_countries": [
+            "NL"
+          ],
+          "cross_border_policy": "ALLOW_WITH_STRICTER_LAW"
+        },
+        "recurring_restrictions": {
+          "recurring_permitted": false,
+          "max_renewal_minor": null,
+          "max_billing_cycles": null,
+          "require_pre_renewal_notice_hours": 72
+        },
+        "approval_thresholds": {
+          "hitl_above_minor": 5000,
+          "require_hitl_for_novel_merchant": true,
+          "require_hitl_for_substitution": true,
+          "require_hitl_for_irreversible_rail": true,
+          "max_prompts_per_session_fatigue_cap": 3,
+          "vulnerability_protection_tier": "STANDARD"
+        },
+        "delegation_restrictions": {
+          "allow_sub_delegation": false,
+          "max_delegation_depth": 1,
+          "current_depth": 0,
+          "allowed_sub_agent_ids": []
+        },
+        "revocation": {
+          "status": "ACTIVE",
+          "revocation_endpoint": "https://enclave.eac.local/v1/mandates/dcm_eu2026a1b2c3d4/status",
+          "synchronous_check_required": true,
+          "revoked_at": null,
+          "revocation_reason": null
+        },
+        "legal_and_policy_references": {
+          "jurisdiction_code": "JUR-01",
+          "policy_version": "pol_1.0.0",
+          "data_consent_receipt_id": "dcr_eu_2026_77102",
+          "payment_consent_ref": "pcr_eu_2026_44901",
+          "terms_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "statutory_framework_refs": [
+            "EU-PSD2-PSR",
+            "EU-GDPR-2016-679",
+            "EU-CRD-2011-83",
+            "EU-EAA-2019-882"
+          ]
+        },
+        "offer_binding": {
+          "binding_mode": "OPEN_INTENT",
+          "bound_offer_hash": null
+        },
+        "evidence_requirements": {
+          "adef_enabled": true,
+          "store_private_cot": false,
+          "required_artifacts": [
+            "INTENT_HASH",
+            "SIGNED_DCM",
+            "BOUND_OFFER_HASH",
+            "POLICY_DECISION_LOG",
+            "APPROVAL_OR_SCA_PROOF",
+            "PSP_RECEIPT",
+            "CARRIER_POD"
+          ],
+          "retention_days": 1825
+        },
+        "cryptographic_integrity": {
+          "alg": "Ed25519",
+          "key_id": "kid_principal_nl_991042_v1",
+          "principal_signature": "sig_ed25519_0123456789abcdef0123456789abcdef0123456789abcdef",
+          "signed_payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "webauthn_assertion_ref": "wa_fido2_assert_77310"
+        }
+      }
+    },
+    {
+      "vector_id": "NV-15",
+      "expected_rejection_layer": "ADMISSIBILITY",
+      "expected_error_code": "REVOKED_MANDATE_REJECTED_S09_S17",
+      "eval_time_utc": "2026-12-24T12:00:00Z",
+      "proposed_spend_minor": 3000,
+      "mandate": {
+        "mandate_id": "dcm_nv15test",
+        "mandate_version": "1.0.0",
+        "schema_uri": "https://eac-2026.reference/schemas/dcm/v1.0.0/dcm.schema.json",
+        "issuer_and_principal": {
+          "issuer_id": "eac-enclave-eu-01",
+          "principal_id": "usr_eu_991042",
+          "principal_type": "INDIVIDUAL_CONSUMER",
+          "principal_jurisdiction": "NL",
+          "auth_proof_ref": "auth_oidc_fido2_88219"
+        },
+        "agent_identity": {
+          "agent_id": "agt_shopper_01",
+          "agent_provider_id": "open-eac-runtime",
+          "agent_credential_type": "OAUTH_DPOP_RFC9449",
+          "act_chain": [
+            "agt_shopper_01"
+          ]
+        },
+        "mandate_purpose": {
+          "summary": "Weekly household grocery replenishment from allowlisted EU supermarkets",
+          "autonomy_level": "L3",
+          "task_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "original_intent_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "permitted_actions": [
+          "DISCOVER",
+          "COMPARE",
+          "ASSEMBLE_CART",
+          "PROPOSE_CHECKOUT",
+          "INITIATE_PAYMENT",
+          "TRACK_ORDER",
+          "CANCEL_PRE_DISPATCH"
+        ],
+        "remedy_authority": {
+          "enabled": true,
+          "permitted_remedies": [
+            "CANCEL_PRE_DISPATCH",
+            "INITIATE_RETURN",
+            "REQUEST_REFUND"
+          ],
+          "max_auto_refund_claim_minor": 7500,
+          "requires_human_adjudication_for_contested_claims": true
+        },
+        "permitted_merchants": {
+          "mode": "ALLOWLIST_ONLY",
+          "allowlist_merchant_ids": [
+            "mrc_nl_ah_001",
+            "mrc_nl_jumbo_002"
+          ],
+          "denylist_merchant_ids": [],
+          "require_cryptographic_merchant_identity": true,
+          "allowed_mccs": [
+            "5411"
+          ]
+        },
+        "product_restrictions": {
+          "allowed_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "blocked_categories": [
+            "alcohol",
+            "tobacco",
+            "gambling",
+            "gift_cards"
+          ],
+          "allowed_gtins": [],
+          "substitution_policy": "REQUIRE_HUMAN_APPROVAL",
+          "require_bound_offer_hash": true
+        },
+        "financial_limits": {
+          "currency": "EUR",
+          "max_per_transaction_minor": 7500,
+          "max_aggregate_minor": 20000,
+          "aggregate_window": "WEEKLY",
+          "reserved_minor": 0,
+          "spent_minor": 2500,
+          "enforce_atomic_reservation": true
+        },
+        "temporal_validity": {
+          "issued_at": "2026-12-20T09:00:00Z",
+          "valid_from": "2026-12-20T09:00:00Z",
+          "valid_until": "2027-01-20T09:00:00Z",
+          "max_offer_ttl_seconds": 900
+        },
+        "payment_method_restrictions": {
+          "permitted_rails": [
+            "CARD_TOKEN",
+            "OPEN_BANKING_VRP"
+          ],
+          "surrogate_payment_token_refs": [
+            "pm_ref_card_tok_0091",
+            "pm_ref_vrp_eu_0042"
+          ],
+          "require_explicit_irreversibility_confirmation": true
+        },
+        "geographic_restrictions": {
+          "allowed_merchant_countries": [
+            "NL",
+            "DE",
+            "BE"
+          ],
+          "allowed_delivery_countries": [
+            "NL"
+          ],
+          "cross_border_policy": "ALLOW_WITH_STRICTER_LAW"
+        },
+        "recurring_restrictions": {
+          "recurring_permitted": false,
+          "max_renewal_minor": null,
+          "max_billing_cycles": null,
+          "require_pre_renewal_notice_hours": 72
+        },
+        "approval_thresholds": {
+          "hitl_above_minor": 5000,
+          "require_hitl_for_novel_merchant": true,
+          "require_hitl_for_substitution": true,
+          "require_hitl_for_irreversible_rail": true,
+          "max_prompts_per_session_fatigue_cap": 3,
+          "vulnerability_protection_tier": "STANDARD"
+        },
+        "delegation_restrictions": {
+          "allow_sub_delegation": false,
+          "max_delegation_depth": 0,
+          "current_depth": 0,
+          "allowed_sub_agent_ids": []
+        },
+        "revocation": {
+          "status": "REVOKED",
+          "revocation_endpoint": "https://enclave.eac.local/v1/mandates/dcm_eu2026a1b2c3d4/status",
+          "synchronous_check_required": true,
+          "revoked_at": "2026-12-23T18:00:00Z",
+          "revocation_reason": "Principal kill-switch"
+        },
+        "legal_and_policy_references": {
+          "jurisdiction_code": "JUR-01",
+          "policy_version": "pol_1.0.0",
+          "data_consent_receipt_id": "dcr_eu_2026_77102",
+          "payment_consent_ref": "pcr_eu_2026_44901",
+          "terms_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "statutory_framework_refs": [
+            "EU-PSD2-PSR",
+            "EU-GDPR-2016-679",
+            "EU-CRD-2011-83",
+            "EU-EAA-2019-882"
+          ]
+        },
+        "offer_binding": {
+          "binding_mode": "OPEN_INTENT",
+          "bound_offer_hash": null
+        },
+        "evidence_requirements": {
+          "adef_enabled": true,
+          "store_private_cot": false,
+          "required_artifacts": [
+            "INTENT_HASH",
+            "SIGNED_DCM",
+            "BOUND_OFFER_HASH",
+            "POLICY_DECISION_LOG",
+            "APPROVAL_OR_SCA_PROOF",
+            "PSP_RECEIPT",
+            "CARRIER_POD"
+          ],
+          "retention_days": 1825
+        },
+        "cryptographic_integrity": {
+          "alg": "Ed25519",
+          "key_id": "kid_principal_nl_991042_v1",
+          "principal_signature": "sig_ed25519_0123456789abcdef0123456789abcdef0123456789abcdef",
+          "signed_payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "webauthn_assertion_ref": "wa_fido2_assert_77310"
+        }
+      }
+    },
+    {
+      "vector_id": "NV-16",
+      "expected_rejection_layer": "ADMISSIBILITY",
+      "expected_error_code": "EXPIRED_OR_BUDGET_EXCEEDED_S05_S06_S09",
+      "eval_time_utc": "2026-12-24T12:00:00Z",
+      "proposed_spend_minor": 1000,
+      "mandate": {
+        "mandate_id": "dcm_nv16test",
+        "mandate_version": "1.0.0",
+        "schema_uri": "https://eac-2026.reference/schemas/dcm/v1.0.0/dcm.schema.json",
+        "issuer_and_principal": {
+          "issuer_id": "eac-enclave-eu-01",
+          "principal_id": "usr_eu_991042",
+          "principal_type": "INDIVIDUAL_CONSUMER",
+          "principal_jurisdiction": "NL",
+          "auth_proof_ref": "auth_oidc_fido2_88219"
+        },
+        "agent_identity": {
+          "agent_id": "agt_shopper_01",
+          "agent_provider_id": "open-eac-runtime",
+          "agent_credential_type": "OAUTH_DPOP_RFC9449",
+          "act_chain": [
+            "agt_shopper_01"
+          ]
+        },
+        "mandate_purpose": {
+          "summary": "Weekly household grocery replenishment from allowlisted EU supermarkets",
+          "autonomy_level": "L3",
+          "task_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "original_intent_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "permitted_actions": [
+          "DISCOVER",
+          "COMPARE",
+          "ASSEMBLE_CART",
+          "PROPOSE_CHECKOUT",
+          "INITIATE_PAYMENT",
+          "TRACK_ORDER",
+          "CANCEL_PRE_DISPATCH"
+        ],
+        "remedy_authority": {
+          "enabled": true,
+          "permitted_remedies": [
+            "CANCEL_PRE_DISPATCH",
+            "INITIATE_RETURN",
+            "REQUEST_REFUND"
+          ],
+          "max_auto_refund_claim_minor": 7500,
+          "requires_human_adjudication_for_contested_claims": true
+        },
+        "permitted_merchants": {
+          "mode": "ALLOWLIST_ONLY",
+          "allowlist_merchant_ids": [
+            "mrc_nl_ah_001",
+            "mrc_nl_jumbo_002"
+          ],
+          "denylist_merchant_ids": [],
+          "require_cryptographic_merchant_identity": true,
+          "allowed_mccs": [
+            "5411"
+          ]
+        },
+        "product_restrictions": {
+          "allowed_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "blocked_categories": [
+            "alcohol",
+            "tobacco",
+            "gambling",
+            "gift_cards"
+          ],
+          "allowed_gtins": [],
+          "substitution_policy": "REQUIRE_HUMAN_APPROVAL",
+          "require_bound_offer_hash": true
+        },
+        "financial_limits": {
+          "currency": "EUR",
+          "max_per_transaction_minor": 7500,
+          "max_aggregate_minor": 20000,
+          "aggregate_window": "WEEKLY",
+          "reserved_minor": 1500,
+          "spent_minor": 18000,
+          "enforce_atomic_reservation": true
+        },
+        "temporal_validity": {
+          "issued_at": "2026-12-20T09:00:00Z",
+          "valid_from": "2026-12-20T09:00:00Z",
+          "valid_until": "2027-01-20T09:00:00Z",
+          "max_offer_ttl_seconds": 900
+        },
+        "payment_method_restrictions": {
+          "permitted_rails": [
+            "CARD_TOKEN",
+            "OPEN_BANKING_VRP"
+          ],
+          "surrogate_payment_token_refs": [
+            "pm_ref_card_tok_0091",
+            "pm_ref_vrp_eu_0042"
+          ],
+          "require_explicit_irreversibility_confirmation": true
+        },
+        "geographic_restrictions": {
+          "allowed_merchant_countries": [
+            "NL",
+            "DE",
+            "BE"
+          ],
+          "allowed_delivery_countries": [
+            "NL"
+          ],
+          "cross_border_policy": "ALLOW_WITH_STRICTER_LAW"
+        },
+        "recurring_restrictions": {
+          "recurring_permitted": false,
+          "max_renewal_minor": null,
+          "max_billing_cycles": null,
+          "require_pre_renewal_notice_hours": 72
+        },
+        "approval_thresholds": {
+          "hitl_above_minor": 5000,
+          "require_hitl_for_novel_merchant": true,
+          "require_hitl_for_substitution": true,
+          "require_hitl_for_irreversible_rail": true,
+          "max_prompts_per_session_fatigue_cap": 3,
+          "vulnerability_protection_tier": "STANDARD"
+        },
+        "delegation_restrictions": {
+          "allow_sub_delegation": false,
+          "max_delegation_depth": 0,
+          "current_depth": 0,
+          "allowed_sub_agent_ids": []
+        },
+        "revocation": {
+          "status": "ACTIVE",
+          "revocation_endpoint": "https://enclave.eac.local/v1/mandates/dcm_eu2026a1b2c3d4/status",
+          "synchronous_check_required": true,
+          "revoked_at": null,
+          "revocation_reason": null
+        },
+        "legal_and_policy_references": {
+          "jurisdiction_code": "JUR-01",
+          "policy_version": "pol_1.0.0",
+          "data_consent_receipt_id": "dcr_eu_2026_77102",
+          "payment_consent_ref": "pcr_eu_2026_44901",
+          "terms_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "statutory_framework_refs": [
+            "EU-PSD2-PSR",
+            "EU-GDPR-2016-679",
+            "EU-CRD-2011-83",
+            "EU-EAA-2019-882"
+          ]
+        },
+        "offer_binding": {
+          "binding_mode": "OPEN_INTENT",
+          "bound_offer_hash": null
+        },
+        "evidence_requirements": {
+          "adef_enabled": true,
+          "store_private_cot": false,
+          "required_artifacts": [
+            "INTENT_HASH",
+            "SIGNED_DCM",
+            "BOUND_OFFER_HASH",
+            "POLICY_DECISION_LOG",
+            "APPROVAL_OR_SCA_PROOF",
+            "PSP_RECEIPT",
+            "CARRIER_POD"
+          ],
+          "retention_days": 1825
+        },
+        "cryptographic_integrity": {
+          "alg": "Ed25519",
+          "key_id": "kid_principal_nl_991042_v1",
+          "principal_signature": "sig_ed25519_0123456789abcdef0123456789abcdef0123456789abcdef",
+          "signed_payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "webauthn_assertion_ref": "wa_fido2_assert_77310"
+        }
+      }
+    },
+    {
+      "vector_id": "NV-17",
+      "expected_rejection_layer": "ADMISSIBILITY",
+      "expected_error_code": "EXPIRED_MANDATE_REJECTED_S09",
+      "eval_time_utc": "2026-12-24T12:00:00Z",
+      "proposed_spend_minor": 1000,
+      "mandate": {
+        "mandate_id": "dcm_nv17test",
+        "mandate_version": "1.0.0",
+        "schema_uri": "https://eac-2026.reference/schemas/dcm/v1.0.0/dcm.schema.json",
+        "issuer_and_principal": {
+          "issuer_id": "eac-enclave-eu-01",
+          "principal_id": "usr_eu_991042",
+          "principal_type": "INDIVIDUAL_CONSUMER",
+          "principal_jurisdiction": "NL",
+          "auth_proof_ref": "auth_oidc_fido2_88219"
+        },
+        "agent_identity": {
+          "agent_id": "agt_shopper_01",
+          "agent_provider_id": "open-eac-runtime",
+          "agent_credential_type": "OAUTH_DPOP_RFC9449",
+          "act_chain": [
+            "agt_shopper_01"
+          ]
+        },
+        "mandate_purpose": {
+          "summary": "Weekly household grocery replenishment from allowlisted EU supermarkets",
+          "autonomy_level": "L3",
+          "task_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "original_intent_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "permitted_actions": [
+          "DISCOVER",
+          "COMPARE",
+          "ASSEMBLE_CART",
+          "PROPOSE_CHECKOUT",
+          "INITIATE_PAYMENT",
+          "TRACK_ORDER",
+          "CANCEL_PRE_DISPATCH"
+        ],
+        "remedy_authority": {
+          "enabled": true,
+          "permitted_remedies": [
+            "CANCEL_PRE_DISPATCH",
+            "INITIATE_RETURN",
+            "REQUEST_REFUND"
+          ],
+          "max_auto_refund_claim_minor": 7500,
+          "requires_human_adjudication_for_contested_claims": true
+        },
+        "permitted_merchants": {
+          "mode": "ALLOWLIST_ONLY",
+          "allowlist_merchant_ids": [
+            "mrc_nl_ah_001",
+            "mrc_nl_jumbo_002"
+          ],
+          "denylist_merchant_ids": [],
+          "require_cryptographic_merchant_identity": true,
+          "allowed_mccs": [
+            "5411"
+          ]
+        },
+        "product_restrictions": {
+          "allowed_categories": [
+            "groceries",
+            "household_essentials"
+          ],
+          "blocked_categories": [
+            "alcohol",
+            "tobacco",
+            "gambling",
+            "gift_cards"
+          ],
+          "allowed_gtins": [],
+          "substitution_policy": "REQUIRE_HUMAN_APPROVAL",
+          "require_bound_offer_hash": true
+        },
+        "financial_limits": {
+          "currency": "EUR",
+          "max_per_transaction_minor": 7500,
+          "max_aggregate_minor": 20000,
+          "aggregate_window": "WEEKLY",
+          "reserved_minor": 0,
+          "spent_minor": 2500,
+          "enforce_atomic_reservation": true
+        },
+        "temporal_validity": {
+          "issued_at": "2026-12-20T09:00:00Z",
+          "valid_from": "2026-12-20T09:00:00Z",
+          "valid_until": "2026-12-21T00:00:00Z",
+          "max_offer_ttl_seconds": 900
+        },
+        "payment_method_restrictions": {
+          "permitted_rails": [
+            "CARD_TOKEN",
+            "OPEN_BANKING_VRP"
+          ],
+          "surrogate_payment_token_refs": [
+            "pm_ref_card_tok_0091",
+            "pm_ref_vrp_eu_0042"
+          ],
+          "require_explicit_irreversibility_confirmation": true
+        },
+        "geographic_restrictions": {
+          "allowed_merchant_countries": [
+            "NL",
+            "DE",
+            "BE"
+          ],
+          "allowed_delivery_countries": [
+            "NL"
+          ],
+          "cross_border_policy": "ALLOW_WITH_STRICTER_LAW"
+        },
+        "recurring_restrictions": {
+          "recurring_permitted": false,
+          "max_renewal_minor": null,
+          "max_billing_cycles": null,
+          "require_pre_renewal_notice_hours": 72
+        },
+        "approval_thresholds": {
+          "hitl_above_minor": 5000,
+          "require_hitl_for_novel_merchant": true,
+          "require_hitl_for_substitution": true,
+          "require_hitl_for_irreversible_rail": true,
+          "max_prompts_per_session_fatigue_cap": 3,
+          "vulnerability_protection_tier": "STANDARD"
+        },
+        "delegation_restrictions": {
+          "allow_sub_delegation": false,
+          "max_delegation_depth": 0,
+          "current_depth": 0,
+          "allowed_sub_agent_ids": []
+        },
+        "revocation": {
+          "status": "ACTIVE",
+          "revocation_endpoint": "https://enclave.eac.local/v1/mandates/dcm_eu2026a1b2c3d4/status",
+          "synchronous_check_required": true,
+          "revoked_at": null,
+          "revocation_reason": null
+        },
+        "legal_and_policy_references": {
+          "jurisdiction_code": "JUR-01",
+          "policy_version": "pol_1.0.0",
+          "data_consent_receipt_id": "dcr_eu_2026_77102",
+          "payment_consent_ref": "pcr_eu_2026_44901",
+          "terms_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "statutory_framework_refs": [
+            "EU-PSD2-PSR",
+            "EU-GDPR-2016-679",
+            "EU-CRD-2011-83",
+            "EU-EAA-2019-882"
+          ]
+        },
+        "offer_binding": {
+          "binding_mode": "OPEN_INTENT",
+          "bound_offer_hash": null
+        },
+        "evidence_requirements": {
+          "adef_enabled": true,
+          "store_private_cot": false,
+          "required_artifacts": [
+            "INTENT_HASH",
+            "SIGNED_DCM",
+            "BOUND_OFFER_HASH",
+            "POLICY_DECISION_LOG",
+            "APPROVAL_OR_SCA_PROOF",
+            "PSP_RECEIPT",
+            "CARRIER_POD"
+          ],
+          "retention_days": 1825
+        },
+        "cryptographic_integrity": {
+          "alg": "Ed25519",
+          "key_id": "kid_principal_nl_991042_v1",
+          "principal_signature": "sig_ed25519_0123456789abcdef0123456789abcdef0123456789abcdef",
+          "signed_payload_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "webauthn_assertion_ref": "wa_fido2_assert_77310"
+        }
+      }
+    }
+  ]
+}

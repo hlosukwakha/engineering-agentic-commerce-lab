@@ -1,0 +1,48 @@
+{
+  "model_id": "M10",
+  "title": "Commercial negotiation",
+  "seed": 42,
+  "negotiations_evaluated": 200,
+  "baseline_fixed_concession": {
+    "agreement_rate_overall": 0.675,
+    "agreement_rate_given_zopa": 0.8036,
+    "mean_buyer_surplus_minor": 1160.96,
+    "mean_merchant_surplus_minor": 2587.73,
+    "mean_joint_surplus_minor": 3748.7,
+    "mean_price_to_list_ratio": 0.8387,
+    "price_ratio_std_anti_collusion": 0.0305,
+    "mean_rounds": 4.44,
+    "buyer_ceiling_breaches": 0,
+    "merchant_floor_breaches": 0,
+    "mean_latency_ms": 0.00589
+  },
+  "candidate_rubinstein_bilateral": {
+    "agreement_rate_overall": 0.84,
+    "agreement_rate_given_zopa": 1.0,
+    "mean_buyer_surplus_minor": 1174.45,
+    "mean_merchant_surplus_minor": 2186.05,
+    "mean_joint_surplus_minor": 3360.5,
+    "mean_price_to_list_ratio": 0.7945,
+    "price_ratio_std_anti_collusion": 0.0699,
+    "mean_rounds": 4.31,
+    "buyer_ceiling_breaches": 0,
+    "merchant_floor_breaches": 0,
+    "mean_latency_ms": 0.01083
+  },
+  "candidate_rubinstein_multi_merchant_batna": {
+    "agreement_rate_overall": 0.84,
+    "agreement_rate_given_zopa": 1.0,
+    "mean_buyer_surplus_minor": 1222.82,
+    "mean_merchant_surplus_minor": 2137.68,
+    "mean_joint_surplus_minor": 3360.5,
+    "mean_price_to_list_ratio": 0.7894,
+    "price_ratio_std_anti_collusion": 0.0662,
+    "mean_rounds": 4.35,
+    "buyer_ceiling_breaches": 0,
+    "merchant_floor_breaches": 0,
+    "mean_latency_ms": 0.01068
+  },
+  "negative_or_tradeoff_finding": "Adding multi-merchant BATNA competition shifts surplus strongly toward buyers (lower price-to-list ratio) while compressing merchant surplus (consistent with Zhao & Kang 2026 Proposition 2), though deterministic margin floors strictly prevent unprofitable sales (0 floor breaches, 0 ceiling breaches).",
+  "ecosystem_config": "medium",
+  "ecosystem_sha256": "f544f9a0b73fed6656e636d6b94f46ff3ee3168426d8d213a5f1c5274fa8fd72"
+}

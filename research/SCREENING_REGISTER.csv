@@ -1,0 +1,105 @@
+source_id,stage_a_title_abstract,stage_b_full_text,exclusion_reason_code,evidence_realism_grade,autonomy_level_studied,reviewer_session,notes
+SRC-NB-001,INCLUDE,INCLUDE,,E0 (Survey),L0-L4 (Survey),0002,Preprint survey; taxonomies & protocol inventory incorporated.
+SRC-NB-002,INCLUDE,INCLUDE,,E3 (Review of N=47),L0-L3,0002,"Metadata resolved (Balaskas 2026, Information). High-leverage systematic evidence map."
+SRC-NB-003,INCLUDE,INCLUDE,,E0/E2 (Theoretical+Numerical),L2-L3,0002,"Metadata resolved (Zhao & Kang 2026, APJML). Channel access & visibility model."
+SRC-NB-004,INCLUDE,INCLUDE,,E2 (ACES Sandbox),L2-L3 (Choice Step),0002,WWW '26 peer-reviewed experiment on position/sponsored bias & model dependence.
+SRC-NB-005,INCLUDE,INCLUDE,,E0 (Analytical Economic Model),L1-L2,0002,arXiv:2608.08395 resolved. Preference articulation vs manual inspection theory.
+SRC-D01-001,INCLUDE,INCLUDE,,E0 (Analytical Economic Model),L0 (Conventional),0002,Seminal e-marketplace search-cost benchmark.
+SRC-D01-002,INCLUDE,INCLUDE,,E3 (Empirical Marketplace),L0 (Conventional),0002,Institution-based trust mechanisms in conventional online marketplaces.
+SRC-D01-003,INCLUDE,INCLUDE,,E0 (Systematic Review),L0 (Conventional),0002,Mobile commerce architectural taxonomy baseline.
+SRC-D01-004,INCLUDE,INCLUDE,,E0 (Analytical Economic Model),L0 (Conventional),0002,Control rights and intermediary architecture baseline.
+SRC-D01-005,INCLUDE,INCLUDE,,E3 (Field/Observational),L0 (Conventional),0002,Human consumer search-rank friction baseline.
+SRC-D02-001,INCLUDE,INCLUDE,,E2/E3 (Experiments),L1-L2,0002,Task objectivity boundary condition for algorithm aversion.
+SRC-D02-002,INCLUDE,INCLUDE,,E0 (Conceptual Framework),L1-L3,0002,Consumer experiential delegation & agency framework.
+SRC-D02-003,INCLUDE,INCLUDE,,E2/E3 (9 Studies),L1,0002,Utilitarian vs hedonic word-of-machine boundary condition.
+SRC-D02-004,INCLUDE,INCLUDE,,E1/E2 (3 Experiments),L1-L3,0002,Choice autonomy vs decision autonomy in delegated purchasing.
+SRC-D02-005,INCLUDE,INCLUDE,,"E1/E2 (5 Experiments, N~2000)",L1-L3,0002,Powerlessness mediation and scarcity moderation in high-autonomy shopping AI.
+SRC-D02-006,INCLUDE,INCLUDE,,E1/E2 (Experiments),L3,0002,Perceived experiential/functional benefit drivers under scarcity.
+SRC-D03-001,INCLUDE,INCLUDE,,E0 (Foundational Model),L0-L4 (10-Level Scale),0002,4-stage information-processing x 10-level automation taxonomy.
+SRC-D03-002,INCLUDE,INCLUDE,,E0 (Foundational Synthesis),L1-L4,0002,"Trust calibration, misuse, and disuse conceptual foundation."
+SRC-D03-003,INCLUDE,INCLUDE,,E0 (Empirical Synthesis),L1-L4,0002,Attentional model of automation complacency and omission/commission bias.
+SRC-D03-004,INCLUDE,INCLUDE,,E2 (5 Incentivised Studies),L1-L2,0002,Post-error algorithm aversion dynamics.
+SRC-D03-005,INCLUDE,INCLUDE,,E2 (Experiments),L1,0002,Algorithm appreciation and non-expert over-reliance.
+SRC-D03-006,INCLUDE,INCLUDE,,E0 (Conceptual Framework),L0-L4 (2D Matrix),0002,2D Human-Centered AI separating human control from automation level.
+SRC-D03-007,INCLUDE,INCLUDE,,E2 (Eye-Tracking Lab),L1-L2 (Act-on-Behalf+Undo),0002,Direct visual attention & transparency-cue evidence on delegated shopping actions.
+SRC-D04-001,INCLUDE,INCLUDE,,E0 (Foundational Theory),L0-L4,0002,Formal agenthood and multi-agent theory baseline.
+SRC-D04-002,INCLUDE,INCLUDE,,E0/E2 (Foundational Survey),L1-L2,0002,Historical 6-stage CBB commerce agent baseline (1999).
+SRC-D04-003,INCLUDE,INCLUDE,,E2 (Simulated Bargaining),L4 (Negotiation),0002,LLM bilateral negotiation irrationalities & susceptibility.
+SRC-D04-004,INCLUDE,INCLUDE,,E2 (Simulated Marketplace),L3-L4,0002,Two-sided agentic market welfare and manipulation/prompt-injection vulnerability.
+SRC-D04-005,INCLUDE,INCLUDE,,E2 (Executable Testbed),L1-L3 (Graded Axes),0002,"External deterministic enforcement, level certification, and independent remedy authority."
+SRC-D05-001,INCLUDE,INCLUDE,,E2 (Simulated Web Store),L2-L3 (No Real Pay),0002,Grounded web shopping agent benchmark baseline.
+SRC-D05-002,INCLUDE,INCLUDE,,E3 (Randomised Field Exp.),L1,0002,Live platform field evidence of AI shopping assistance.
+SRC-D05-003,INCLUDE,INCLUDE,,E2 (Composite QA Bench),L1 (Operational QA),0002,Domain knowledge & tool-hierarchy e-commerce evaluation.
+SRC-D05-004,INCLUDE,INCLUDE,,E2 (Intent-Grounded Bench),L2,0002,Real-world intent-grounded shopping agent benchmark.
+SRC-D05-005,INCLUDE,INCLUDE,,E2 (Long-Horizon Bench),L2,0002,Distributed hidden intent benchmark exposing sharp accuracy drop under implicitness.
+SRC-D05-006,INCLUDE,INCLUDE,,E2 (Disposable Ledger Testbed),L2-L3 (Approval Flow),0002,Demonstrates order-field drift past narrow price/item buyer approval screens.
+EXC-0001,INCLUDE,EXCLUDE,E1_UNVERIFIED_NON_PEER_REVIEWED_WORKING_DRAFT,E0,L1-L3,0002,ResearchGate Dec 2026 draft 'Delegated Buying: How AI Shopping Agents Reshape Brand Loyalty...' lacked verified journal peer-review or DOI; retained only for citation chasing of peer-reviewed references.
+EXC-0002,EXCLUDE,NOT_ASSESSED,E2_NON_COMMERCIAL_DOMAIN,N/A,N/A,0002,DOI 10.3390/buildings16214287 ('Towards Governed Human-Automation Collaboration...') pertains to construction/AEC buildings rather than consumer commerce.
+EXC-0003,EXCLUDE,NOT_ASSESSED,E2_NON_COMMERCIAL_DOMAIN,N/A,N/A,0002,IEEE mechatronics article (08675275) matched keyword substring only; outside electronic/mobile commerce scope.
+SRC-D06-001,INCLUDE,INCLUDE,,E0 (Analytical/Foundational),Infrastructure / Cross-Level (L0-L4),0003,Included in Session 0003 offline foundational standards & security baseline (ACCESS_LIMITED_OFFLINE).
+SRC-D06-002,INCLUDE,INCLUDE,,E0 (Analytical/Foundational),Infrastructure / Cross-Level (L0-L4),0003,Included in Session 0003 offline foundational standards & security baseline (ACCESS_LIMITED_OFFLINE).
+SRC-D06-003,INCLUDE,INCLUDE,,E0 (Formal/Industry Standard),Infrastructure / Cross-Level (L0-L4),0003,Included in Session 0003 offline foundational standards & security baseline (ACCESS_LIMITED_OFFLINE).
+SRC-D06-004,INCLUDE,INCLUDE,,E0 (Formal/Industry Standard),Infrastructure / Cross-Level (L0-L4),0003,Included in Session 0003 offline foundational standards & security baseline (ACCESS_LIMITED_OFFLINE).
+SRC-D06-005,INCLUDE,INCLUDE,,E0 (Formal/Industry Standard),Infrastructure / Cross-Level (L0-L4),0003,Included in Session 0003 offline foundational standards & security baseline (ACCESS_LIMITED_OFFLINE).
+SRC-D06-006,INCLUDE,INCLUDE,,E0 (Formal/Industry Standard),Infrastructure / Cross-Level (L0-L4),0003,Included in Session 0003 offline foundational standards & security baseline (ACCESS_LIMITED_OFFLINE).
+SRC-D07-001,INCLUDE,INCLUDE,,E0 (Analytical/Foundational),Infrastructure / Cross-Level (L0-L4),0003,Included in Session 0003 offline foundational standards & security baseline (ACCESS_LIMITED_OFFLINE).
+SRC-D07-002,INCLUDE,INCLUDE,,E0 (Formal/Industry Standard),Infrastructure / Cross-Level (L0-L4),0003,Included in Session 0003 offline foundational standards & security baseline (STANDARD_BASELINE_VERIFIED_OFFLINE).
+SRC-D07-003,INCLUDE,INCLUDE,,E0 (Formal/Industry Standard),Infrastructure / Cross-Level (L0-L4),0003,Included in Session 0003 offline foundational standards & security baseline (STANDARD_BASELINE_VERIFIED_OFFLINE).
+SRC-D07-004,INCLUDE,INCLUDE,,E0 (Formal/Industry Standard),Infrastructure / Cross-Level (L0-L4),0003,Included in Session 0003 offline foundational standards & security baseline (STANDARD_BASELINE_VERIFIED_OFFLINE).
+SRC-D07-005,INCLUDE,INCLUDE,,E0 (Formal/Industry Standard),Infrastructure / Cross-Level (L0-L4),0003,Included in Session 0003 offline foundational standards & security baseline (STANDARD_BASELINE_VERIFIED_OFFLINE).
+SRC-D07-006,INCLUDE,INCLUDE,,E0 (Formal/Industry Standard),Infrastructure / Cross-Level (L0-L4),0003,Included in Session 0003 offline foundational standards & security baseline (STANDARD_BASELINE_VERIFIED_OFFLINE).
+SRC-D07-007,INCLUDE,INCLUDE,,E0 (Formal/Industry Standard),Infrastructure / Cross-Level (L0-L4),0003,Included in Session 0003 offline foundational standards & security baseline (STANDARD_BASELINE_VERIFIED_OFFLINE).
+SRC-D08-001,INCLUDE,INCLUDE,,E2 (Security Benchmark),Infrastructure / Cross-Level (L0-L4),0003,Included in Session 0003 offline foundational standards & security baseline (ACCESS_LIMITED_OFFLINE).
+SRC-D08-002,INCLUDE,INCLUDE,,E2 (Security Benchmark),Infrastructure / Cross-Level (L0-L4),0003,Included in Session 0003 offline foundational standards & security baseline (ACCESS_LIMITED_OFFLINE).
+SRC-D08-003,INCLUDE,INCLUDE,,E0 (Formal/Industry Standard),Infrastructure / Cross-Level (L0-L4),0003,Included in Session 0003 offline foundational standards & security baseline (STANDARD_BASELINE_VERIFIED_OFFLINE).
+SRC-D08-004,INCLUDE,INCLUDE,,E0 (Formal/Industry Standard),Infrastructure / Cross-Level (L0-L4),0003,Included in Session 0003 offline foundational standards & security baseline (ACCESS_LIMITED_OFFLINE).
+SRC-D16-001,INCLUDE,INCLUDE,,E0 (Formal/Industry Standard),Infrastructure / Cross-Level (L0-L4),0003,Included in Session 0003 offline foundational standards & security baseline (STANDARD_BASELINE_VERIFIED_OFFLINE).
+SRC-D16-002,INCLUDE,INCLUDE,,E0 (Formal/Industry Standard),Infrastructure / Cross-Level (L0-L4),0003,Included in Session 0003 offline foundational standards & security baseline (STANDARD_BASELINE_VERIFIED_OFFLINE).
+EXC-0004,INCLUDE,EXCLUDE,E1_MARKETING_MATERIAL,E1 (Claimed Capability),L3 (Unverified),0003,Promotional vendor commentary claiming zero-fraud autonomous AI checkout without technical specification or reproducible evaluation excluded from empirical evidence tier per Section 6.3.
+EXC-0005,INCLUDE,EXCLUDE,E1_SPEC_RESTRICTED_OR_UNVERIFIED_OFFLINE,E1 (Announcement Only),L3,0003,Proprietary card-network agent programme announcements lacking publicly verified wire schemas under offline execution held out of empirical evidence until live specification audit (ISS-005).
+SRC-D09-001,INCLUDE,INCLUDE,,E0 (Primary Legislation),Governance / Ecosystem / Cross-Level (L0-L4),0004,Included in Session 0004 live-verified pass (OPEN_ACCESS_PRIMARY_VERIFIED).
+SRC-D09-002,INCLUDE,INCLUDE,,E0 (Primary Legislation),Governance / Ecosystem / Cross-Level (L0-L4),0004,Included in Session 0004 live-verified pass (OPEN_ACCESS_PRIMARY_VERIFIED).
+SRC-D09-003,INCLUDE,INCLUDE,,E0 (Primary Legislation),Governance / Ecosystem / Cross-Level (L0-L4),0004,Included in Session 0004 live-verified pass (OPEN_ACCESS_PRIMARY_VERIFIED).
+SRC-D09-004,INCLUDE,INCLUDE,,E0 (Primary Legislation),Governance / Ecosystem / Cross-Level (L0-L4),0004,Included in Session 0004 live-verified pass (STANDARD_BASELINE_VERIFIED_STAGE_03_DEEP_CHECK).
+SRC-D10-001,INCLUDE,INCLUDE,,E0 (Primary Legislation),Governance / Ecosystem / Cross-Level (L0-L4),0004,Included in Session 0004 live-verified pass (OPEN_ACCESS_PRIMARY_VERIFIED).
+SRC-D10-002,INCLUDE,INCLUDE,,E0 (Monograph/Working Paper),Governance / Ecosystem / Cross-Level (L0-L4),0004,Included in Session 0004 live-verified pass (OPEN_ACCESS_PRIMARY_VERIFIED).
+SRC-D10-003,INCLUDE,INCLUDE,,E0 (Monograph/Working Paper),Governance / Ecosystem / Cross-Level (L0-L4),0004,Included in Session 0004 live-verified pass (ACCESS_LIMITED).
+SRC-D11-001,INCLUDE,INCLUDE,,E2 (Computational Economics),Governance / Ecosystem / Cross-Level (L0-L4),0004,Included in Session 0004 live-verified pass (ACCESS_LIMITED).
+SRC-D11-002,INCLUDE,INCLUDE,,E0 (Monograph/Working Paper),Governance / Ecosystem / Cross-Level (L0-L4),0004,Included in Session 0004 live-verified pass (OPEN_ACCESS_BOOK_CATALOGUE_VERIFIED).
+SRC-D11-003,INCLUDE,INCLUDE,,E0 (Primary Legislation),Governance / Ecosystem / Cross-Level (L0-L4),0004,Included in Session 0004 live-verified pass (STANDARD_BASELINE_VERIFIED_STAGE_03_DEEP_CHECK).
+SRC-D11-004,INCLUDE,INCLUDE,,E0 (Monograph/Working Paper),Governance / Ecosystem / Cross-Level (L0-L4),0004,Included in Session 0004 live-verified pass (EXCERPT_VERIFIED_SECONDARY_CORROBORATED).
+SRC-D12-001,INCLUDE,INCLUDE,,E0 (Formal/Industry Standard),Governance / Ecosystem / Cross-Level (L0-L4),0004,Included in Session 0004 live-verified pass (OPEN_ACCESS_EXCERPT_VERIFIED).
+SRC-D12-002,INCLUDE,INCLUDE,,E0 (Monograph/Working Paper),Governance / Ecosystem / Cross-Level (L0-L4),0004,Included in Session 0004 live-verified pass (OPEN_ACCESS_EXCERPT_VERIFIED).
+SRC-D12-003,INCLUDE,INCLUDE,,E0 (Formal/Industry Standard),Governance / Ecosystem / Cross-Level (L0-L4),0004,Included in Session 0004 live-verified pass (OPEN_ACCESS_PRIMARY_VERIFIED).
+SRC-D13-001,INCLUDE,INCLUDE,,E0 (Primary Legislation),Governance / Ecosystem / Cross-Level (L0-L4),0004,Included in Session 0004 live-verified pass (OPEN_ACCESS_PRIMARY_VERIFIED).
+SRC-D13-002,INCLUDE,INCLUDE,,E0 (Formal/Industry Standard),Governance / Ecosystem / Cross-Level (L0-L4),0004,Included in Session 0004 live-verified pass (OPEN_ACCESS_PRIMARY_VERIFIED).
+SRC-D13-003,INCLUDE,INCLUDE,,E0 (Monograph/Working Paper),Governance / Ecosystem / Cross-Level (L0-L4),0004,Included in Session 0004 live-verified pass (ACCESS_LIMITED).
+SRC-D14-001,INCLUDE,INCLUDE,,E0 (Monograph/Working Paper),Governance / Ecosystem / Cross-Level (L0-L4),0004,Included in Session 0004 live-verified pass (EXCERPT_VERIFIED_SECONDARY_CORROBORATED).
+SRC-D14-002,INCLUDE,INCLUDE,,E0 (Monograph/Working Paper),Governance / Ecosystem / Cross-Level (L0-L4),0004,Included in Session 0004 live-verified pass (EXCERPT_VERIFIED_SECONDARY_CORROBORATED).
+SRC-D14-003,INCLUDE,INCLUDE,,E0 (Monograph/Working Paper),Governance / Ecosystem / Cross-Level (L0-L4),0004,Included in Session 0004 live-verified pass (EXCERPT_VERIFIED_SECONDARY_CORROBORATED).
+SRC-D15-001,INCLUDE,INCLUDE,,E0 (Primary Legislation),Governance / Ecosystem / Cross-Level (L0-L4),0004,Included in Session 0004 live-verified pass (OPEN_ACCESS_PRIMARY_VERIFIED).
+SRC-D15-002,INCLUDE,INCLUDE,,E3 (Global Empirical Survey),Governance / Ecosystem / Cross-Level (L0-L4),0004,Included in Session 0004 live-verified pass (OPEN_ACCESS_PRIMARY_VERIFIED).
+SRC-D17-001,INCLUDE,INCLUDE,,E0 (Formal/Industry Standard),Governance / Ecosystem / Cross-Level (L0-L4),0004,Included in Session 0004 live-verified pass (OPEN_ACCESS_EXCERPT_VERIFIED).
+SRC-D17-002,INCLUDE,INCLUDE,,E0 (Monograph/Working Paper),Governance / Ecosystem / Cross-Level (L0-L4),0004,Included in Session 0004 live-verified pass (ACCESS_LIMITED).
+SRC-D17-003,INCLUDE,INCLUDE,,E0 (Monograph/Working Paper),Governance / Ecosystem / Cross-Level (L0-L4),0004,Included in Session 0004 live-verified pass (ACCESS_LIMITED).
+SRC-D16-003,INCLUDE,INCLUDE,,E0 (Formal/Industry Standard),Governance / Ecosystem / Cross-Level (L0-L4),0004,Included in Session 0004 live-verified pass (OPEN_ACCESS_PRIMARY_VERIFIED).
+SRC-D16-004,INCLUDE,INCLUDE,,E0 (Formal/Industry Standard),Governance / Ecosystem / Cross-Level (L0-L4),0004,Included in Session 0004 live-verified pass (OPEN_ACCESS_PRIMARY_VERIFIED).
+SRC-D16-005,INCLUDE,INCLUDE,,E0 (Formal/Industry Standard),Governance / Ecosystem / Cross-Level (L0-L4),0004,Included in Session 0004 live-verified pass (OPEN_ACCESS_PRIMARY_VERIFIED).
+SRC-D16-006,INCLUDE,INCLUDE,,E0 (Formal/Industry Standard),Governance / Ecosystem / Cross-Level (L0-L4),0004,Included in Session 0004 live-verified pass (OPEN_ACCESS_PRIMARY_VERIFIED).
+SRC-D16-007,INCLUDE,INCLUDE,,E0 (Formal/Industry Standard),Governance / Ecosystem / Cross-Level (L0-L4),0004,Included in Session 0004 live-verified pass (OPEN_ACCESS_PRIMARY_VERIFIED).
+EXC-0006,INCLUDE,EXCLUDE,E1_MARKETING_MATERIAL,E1 (Forecast/Promo),L3,0004,Commercial market-sizing forecast (Worldpay 2025 '$261B agentic commerce' cited in Dong et al. bibliography) excluded from empirical evidence tier per Section 6.3 marketing-claims guardrail.
+EXC-0007,INCLUDE,EXCLUDE,E1_MARKETING_MATERIAL,E1 (Vendor Survey),L1-L3,0004,Vendor promotional survey (Salesforce 6th Connected Shoppers Report cited in Allouah et al. intro) excluded from independent empirical evidence tier per Section 6.3.
+SRC-D09-005,INCLUDE,INCLUDE,,E0 (Primary Legislation / Official Regulatory Guidance),Regulatory Governance (L0-L4),0008,Primary statutory/regulatory verification in Session 0008 (OPEN_ACCESS_PRIMARY_VERIFIED).
+SRC-D09-006,INCLUDE,INCLUDE,,E0 (Primary Legislation / Official Regulatory Guidance),Regulatory Governance (L0-L4),0008,Primary statutory/regulatory verification in Session 0008 (OPEN_ACCESS_PRIMARY_VERIFIED).
+SRC-D09-007,INCLUDE,INCLUDE,,E0 (Primary Legislation / Official Regulatory Guidance),Regulatory Governance (L0-L4),0008,Primary statutory/regulatory verification in Session 0008 (OPEN_ACCESS_PRIMARY_VERIFIED).
+SRC-D09-008,INCLUDE,INCLUDE,,E0 (Primary Legislation / Official Regulatory Guidance),Regulatory Governance (L0-L4),0008,Primary statutory/regulatory verification in Session 0008 (OPEN_ACCESS_PRIMARY_VERIFIED).
+SRC-D09-009,INCLUDE,INCLUDE,,E0 (Primary Legislation / Official Regulatory Guidance),Regulatory Governance (L0-L4),0008,Primary statutory/regulatory verification in Session 0008 (OPEN_ACCESS_PRIMARY_VERIFIED).
+SRC-D09-010,INCLUDE,INCLUDE,,E0 (Primary Legislation / Official Regulatory Guidance),Regulatory Governance (L0-L4),0008,Primary statutory/regulatory verification in Session 0008 (OPEN_ACCESS_PRIMARY_VERIFIED).
+SRC-D09-011,INCLUDE,INCLUDE,,E0 (Primary Legislation / Official Regulatory Guidance),Regulatory Governance (L0-L4),0008,Primary statutory/regulatory verification in Session 0008 (OPEN_ACCESS_PRIMARY_VERIFIED).
+SRC-D09-012,INCLUDE,INCLUDE,,E0 (Primary Legislation / Official Regulatory Guidance),Regulatory Governance (L0-L4),0008,Primary statutory/regulatory verification in Session 0008 (OPEN_ACCESS_PRIMARY_VERIFIED).
+SRC-D09-013,INCLUDE,INCLUDE,,E0 (Primary Legislation / Official Regulatory Guidance),Regulatory Governance (L0-L4),0008,Primary statutory/regulatory verification in Session 0008 (OPEN_ACCESS_PRIMARY_VERIFIED).
+SRC-D09-014,INCLUDE,INCLUDE,,E0 (Primary Legislation / Official Regulatory Guidance),Regulatory Governance (L0-L4),0008,Primary statutory/regulatory verification in Session 0008 (OPEN_ACCESS_PRIMARY_VERIFIED).
+SRC-D09-015,INCLUDE,INCLUDE,,E0 (Primary Legislation / Official Regulatory Guidance),Regulatory Governance (L0-L4),0008,Primary statutory/regulatory verification in Session 0008 (OPEN_ACCESS_EXCERPT_VERIFIED).
+SRC-D03-008,INCLUDE,INCLUDE,,E3 (Validated Psychometric Instrument),Human-Automation Evaluation (L0-L4),0009,Validated psychometric instrument verified for Stage 03 IRB protocol (ACCESS_LIMITED).
+SRC-D03-009,INCLUDE,INCLUDE,,E3 (Validated Psychometric Instrument),Human-Automation Evaluation (L0-L4),0009,Validated psychometric instrument verified for Stage 03 IRB protocol (OPEN_ACCESS_PRIMARY_VERIFIED).
+SRC-D03-010,INCLUDE,INCLUDE,,E3 (Validated Psychometric Instrument),Human-Automation Evaluation (L0-L4),0009,Validated psychometric instrument verified for Stage 03 IRB protocol (OPEN_ACCESS_EXCERPT_VERIFIED).

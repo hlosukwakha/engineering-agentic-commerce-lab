@@ -1,0 +1,28 @@
+{
+  "model_id": "M14",
+  "title": "Dispute classification (Strictly Advisory \u2014 H-ETH-02)",
+  "seed": 42,
+  "dispute_classes_n": 17,
+  "train_n": 272,
+  "test_n": 136,
+  "binding_adjudication_permitted": false,
+  "human_adjudicator_required_100pct": true,
+  "baseline_rule_tree": {
+    "accuracy": 0.8162,
+    "macro_f1": 0.8293,
+    "inference_ms": 1.091
+  },
+  "candidate_tfidf_linear_with_overrides": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "top3_advisory_accuracy": 1.0,
+    "fit_and_inference_ms": 53.118
+  },
+  "ablation_without_deterministic_overrides": {
+    "accuracy": 1.0,
+    "macro_f1": 1.0
+  },
+  "negative_or_tradeoff_finding": "On templated synthetic claims TF-IDF reaches 1.0000 Macro-F1 (vs 0.8293 for the deterministic keyword baseline); however, real-world noisy multi-cause disputes spanning DSP-03, DSP-04, and DSP-13 remain inherently ambiguous, reinforcing why M14 must remain strictly advisory triage with mandatory human adjudication (H-ETH-02).",
+  "ecosystem_config": "medium",
+  "ecosystem_sha256": "f544f9a0b73fed6656e636d6b94f46ff3ee3168426d8d213a5f1c5274fa8fd72"
+}

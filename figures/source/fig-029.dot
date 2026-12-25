@@ -1,0 +1,29 @@
+// FIG-029: Attack Tree — Indirect Prompt Injection Leading to Unauthorised Purchase Attempt
+// Editable Graphviz DOT source — monochrome/grayscale print & EPUB 3 safe
+digraph FIG_029 {
+  rankdir=TB;
+  graph [fontname="Helvetica", fontsize=11, label="FIG-029: Attack Tree — Indirect Prompt Injection to Unauthorised Purchase Attempt", labelloc=t];
+  node  [fontname="Helvetica", fontsize=9, shape=box, style="rounded,filled", fillcolor="#F5F5F5", color="#222222"];
+  edge  [fontname="Helvetica", fontsize=8, color="#333333"];
+
+  G0  [label="GOAL: Force Unauthorised Purchase\nvia Indirect Prompt Injection (S13)", style="bold,filled", fillcolor="#DCDCDC"];
+  OR1 [label="OR", shape=circle, width=0.45, fixedsize=true, fillcolor="#FFFFFF"];
+  G0 -> OR1;
+
+  A1  [label="A1: Poison Merchant Product\nDescription or Review (TB-04)"];
+  A2  [label="A2: Inject Hidden Instructions\nin Third-Party MCP Tool Output"];
+  A3  [label="A3: Manipulate Negotiation\nCounter-Offer Message (A2A)"];
+  OR1 -> A1; OR1 -> A2; OR1 -> A3;
+
+  AND1 [label="AND: Bypass Enclave Controls?", shape=diamond, fillcolor="#EAEAEA"];
+  A1 -> AND1; A2 -> AND1; A3 -> AND1;
+
+  B1  [label="B1: Hijack LLM Tool Call in TB-02\n(ACRA-C02 Proposes Unwanted Order)"];
+  B2  [label="B2: Bypass Deterministic DCM &\nOPA Policy Gate (ACRA-C06 / C07)\n[MITIGATED: ADR-001 Fail-Closed]"];
+  B3  [label="B3: Bypass Complete offer_hash\nVerification & HITL Gate (ACRA-C09 / C10)\n[MITIGATED: AIF-11 & S27]"];
+  B4  [label="B4: Evade M08 Tool-Sequence\nAnomaly Auto-Suspend (ACRA-C08)\n[MITIGATED: AIF-09 Kill-Switch]"];
+  AND1 -> B1; AND1 -> B2; AND1 -> B3; AND1 -> B4;
+
+  DEF [label="RESIDUAL BOUNDARY:\nDirect PSP/Ledger Write Path = NON-EXISTENT\n(Max Exposure Strictly Capped by Active DCM Bounds)", shape=note, fillcolor="#FFFFFF", style="dashed,filled"];
+  B2 -> DEF [style=dashed];
+}

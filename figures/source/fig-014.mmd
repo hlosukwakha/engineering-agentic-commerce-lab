@@ -1,0 +1,83 @@
+%% FIG-014: Delegated Commerce Mandate (DCM) Conceptual & Logical Schema
+%% Grayscale-safe editable Mermaid ER diagram
+erDiagram
+    PRINCIPAL ||--o{ DCM_MANDATE : "mints_and_signs"
+    REGISTERED_AGENT ||--o{ DCM_MANDATE : "delegated_to"
+    DATA_CONSENT_RECEIPT ||--o{ DCM_MANDATE : "referenced_separately"
+    PAYMENT_CONSENT_RECORD ||--o{ DCM_MANDATE : "authorises_rail"
+    DCM_MANDATE ||--|| FINANCIAL_LIMITS : "enforces_atomically"
+    DCM_MANDATE ||--|| REMEDY_AUTHORITY : "scopes_independently"
+    DCM_MANDATE ||--|| APPROVAL_THRESHOLDS : "configures_M05_M23"
+    DCM_MANDATE ||--|| OFFER_BINDING : "pins_offer_hash"
+    DCM_MANDATE ||--o{ BUDGET_RESERVATION : "locks_concurrently"
+    DCM_MANDATE ||--o{ REVOCATION_EVENT : "terminates_synchronously"
+    DCM_MANDATE ||--o{ ADEF_EVIDENCE_BUNDLE : "proves_authority"
+
+    PRINCIPAL {
+        string principal_id PK
+        string principal_type
+        string jurisdiction_code
+        string auth_proof_ref
+    }
+    REGISTERED_AGENT {
+        string agent_id PK
+        string provider_id
+        string credential_type
+        string act_chain
+    }
+    DCM_MANDATE {
+        string mandate_id PK
+        string mandate_version
+        string autonomy_level
+        string status
+        datetime valid_from
+        datetime valid_until
+        string policy_version
+        string principal_signature
+    }
+    FINANCIAL_LIMITS {
+        string mandate_id FK
+        string currency_iso4217
+        int max_per_tx_minor
+        int max_aggregate_minor
+        int reserved_minor
+        int spent_minor
+    }
+    REMEDY_AUTHORITY {
+        string mandate_id FK
+        boolean enabled
+        int max_auto_refund_minor
+        boolean human_adjudication_required
+    }
+    APPROVAL_THRESHOLDS {
+        string mandate_id FK
+        int hitl_above_minor
+        int max_prompts_fatigue_cap
+        string vulnerability_tier
+    }
+    OFFER_BINDING {
+        string mandate_id FK
+        string binding_mode
+        string bound_offer_hash
+    }
+    BUDGET_RESERVATION {
+        string reservation_id PK
+        string mandate_id FK
+        string idempotency_key UK
+        int amount_minor
+        string status
+        datetime expires_at
+    }
+    REVOCATION_EVENT {
+        string event_id PK
+        string mandate_id FK
+        string initiated_by
+        datetime revoked_at
+        string reason
+    }
+    ADEF_EVIDENCE_BUNDLE {
+        string bundle_id PK
+        string mandate_id FK
+        string offer_hash
+        string chain_sha256
+    }

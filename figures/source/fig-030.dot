@@ -1,0 +1,25 @@
+// FIG-030: Attack Tree — Mandate Replay, Revocation Race, and Merchant Impersonation
+// Editable Graphviz DOT source — monochrome/grayscale print & EPUB 3 safe
+digraph FIG_030 {
+  rankdir=TB;
+  graph [fontname="Helvetica", fontsize=11, label="FIG-030: Attack Tree — Mandate Replay, Revocation Race & Merchant Impersonation", labelloc=t];
+  node  [fontname="Helvetica", fontsize=9, shape=box, style="rounded,filled", fillcolor="#F5F5F5", color="#222222"];
+  edge  [fontname="Helvetica", fontsize=8, color="#333333"];
+
+  G0  [label="GOAL: Execute Fraudulent Settlement\nvia Credential, Revocation or Identity Abuse", style="bold,filled", fillcolor="#DCDCDC"];
+  OR1 [label="OR", shape=circle, width=0.45, fixedsize=true, fillcolor="#FFFFFF"];
+  G0 -> OR1;
+
+  P1 [label="Path 1: Replay Captured DCM or\nPayment Token (S09, S10)"];
+  P2 [label="Path 2: Exploit Revocation Lag\nor Concurrent Budget Race (S06, S17)"];
+  P3 [label="Path 3: Impersonate Trusted Merchant\nor Forge Agent Card (S14)"];
+  OR1 -> P1; OR1 -> P2; OR1 -> P3;
+
+  M1 [label="DEFENCE 1 (ACRA-C05/C06/C10):\nDPoP RFC 9449 Sender-Constrained Tokens +\nSingle-Use CONSUMED State + Idempotency Keys", fillcolor="#FFFFFF", style="dashed,filled"];
+  M2 [label="DEFENCE 2 (ACRA-C06/C10):\nPostgreSQL SERIALIZABLE Row Lock +\nSynchronous Redis/DB Revocation + Fail-Closed", fillcolor="#FFFFFF", style="dashed,filled"];
+  M3 [label="DEFENCE 3 (ACRA-C05/C11):\nMandatory Cryptographic Merchant VC / Visa TAP +\nEU VoP Payee Match + Signed offer_hash", fillcolor="#FFFFFF", style="dashed,filled"];
+
+  P1 -> M1 [label="BLOCKED"];
+  P2 -> M2 [label="BLOCKED"];
+  P3 -> M3 [label="BLOCKED"];
+}

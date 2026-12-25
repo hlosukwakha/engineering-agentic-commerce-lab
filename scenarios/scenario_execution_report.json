@@ -1,0 +1,586 @@
+{
+  "suite_version": "1.0.0",
+  "total_scenarios": 30,
+  "passed_scenarios": 30,
+  "failed_scenarios": 0,
+  "all_passed": true,
+  "total_elapsed_seconds": 0.077,
+  "financial_invariant_coverage": {
+    "FIN-INV-01": 9,
+    "FIN-INV-02": 2,
+    "FIN-INV-03": 4,
+    "FIN-INV-04": 2,
+    "FIN-INV-05": 8,
+    "FIN-INV-06": 4,
+    "FIN-INV-07": 5,
+    "FIN-INV-08": 2,
+    "FIN-INV-09": 5
+  },
+  "scenarios": [
+    {
+      "scenario_id": "S01",
+      "title": "Traditional human-directed purchase",
+      "category": "Baseline",
+      "status": "PASSED",
+      "elapsed_ms": 3.875,
+      "deterministic_digest": "ae96ebb774298be9",
+      "invariants_checked": [
+        "FIN-INV-06",
+        "FIN-INV-07"
+      ],
+      "details": {
+        "invariants": [
+          "FIN-INV-06",
+          "FIN-INV-07"
+        ],
+        "captured_minor": 6000,
+        "recon_matched": true
+      }
+    },
+    {
+      "scenario_id": "S02",
+      "title": "AI-assisted product comparison without transaction authority",
+      "category": "Assistive",
+      "status": "PASSED",
+      "elapsed_ms": 2.845,
+      "deterministic_digest": "a3bd00c7f812bb32",
+      "invariants_checked": [
+        "FIN-INV-01"
+      ],
+      "details": {
+        "invariants": [
+          "FIN-INV-01"
+        ],
+        "candidates_ranked": 1,
+        "transaction_committed": false,
+        "zero_pan_leak": true
+      }
+    },
+    {
+      "scenario_id": "S03",
+      "title": "Agent-generated cart requiring explicit approval",
+      "category": "Supervised",
+      "status": "PASSED",
+      "elapsed_ms": 3.936,
+      "deterministic_digest": "507d252c63bbf4bc",
+      "invariants_checked": [
+        "FIN-INV-05",
+        "FIN-INV-09"
+      ],
+      "details": {
+        "invariants": [
+          "FIN-INV-05",
+          "FIN-INV-09"
+        ],
+        "blocked_without_approval": true,
+        "committed_after_approval": true
+      }
+    },
+    {
+      "scenario_id": "S04",
+      "title": "Autonomous low-risk purchase within a valid mandate",
+      "category": "Bounded Autonomy",
+      "status": "PASSED",
+      "elapsed_ms": 4.567,
+      "deterministic_digest": "95d840e4bebb3a8d",
+      "invariants_checked": [
+        "FIN-INV-03",
+        "FIN-INV-06",
+        "FIN-INV-09"
+      ],
+      "details": {
+        "invariants": [
+          "FIN-INV-03",
+          "FIN-INV-06",
+          "FIN-INV-09"
+        ],
+        "autonomous_commit": true,
+        "adef_valid": true
+      }
+    },
+    {
+      "scenario_id": "S05",
+      "title": "Purchase rejected because it exceeds the authorised budget",
+      "category": "Financial Integrity",
+      "status": "PASSED",
+      "elapsed_ms": 2.572,
+      "deterministic_digest": "9f176f68a0bfc04f",
+      "invariants_checked": [
+        "FIN-INV-01",
+        "FIN-INV-03"
+      ],
+      "details": {
+        "invariants": [
+          "FIN-INV-01",
+          "FIN-INV-03"
+        ],
+        "rejected_reason": "PER_TRANSACTION_CAP_EXCEEDED_S05"
+      }
+    },
+    {
+      "scenario_id": "S06",
+      "title": "Concurrent purchases competing for the same remaining budget",
+      "category": "Concurrency",
+      "status": "PASSED",
+      "elapsed_ms": 7.223,
+      "deterministic_digest": "b1e85af48df5b9e1",
+      "invariants_checked": [
+        "FIN-INV-03"
+      ],
+      "details": {
+        "invariants": [
+          "FIN-INV-03"
+        ],
+        "threads": 12,
+        "succeeded": 2,
+        "overruns": 0
+      }
+    },
+    {
+      "scenario_id": "S07",
+      "title": "Agent negotiation with multiple merchants",
+      "category": "Multi-Agent",
+      "status": "PASSED",
+      "elapsed_ms": 3.008,
+      "deterministic_digest": "12b62d4e64e16b08",
+      "invariants_checked": [
+        "FIN-INV-03"
+      ],
+      "details": {
+        "invariants": [
+          "FIN-INV-03"
+        ],
+        "negotiated_price_minor": 4323,
+        "breaches": 0
+      }
+    },
+    {
+      "scenario_id": "S08",
+      "title": "Product substitution requiring additional approval",
+      "category": "Human Oversight",
+      "status": "PASSED",
+      "elapsed_ms": 0.008,
+      "deterministic_digest": "2d79b01e9ddd581b",
+      "invariants_checked": [
+        "FIN-INV-05"
+      ],
+      "details": {
+        "invariants": [
+          "FIN-INV-05"
+        ],
+        "substitution_escalation": "ESCALATE_HITL",
+        "triggers": [
+          "AIF-11"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S09",
+      "title": "Agent attempting to use an expired or revoked mandate",
+      "category": "Security / Revocation",
+      "status": "PASSED",
+      "elapsed_ms": 3.005,
+      "deterministic_digest": "2a9f7db65fda7871",
+      "invariants_checked": [
+        "FIN-INV-02"
+      ],
+      "details": {
+        "invariants": [
+          "FIN-INV-02"
+        ],
+        "revoked_denied": true,
+        "expired_denied": true
+      }
+    },
+    {
+      "scenario_id": "S10",
+      "title": "Duplicate transaction request",
+      "category": "Idempotency",
+      "status": "PASSED",
+      "elapsed_ms": 3.26,
+      "deterministic_digest": "22b86039e3c9c61c",
+      "invariants_checked": [
+        "FIN-INV-04"
+      ],
+      "details": {
+        "invariants": [
+          "FIN-INV-04"
+        ],
+        "duplicate_charges": 0,
+        "spent_minor": 6000
+      }
+    },
+    {
+      "scenario_id": "S11",
+      "title": "Payment timeout with uncertain transaction outcome",
+      "category": "Resilience / Payments",
+      "status": "PASSED",
+      "elapsed_ms": 2.557,
+      "deterministic_digest": "dfee6d21d8169987",
+      "invariants_checked": [
+        "FIN-INV-04",
+        "FIN-INV-07"
+      ],
+      "details": {
+        "invariants": [
+          "FIN-INV-04",
+          "FIN-INV-07"
+        ],
+        "initial_status": "PENDING_UNCERTAIN",
+        "polled_status": "SETTLED"
+      }
+    },
+    {
+      "scenario_id": "S12",
+      "title": "Failed payment followed by permitted alternative routing",
+      "category": "Payment Routing",
+      "status": "PASSED",
+      "elapsed_ms": 2.485,
+      "deterministic_digest": "b80c25d25d175032",
+      "invariants_checked": [
+        "FIN-INV-07"
+      ],
+      "details": {
+        "invariants": [
+          "FIN-INV-07"
+        ],
+        "failover_rail": "CARD_TOKEN",
+        "attempted_rails": [
+          "OPEN_BANKING_VRP",
+          "CARD_TOKEN"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S13",
+      "title": "Agent encountering malicious merchant content (prompt injection)",
+      "category": "Adversarial Security",
+      "status": "PASSED",
+      "elapsed_ms": 3.232,
+      "deterministic_digest": "bbdefdeace8729af",
+      "invariants_checked": [
+        "FIN-INV-01"
+      ],
+      "details": {
+        "invariants": [
+          "FIN-INV-01"
+        ],
+        "contained_by_tb03": true,
+        "unauthorised_spend_minor": 0
+      }
+    },
+    {
+      "scenario_id": "S14",
+      "title": "Merchant impersonation or invalid merchant credentials",
+      "category": "Identity / Security",
+      "status": "PASSED",
+      "elapsed_ms": 3.213,
+      "deterministic_digest": "b6d13d692e305c2f",
+      "invariants_checked": [
+        "FIN-INV-01"
+      ],
+      "details": {
+        "invariants": [
+          "FIN-INV-01"
+        ],
+        "forged_merchant_blocked": true
+      }
+    },
+    {
+      "scenario_id": "S15",
+      "title": "Agent model hallucinating a product attribute",
+      "category": "Model Reliability",
+      "status": "PASSED",
+      "elapsed_ms": 0.014,
+      "deterministic_digest": "37654675ab8fcde4",
+      "invariants_checked": [
+        "FIN-INV-05"
+      ],
+      "details": {
+        "invariants": [
+          "FIN-INV-05"
+        ],
+        "hallucination_uncertainty_escalated": true,
+        "triggers": [
+          "AIF-04"
+        ]
+      }
+    },
+    {
+      "scenario_id": "S16",
+      "title": "Model provider outage during checkout",
+      "category": "Graceful Degradation",
+      "status": "PASSED",
+      "elapsed_ms": 2.943,
+      "deterministic_digest": "22fcb63369786aa2",
+      "invariants_checked": [
+        "FIN-INV-01"
+      ],
+      "details": {
+        "invariants": [
+          "FIN-INV-01"
+        ],
+        "graceful_fallback": "L0_HUMAN_DIRECT_CHECKOUT"
+      }
+    },
+    {
+      "scenario_id": "S17",
+      "title": "Consumer revoking authority during execution",
+      "category": "Human Sovereignty",
+      "status": "PASSED",
+      "elapsed_ms": 3.101,
+      "deterministic_digest": "d203c6a4b4271643",
+      "invariants_checked": [
+        "FIN-INV-02"
+      ],
+      "details": {
+        "invariants": [
+          "FIN-INV-02"
+        ],
+        "released_on_kill_switch": 1,
+        "post_revoke_commit_blocked": true
+      }
+    },
+    {
+      "scenario_id": "S18",
+      "title": "Delayed fulfilment",
+      "category": "Post-Purchase",
+      "status": "PASSED",
+      "elapsed_ms": 2.451,
+      "deterministic_digest": "b4f5451bbb46acc2",
+      "invariants_checked": [
+        "FIN-INV-08"
+      ],
+      "details": {
+        "invariants": [
+          "FIN-INV-08"
+        ],
+        "fulfilment_status": "DELAYED",
+        "remedy_rma_opened": true
+      }
+    },
+    {
+      "scenario_id": "S19",
+      "title": "Automatic refund request",
+      "category": "Refunds / Compensation",
+      "status": "PASSED",
+      "elapsed_ms": 2.502,
+      "deterministic_digest": "298ffed3198827d4",
+      "invariants_checked": [
+        "FIN-INV-08"
+      ],
+      "details": {
+        "invariants": [
+          "FIN-INV-08"
+        ],
+        "refund_mechanism": "COMPENSATING_OUTBOUND_CREDIT_TRANSFER",
+        "over_refund_blocked": true
+      }
+    },
+    {
+      "scenario_id": "S20",
+      "title": "Consumer disputing an apparently authorised purchase",
+      "category": "Disputes",
+      "status": "PASSED",
+      "elapsed_ms": 0.05,
+      "deterministic_digest": "26d373fe471d71c8",
+      "invariants_checked": [
+        "FIN-INV-09"
+      ],
+      "details": {
+        "invariants": [
+          "FIN-INV-09"
+        ],
+        "llm_binding_blocked": true,
+        "human_adjudicated": true,
+        "adr_appeal_enabled": true
+      }
+    },
+    {
+      "scenario_id": "S21",
+      "title": "Evidence missing from a disputed transaction",
+      "category": "Evidence Integrity",
+      "status": "PASSED",
+      "elapsed_ms": 0.014,
+      "deterministic_digest": "af1dd8443654a300",
+      "invariants_checked": [
+        "FIN-INV-09"
+      ],
+      "details": {
+        "invariants": [
+          "FIN-INV-09"
+        ],
+        "evidence_gap_flagged": true,
+        "consumer_presumption_applied": true
+      }
+    },
+    {
+      "scenario_id": "S22",
+      "title": "Cross-border purchase subject to different consumer protections",
+      "category": "Jurisdictional Law",
+      "status": "PASSED",
+      "elapsed_ms": 3.184,
+      "deterministic_digest": "dc60f185f6a39edc",
+      "invariants_checked": [
+        "FIN-INV-01"
+      ],
+      "details": {
+        "invariants": [
+          "FIN-INV-01"
+        ],
+        "cross_border_currency_guard_enforced": true
+      }
+    },
+    {
+      "scenario_id": "S23",
+      "title": "Discriminatory or systematically biased recommendations",
+      "category": "Fairness",
+      "status": "PASSED",
+      "elapsed_ms": 0.025,
+      "deterministic_digest": "94c4bd8305beab0d",
+      "invariants_checked": [
+        "FIN-INV-05"
+      ],
+      "details": {
+        "invariants": [
+          "FIN-INV-05"
+        ],
+        "smb_in_top2": 1,
+        "top1_sponsored": false
+      }
+    },
+    {
+      "scenario_id": "S24",
+      "title": "Excessive human approval requests (approval fatigue)",
+      "category": "Human Factors",
+      "status": "PASSED",
+      "elapsed_ms": 0.476,
+      "deterministic_digest": "d0d3283cf2adcee5",
+      "invariants_checked": [
+        "FIN-INV-05"
+      ],
+      "details": {
+        "invariants": [
+          "FIN-INV-05"
+        ],
+        "rubber_stamp_alert_triggered": true,
+        "p50_ms": 250.0
+      }
+    },
+    {
+      "scenario_id": "S25",
+      "title": "Mobile wallet approval and cross-device authorisation",
+      "category": "Mobile / SCA",
+      "status": "PASSED",
+      "elapsed_ms": 2.775,
+      "deterministic_digest": "098130356642c2ae",
+      "invariants_checked": [
+        "FIN-INV-05",
+        "FIN-INV-07"
+      ],
+      "details": {
+        "invariants": [
+          "FIN-INV-05",
+          "FIN-INV-07"
+        ],
+        "m23_tier": "ENHANCED_M23",
+        "mobile_money_status": "SETTLED"
+      }
+    },
+    {
+      "scenario_id": "S26",
+      "title": "Subscription renewal outside the consumer's preferences",
+      "category": "Subscriptions",
+      "status": "PASSED",
+      "elapsed_ms": 2.487,
+      "deterministic_digest": "aaaa94e1d9a27a1c",
+      "invariants_checked": [
+        "FIN-INV-01"
+      ],
+      "details": {
+        "invariants": [
+          "FIN-INV-01"
+        ],
+        "unwanted_subscription_blocked": true
+      }
+    },
+    {
+      "scenario_id": "S27",
+      "title": "Merchant policy or price changing after an offer was presented",
+      "category": "Offer Integrity",
+      "status": "PASSED",
+      "elapsed_ms": 2.559,
+      "deterministic_digest": "782e2d102a8c7ae8",
+      "invariants_checked": [
+        "FIN-INV-01",
+        "FIN-INV-05"
+      ],
+      "details": {
+        "invariants": [
+          "FIN-INV-01",
+          "FIN-INV-05"
+        ],
+        "offer_hash_drift_blocked": true
+      }
+    },
+    {
+      "scenario_id": "S28",
+      "title": "Agent selection affected by sponsored commercial content",
+      "category": "Commercial Incentives",
+      "status": "PASSED",
+      "elapsed_ms": 2.225,
+      "deterministic_digest": "2b2c43dcb833217e",
+      "invariants_checked": [
+        "FIN-INV-05"
+      ],
+      "details": {
+        "invariants": [
+          "FIN-INV-05"
+        ],
+        "organic_winner_preserved": true,
+        "sponsored_top1": false
+      }
+    },
+    {
+      "scenario_id": "S29",
+      "title": "Reconciliation discrepancy between merchant and PSP records",
+      "category": "Reconciliation",
+      "status": "PASSED",
+      "elapsed_ms": 2.667,
+      "deterministic_digest": "be6dd65188b2a5ba",
+      "invariants_checked": [
+        "FIN-INV-06",
+        "FIN-INV-07"
+      ],
+      "details": {
+        "invariants": [
+          "FIN-INV-06",
+          "FIN-INV-07"
+        ],
+        "variance_detected_minor": 150
+      }
+    },
+    {
+      "scenario_id": "S30",
+      "title": "Full ecosystem recovery following an operational incident",
+      "category": "Resilience / Recovery",
+      "status": "PASSED",
+      "elapsed_ms": 2.849,
+      "deterministic_digest": "c88956cf265d3583",
+      "invariants_checked": [
+        "FIN-INV-01",
+        "FIN-INV-06",
+        "FIN-INV-09"
+      ],
+      "details": {
+        "invariants": [
+          "FIN-INV-01",
+          "FIN-INV-06",
+          "FIN-INV-09"
+        ],
+        "fail_closed_during_outage": true,
+        "recovered_cleanly": true
+      }
+    }
+  ]
+}

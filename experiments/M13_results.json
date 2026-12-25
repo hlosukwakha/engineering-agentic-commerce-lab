@@ -1,0 +1,48 @@
+{
+  "model_id": "M13",
+  "title": "Model selection and dependency",
+  "seed": 42,
+  "requests_simulated": 400,
+  "baseline_static_primary": {
+    "availability_rate": 0.8975,
+    "outage_dropped_requests_s16": 41,
+    "residency_violation_rate_reg23": 0.0,
+    "drifting_model_routed_requests": 0,
+    "vendor_hhi_concentration": 1.0,
+    "provider_distribution": {
+      "prov_eu_alpha": 359
+    },
+    "total_token_cost_microusd": 64620,
+    "mean_routing_ms": 0.00158
+  },
+  "ablation_cost_only_unconstrained": {
+    "availability_rate": 1.0,
+    "outage_dropped_requests_s16": 0,
+    "residency_violation_rate_reg23": 0.6975,
+    "drifting_model_routed_requests": 221,
+    "vendor_hhi_concentration": 0.995,
+    "provider_distribution": {
+      "prov_us_gamma": 399,
+      "prov_eu_alpha": 1
+    },
+    "total_token_cost_microusd": 32100,
+    "mean_routing_ms": 0.0066
+  },
+  "candidate_multi_criteria_portable": {
+    "availability_rate": 1.0,
+    "outage_dropped_requests_s16": 0,
+    "residency_violation_rate_reg23": 0.0,
+    "drifting_model_routed_requests": 0,
+    "vendor_hhi_concentration": 0.487,
+    "provider_distribution": {
+      "prov_eu_alpha": 260,
+      "prov_eu_beta": 86,
+      "prov_us_gamma": 54
+    },
+    "total_token_cost_microusd": 70040,
+    "mean_routing_ms": 0.00656
+  },
+  "negative_or_tradeoff_finding": "Enforcing EU residency, drift quarantine, and a 65% vendor concentration cap increases total token cost relative to naive cheapest-model routing (which routes 100% to drifting offshore US-EAST adapter, violating REG-23 and EU DORA vendor-exit resilience), demonstrating an explicit cost-vs-resilience trade-off.",
+  "ecosystem_config": "medium",
+  "ecosystem_sha256": "f544f9a0b73fed6656e636d6b94f46ff3ee3168426d8d213a5f1c5274fa8fd72"
+}

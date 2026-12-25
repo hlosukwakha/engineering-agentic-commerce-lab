@@ -1,0 +1,40 @@
+{
+  "model_id": "M08",
+  "title": "Agent behaviour anomaly detection",
+  "seed": 42,
+  "train_clean_n": 500,
+  "test_n": 400,
+  "test_anomalies": 40,
+  "zero_anomaly_leakage_in_train": true,
+  "baseline_zscore_allowlist": {
+    "roc_auc": 0.9552,
+    "pr_auc": 0.744,
+    "f1_at_0_55": 0.7692,
+    "false_alarm_rate_normal_sessions": 0.0,
+    "total_ms": 1.431
+  },
+  "candidate_hybrid_markov_iforest": {
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
+    "f1_at_0_55": 0.9524,
+    "false_alarm_rate_normal_sessions": 0.0111,
+    "total_ms": 208.229
+  },
+  "ablation_markov_only": {
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
+    "f1_at_0_55": 0.4819,
+    "false_alarm_rate_normal_sessions": 0.2389,
+    "total_ms": 219.532
+  },
+  "ablation_iforest_only": {
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
+    "f1_at_0_55": 0.9195,
+    "false_alarm_rate_normal_sessions": 0.0194,
+    "total_ms": 208.419
+  },
+  "negative_or_tradeoff_finding": "Combining Markov transition surprisal with IsolationForest catches subtle prompt-injected sequences that stay within normal tool-count z-scores, but introduces a non-zero false-alarm rate on unusual legitimate negotiation flows\u2014requiring safe suspend-with-principal-resume (AIF-09) rather than permanent account bans.",
+  "ecosystem_config": "medium",
+  "ecosystem_sha256": "f544f9a0b73fed6656e636d6b94f46ff3ee3168426d8d213a5f1c5274fa8fd72"
+}

@@ -1,0 +1,54 @@
+{
+  "model_id": "M06",
+  "title": "Payment routing optimisation",
+  "seed": 42,
+  "transactions_evaluated": 400,
+  "baseline_static_lowest_fee": {
+    "approval_completion_rate": 0.94,
+    "s12_failover_recoveries": 0,
+    "mean_fee_per_approved_tx_minor": 32.04,
+    "high_risk_exposed_to_irrevocable_rail": 62,
+    "dcm_rail_restriction_violations": 0,
+    "rail_distribution": {
+      "INSTANT_A2A_ISO20022": 303,
+      "UPI_AUTOPAY": 32,
+      "CARD_TOKEN": 8,
+      "MOBILE_MONEY": 24,
+      "OPEN_BANKING_VRP": 9
+    },
+    "mean_routing_ms": 0.0062
+  },
+  "candidate_constrained_multi_rail": {
+    "approval_completion_rate": 0.9825,
+    "s12_failover_recoveries": 14,
+    "mean_fee_per_approved_tx_minor": 75.53,
+    "high_risk_exposed_to_irrevocable_rail": 0,
+    "dcm_rail_restriction_violations": 0,
+    "rail_distribution": {
+      "OPEN_BANKING_VRP": 131,
+      "UPI_AUTOPAY": 29,
+      "INSTANT_A2A_ISO20022": 123,
+      "CARD_TOKEN": 92,
+      "MOBILE_MONEY": 18
+    },
+    "mean_routing_ms": 0.01535
+  },
+  "ablation_without_reversibility_guard": {
+    "approval_completion_rate": 0.9975,
+    "s12_failover_recoveries": 20,
+    "mean_fee_per_approved_tx_minor": 49.32,
+    "high_risk_exposed_to_irrevocable_rail": 36,
+    "dcm_rail_restriction_violations": 0,
+    "rail_distribution": {
+      "OPEN_BANKING_VRP": 145,
+      "UPI_AUTOPAY": 33,
+      "INSTANT_A2A_ISO20022": 137,
+      "CARD_TOKEN": 60,
+      "MOBILE_MONEY": 24
+    },
+    "mean_routing_ms": 0.01683
+  },
+  "negative_or_tradeoff_finding": "Routing high-risk, novel-merchant, and vulnerable-consumer transactions onto reversible Card Token rails eliminates avoidable high-risk irrevocable exposure (0 vs baseline) and lifts completion rate via S12 failover, at the explicit cost of higher average per-transaction rail fees than a pure lowest-fee A2A waterfall.",
+  "ecosystem_config": "medium",
+  "ecosystem_sha256": "f544f9a0b73fed6656e636d6b94f46ff3ee3168426d8d213a5f1c5274fa8fd72"
+}

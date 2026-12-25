@@ -1,0 +1,46 @@
+{
+  "model_id": "M18",
+  "title": "PSP transaction economics (Multi-Rail Card / Instant A2A / Mobile Money)",
+  "seed": 42,
+  "monthly_tx_volume": 100000,
+  "baseline_card_only": {
+    "approved_txs": 94500.0,
+    "effective_approval_rate": 0.945,
+    "gross_revenue_minor": 17860500.0,
+    "net_margin_minor": 363350.0,
+    "net_margin_per_approved_tx_minor": 3.84,
+    "vamp_penalty_triggered": false,
+    "effective_dispute_ratio": 0.008
+  },
+  "scenario_unbounded_agent_vamp_breach": {
+    "approved_txs": 94650.0,
+    "effective_approval_rate": 0.9465,
+    "gross_revenue_minor": 15761587.5,
+    "net_margin_minor": -1720037.5,
+    "net_margin_per_approved_tx_minor": -18.17,
+    "vamp_penalty_triggered": true,
+    "effective_dispute_ratio": 0.0115
+  },
+  "candidate_bounded_acra_balanced_mix": {
+    "approved_txs": 97275.0,
+    "effective_approval_rate": 0.9728,
+    "gross_revenue_minor": 11793262.5,
+    "net_margin_minor": 64140.5,
+    "net_margin_per_approved_tx_minor": 0.66,
+    "vamp_penalty_triggered": false,
+    "effective_dispute_ratio": 0.006
+  },
+  "sensitivity_heavy_65pct_a2a_shift": {
+    "approved_txs": 97575.0,
+    "effective_approval_rate": 0.9758,
+    "gross_revenue_minor": 7484062.5,
+    "net_margin_minor": -611021.5,
+    "net_margin_per_approved_tx_minor": -6.26,
+    "vamp_penalty_triggered": false,
+    "effective_dispute_ratio": 0.006
+  },
+  "total_ms": 0.038,
+  "negative_or_tradeoff_finding": "ADEF evidence averts Visa VAMP penalty cliffs (0.60% vs 1.15% dispute ratio), lifting PSP economics over unbounded agentic traffic; however, rapid structural migration from cards to low-margin 65% Instant A2A compresses PSP net margin per transaction significantly unless offset by value-added mandate/ADEF services.",
+  "ecosystem_config": "medium",
+  "ecosystem_sha256": "f544f9a0b73fed6656e636d6b94f46ff3ee3168426d8d213a5f1c5274fa8fd72"
+}

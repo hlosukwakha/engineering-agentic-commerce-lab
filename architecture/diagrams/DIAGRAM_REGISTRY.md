@@ -1,0 +1,62 @@
+# Authoritative Architecture & Programme Diagram Registry
+
+**Updated:** `2026-12-25` (Session `0032`  -  Stage `10` QA) | **Total Figures Rendered:** **`56/56` (`RENDERED_SVG`)** | **Editable Source Scripts/Diagrams:** `11` (`fig-011.puml`, `fig-012.puml`, `fig-014.mmd`, `fig-015.mmd`, `fig-019.dot`, `fig-027.puml`, `fig-029.dot`, `fig-030.dot`, `plot_stage06_charts.py`, `plot_stage08_assurance.py`, `render_all_diagrams.py`)
+
+| Figure ID | Rendered SVG Path | Authoritative Source | Chapter | Status |
+| :--- | :--- | :--- | :---: | :---: |
+| **FIG-001** | `figures/rendered/fig-001.svg` | `figures/source/render_all_diagrams.py` | `CH01` | `RENDERED_SVG` |
+| **FIG-002** | `figures/rendered/fig-002.svg` | `figures/source/render_all_diagrams.py` | `CH02` | `RENDERED_SVG` |
+| **FIG-003** | `figures/rendered/fig-003.svg` | `figures/source/render_all_diagrams.py` | `CH03` | `RENDERED_SVG` |
+| **FIG-004** | `figures/rendered/fig-004.svg` | `figures/source/render_all_diagrams.py` | `CH04` | `RENDERED_SVG` |
+| **FIG-005** | `figures/rendered/fig-005.svg` | `figures/source/render_all_diagrams.py` | `CH04` | `RENDERED_SVG` |
+| **FIG-006** | `figures/rendered/fig-006.svg` | `figures/source/render_all_diagrams.py` | `CH05` | `RENDERED_SVG` |
+| **FIG-007** | `figures/rendered/fig-007.svg` | `figures/source/render_all_diagrams.py` | `CH06` | `RENDERED_SVG` |
+| **FIG-008** | `figures/rendered/fig-008.svg` | `figures/source/render_all_diagrams.py` | `CH07` | `RENDERED_SVG` |
+| **FIG-009** | `figures/rendered/fig-009.svg` | `figures/source/render_all_diagrams.py` | `CH08` | `RENDERED_SVG` |
+| **FIG-010** | `figures/rendered/fig-010.svg` | `figures/source/render_all_diagrams.py` | `CH09` | `RENDERED_SVG` |
+| **FIG-011** | `figures/rendered/fig-011.svg` | `figures/source/fig-011.puml` | `CH11` | `RENDERED_SVG` |
+| **FIG-012** | `figures/rendered/fig-012.svg` | `figures/source/fig-012.puml` | `CH11` | `RENDERED_SVG` |
+| **FIG-013** | `figures/rendered/fig-013.svg` | `figures/source/render_all_diagrams.py` | `CH12` | `RENDERED_SVG` |
+| **FIG-014** | `figures/rendered/fig-014.svg` | `figures/source/fig-014.mmd` | `CH13` | `RENDERED_SVG` |
+| **FIG-015** | `figures/rendered/fig-015.svg` | `figures/source/fig-015.mmd` | `CH13` | `RENDERED_SVG` |
+| **FIG-016** | `figures/rendered/fig-016.svg` | `figures/source/render_all_diagrams.py` | `CH14` | `RENDERED_SVG` |
+| **FIG-017** | `figures/rendered/fig-017.svg` | `figures/source/render_all_diagrams.py` | `CH14` | `RENDERED_SVG` |
+| **FIG-018** | `figures/rendered/fig-018.svg` | `figures/source/render_all_diagrams.py` | `CH15` | `RENDERED_SVG` |
+| **FIG-019** | `figures/rendered/fig-019.svg` | `figures/source/fig-019.dot` | `CH15` | `RENDERED_SVG` |
+| **FIG-020** | `figures/rendered/fig-020.svg` | `figures/source/render_all_diagrams.py` | `CH16` | `RENDERED_SVG` |
+| **FIG-021** | `figures/rendered/fig-021.svg` | `figures/source/render_all_diagrams.py` | `CH17` | `RENDERED_SVG` |
+| **FIG-022** | `figures/rendered/fig-022.svg` | `figures/source/render_all_diagrams.py` | `CH18` | `RENDERED_SVG` |
+| **FIG-023** | `figures/rendered/fig-023.svg` | `figures/source/render_all_diagrams.py` | `CH20` | `RENDERED_SVG` |
+| **FIG-024** | `figures/rendered/fig-024.svg` | `figures/source/plot_stage06_charts.py` | `CH21` | `RENDERED_SVG` |
+| **FIG-025** | `figures/rendered/fig-025.svg` | `figures/source/render_all_diagrams.py` | `CH22` | `RENDERED_SVG` |
+| **FIG-026** | `figures/rendered/fig-026.svg` | `figures/source/render_all_diagrams.py` | `CH19` | `RENDERED_SVG` |
+| **FIG-027** | `figures/rendered/fig-027.svg` | `figures/source/fig-027.puml` | `CH23` | `RENDERED_SVG` |
+| **FIG-028** | `figures/rendered/fig-028.svg` | `figures/source/render_all_diagrams.py` | `CH23` | `RENDERED_SVG` |
+| **FIG-029** | `figures/rendered/fig-029.svg` | `figures/source/fig-029.dot` | `CH24` | `RENDERED_SVG` |
+| **FIG-030** | `figures/rendered/fig-030.svg` | `figures/source/fig-030.dot` | `CH25` | `RENDERED_SVG` |
+| **FIG-031** | `figures/rendered/fig-031.svg` | `figures/source/render_all_diagrams.py` | `CH26` | `RENDERED_SVG` |
+| **FIG-032** | `figures/rendered/fig-032.svg` | `figures/source/render_all_diagrams.py` | `CH27` | `RENDERED_SVG` |
+| **FIG-033** | `figures/rendered/fig-033.svg` | `figures/source/render_all_diagrams.py` | `CH28` | `RENDERED_SVG` |
+| **FIG-034** | `figures/rendered/fig-034.svg` | `figures/source/plot_stage06_charts.py` | `CH29` | `RENDERED_SVG` |
+| **FIG-035** | `figures/rendered/fig-035.svg` | `figures/source/render_all_diagrams.py` | `CH30` | `RENDERED_SVG` |
+| **FIG-036** | `figures/rendered/fig-036.svg` | `figures/source/plot_stage06_charts.py` | `CH32` | `RENDERED_SVG` |
+| **FIG-037** | `figures/rendered/fig-037.svg` | `figures/source/render_all_diagrams.py` | `CH34` | `RENDERED_SVG` |
+| **FIG-038** | `figures/rendered/fig-038.svg` | `figures/source/render_all_diagrams.py` | `CH35` | `RENDERED_SVG` |
+| **FIG-039** | `figures/rendered/fig-039.svg` | `figures/source/render_all_diagrams.py` | `CH36` | `RENDERED_SVG` |
+| **FIG-040** | `figures/rendered/fig-040.svg` | `figures/source/render_all_diagrams.py` | `CH37` | `RENDERED_SVG` |
+| **FIG-041** | `figures/rendered/fig-041.svg` | `figures/source/render_all_diagrams.py` | `CH38` | `RENDERED_SVG` |
+| **FIG-042** | `figures/rendered/fig-042.svg` | `figures/source/render_all_diagrams.py` | `CH39` | `RENDERED_SVG` |
+| **FIG-043** | `figures/rendered/fig-043.svg` | `figures/source/render_all_diagrams.py` | `CH40` | `RENDERED_SVG` |
+| **FIG-044** | `figures/rendered/fig-044.svg` | `figures/source/render_all_diagrams.py` | `CH41` | `RENDERED_SVG` |
+| **FIG-045** | `figures/rendered/fig-045.svg` | `figures/source/render_all_diagrams.py` | `CH41` | `RENDERED_SVG` |
+| **FIG-046** | `figures/rendered/fig-046.svg` | `figures/source/render_all_diagrams.py` | `CH42` | `RENDERED_SVG` |
+| **FIG-047** | `figures/rendered/fig-047.svg` | `figures/source/render_all_diagrams.py` | `CH43` | `RENDERED_SVG` |
+| **FIG-048** | `figures/rendered/fig-048.svg` | `figures/source/plot_stage08_assurance.py` | `CH45` | `RENDERED_SVG` |
+| **FIG-049** | `figures/rendered/fig-049.svg` | `figures/source/render_all_diagrams.py` | `CH44` | `RENDERED_SVG` |
+| **FIG-050** | `figures/rendered/fig-050.svg` | `figures/source/render_all_diagrams.py` | `CH46` | `RENDERED_SVG` |
+| **FIG-051** | `figures/rendered/fig-051.svg` | `figures/source/render_all_diagrams.py` | `CH47` | `RENDERED_SVG` |
+| **FIG-052** | `figures/rendered/fig-052.svg` | `figures/source/render_all_diagrams.py` | `CH48` | `RENDERED_SVG` |
+| **FIG-053** | `figures/rendered/fig-053.svg` | `figures/source/render_all_diagrams.py` | `CH48` | `RENDERED_SVG` |
+| **FIG-054** | `figures/rendered/fig-054.svg` | `figures/source/render_all_diagrams.py` | `CH49` | `RENDERED_SVG` |
+| **FIG-055** | `figures/rendered/fig-055.svg` | `figures/source/render_all_diagrams.py` | `CH50` | `RENDERED_SVG` |
+| **FIG-056** | `figures/rendered/fig-056.svg` | `figures/source/render_all_diagrams.py` | `CH50` | `RENDERED_SVG` |

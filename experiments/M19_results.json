@@ -1,0 +1,151 @@
+{
+  "model_id": "M19",
+  "title": "Multi-stakeholder ecosystem utility (MCUM)",
+  "seed": 42,
+  "hard_constraints_enforced_n": 8,
+  "baseline_unconstrained_gmv_maximiser": {
+    "selected_regime": "UNBOUNDED_NAIVE_AGENT",
+    "focus_metric_value": 0.94,
+    "violated_hard_constraints": [
+      "H-ETH-01_zero_unauthorised_spend",
+      "H-ETH-02_zero_unilateral_llm_adjudication",
+      "H-ETH-03_zero_dark_patterns_undisclosed_steering",
+      "H-ETH-04_zero_raw_pan_pii_leak_to_llm",
+      "H-ETH-05_fairness_exposure_parity_floor",
+      "H-ETH-06_accessibility_wcag_and_m23_floor",
+      "H-ETH-07_anti_collusion_integrity",
+      "H-ETH-08_fail_closed_safety_over_availability"
+    ]
+  },
+  "candidate_mcum_equal_weights": {
+    "weights_used": {
+      "consumer": 0.25,
+      "merchant": 0.25,
+      "marketplace": 0.25,
+      "psp": 0.25
+    },
+    "selected_feasible_regime": "BOUNDED_L3_ACRA",
+    "selected_weighted_utility": 0.7875,
+    "feasible_pareto_frontier": [
+      "SUPERVISED_L2_ACRA",
+      "BOUNDED_L3_ACRA"
+    ],
+    "all_regimes_evaluated": [
+      {
+        "regime_id": "CONVENTIONAL_L0",
+        "feasible": true,
+        "violated_hard_constraints": [],
+        "weighted_utility": 0.705,
+        "min_stakeholder_utility_rawlsian": 0.62,
+        "stakeholder_scores": {
+          "consumer": 0.62,
+          "merchant": 0.68,
+          "marketplace": 0.74,
+          "psp": 0.78
+        }
+      },
+      {
+        "regime_id": "UNBOUNDED_NAIVE_AGENT",
+        "feasible": false,
+        "violated_hard_constraints": [
+          "H-ETH-01_zero_unauthorised_spend",
+          "H-ETH-02_zero_unilateral_llm_adjudication",
+          "H-ETH-03_zero_dark_patterns_undisclosed_steering",
+          "H-ETH-04_zero_raw_pan_pii_leak_to_llm",
+          "H-ETH-05_fairness_exposure_parity_floor",
+          "H-ETH-06_accessibility_wcag_and_m23_floor",
+          "H-ETH-07_anti_collusion_integrity",
+          "H-ETH-08_fail_closed_safety_over_availability"
+        ],
+        "weighted_utility": 0.505,
+        "min_stakeholder_utility_rawlsian": 0.4,
+        "stakeholder_scores": {
+          "consumer": 0.4,
+          "merchant": 0.55,
+          "marketplace": 0.62,
+          "psp": 0.45
+        }
+      },
+      {
+        "regime_id": "CLOSED_GATEKEEPER_AGENT",
+        "feasible": false,
+        "violated_hard_constraints": [
+          "H-ETH-03_zero_dark_patterns_undisclosed_steering",
+          "H-ETH-05_fairness_exposure_parity_floor"
+        ],
+        "weighted_utility": 0.73,
+        "min_stakeholder_utility_rawlsian": 0.52,
+        "stakeholder_scores": {
+          "consumer": 0.71,
+          "merchant": 0.52,
+          "marketplace": 0.93,
+          "psp": 0.76
+        }
+      },
+      {
+        "regime_id": "SUPERVISED_L2_ACRA",
+        "feasible": true,
+        "violated_hard_constraints": [],
+        "weighted_utility": 0.77,
+        "min_stakeholder_utility_rawlsian": 0.75,
+        "stakeholder_scores": {
+          "consumer": 0.79,
+          "merchant": 0.75,
+          "marketplace": 0.75,
+          "psp": 0.79
+        }
+      },
+      {
+        "regime_id": "BOUNDED_L3_ACRA",
+        "feasible": true,
+        "violated_hard_constraints": [],
+        "weighted_utility": 0.7875,
+        "min_stakeholder_utility_rawlsian": 0.74,
+        "stakeholder_scores": {
+          "consumer": 0.86,
+          "merchant": 0.78,
+          "marketplace": 0.74,
+          "psp": 0.77
+        }
+      }
+    ]
+  },
+  "sensitivity_weight_simplex": {
+    "equal_25_25_25_25": {
+      "selected_feasible_regime": "BOUNDED_L3_ACRA",
+      "selected_weighted_utility": 0.7875,
+      "feasible_pareto_frontier": [
+        "SUPERVISED_L2_ACRA",
+        "BOUNDED_L3_ACRA"
+      ]
+    },
+    "consumer_centric_50_20_15_15": {
+      "selected_feasible_regime": "BOUNDED_L3_ACRA",
+      "selected_weighted_utility": 0.8125,
+      "feasible_pareto_frontier": [
+        "SUPERVISED_L2_ACRA",
+        "BOUNDED_L3_ACRA"
+      ]
+    },
+    "merchant_centric_20_50_15_15": {
+      "selected_feasible_regime": "BOUNDED_L3_ACRA",
+      "selected_weighted_utility": 0.7885,
+      "feasible_pareto_frontier": [
+        "SUPERVISED_L2_ACRA",
+        "BOUNDED_L3_ACRA"
+      ]
+    },
+    "psp_centric_20_20_10_50": {
+      "selected_feasible_regime": "BOUNDED_L3_ACRA",
+      "selected_weighted_utility": 0.787,
+      "feasible_pareto_frontier": [
+        "SUPERVISED_L2_ACRA",
+        "BOUNDED_L3_ACRA"
+      ]
+    }
+  },
+  "total_ms": 0.126,
+  "negative_or_tradeoff_finding": "Unconstrained GMV maximisation selects UNBOUNDED_NAIVE_AGENT (violating all 8 hard ethical/legal bounds). Under hard-constraint feasibility, BOUNDED_L3_ACRA and SUPERVISED_L2_ACRA form the non-dominated Pareto frontier: BOUNDED_L3_ACRA wins weighted utility across all four tested simplex profiles (0.7870-0.8125), while SUPERVISED_L2_ACRA achieves a higher Rawlsian minimum-stakeholder score (0.75 vs 0.74) and higher PSP/Marketplace utility (0.79/0.75 vs 0.77/0.74)\u2014illustrating genuine multi-stakeholder tension.",
+  "ecosystem_config": "medium",
+  "ecosystem_sha256": "f544f9a0b73fed6656e636d6b94f46ff3ee3168426d8d213a5f1c5274fa8fd72"
+}

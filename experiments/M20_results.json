@@ -1,0 +1,53 @@
+{
+  "model_id": "M20",
+  "title": "Ecosystem maturity and readiness (ACMM)",
+  "seed": 42,
+  "organisations_assessed": {
+    "ORG_A_UNSAFE_FAST_MOVER": {
+      "baseline_unweighted": {
+        "raw_score": 3.15,
+        "assigned_maturity_level": "ACMM-L3"
+      },
+      "candidate_gated_acmm": {
+        "weighted_score": 2.825,
+        "assigned_maturity_level": "ACMM-L2",
+        "autonomous_l3_l4_authorised": false,
+        "failed_blocking_gates": [
+          "deterministic_authority_enclave",
+          "adef_evidence_and_human_adjudication",
+          "privacy_minimisation_and_four_way_consent"
+        ]
+      }
+    },
+    "ORG_B_SUPERVISED_L2_ENTERPRISE": {
+      "baseline_unweighted": {
+        "raw_score": 3.5,
+        "assigned_maturity_level": "ACMM-L4"
+      },
+      "candidate_gated_acmm": {
+        "weighted_score": 3.545,
+        "assigned_maturity_level": "ACMM-L2",
+        "autonomous_l3_l4_authorised": false,
+        "failed_blocking_gates": [
+          "adef_evidence_and_human_adjudication"
+        ]
+      }
+    },
+    "ORG_C_ACRA_REFERENCE_TARGET": {
+      "baseline_unweighted": {
+        "raw_score": 4.53,
+        "assigned_maturity_level": "ACMM-L5"
+      },
+      "candidate_gated_acmm": {
+        "weighted_score": 4.563,
+        "assigned_maturity_level": "ACMM-L5",
+        "autonomous_l3_l4_authorised": true,
+        "failed_blocking_gates": []
+      }
+    }
+  },
+  "total_ms": 0.032,
+  "negative_or_tradeoff_finding": "Unweighted checklists misclassify ORG_A_UNSAFE_FAST_MOVER as ACMM-L3 (raw mean 3.15) despite lacking a deterministic authority enclave (1.5) and ADEF evidence (1.5); ACMM hard blocking gates cap ORG_A at ACMM-L2 and prohibit L3/L4 autonomous execution until all 5 blocking gates pass.",
+  "ecosystem_config": "medium",
+  "ecosystem_sha256": "f544f9a0b73fed6656e636d6b94f46ff3ee3168426d8d213a5f1c5274fa8fd72"
+}

@@ -1,0 +1,35 @@
+table_name,section_12_entity_group,default_retention_days,statutory_or_operational_basis,erasure_and_archival_mechanics
+jurisdictions,E26: Jurisdictions,3650,Statutory regulatory reference metadata,Versioned archive (no PII)
+policy_versions,E25: Policies and policy versions,3650,EU AI Act / DORA / PSD2 auditability,Immutable version archive
+consumers,E01a: Consumers,1095,GDPR Art. 5(1)(e) & IN DPDP Rule 8 (3-yr inactivity),Cryptographic erasure of non-statutory profile after 3y inactivity
+consumer_preferences,E01b: Consumer preferences,1095,GDPR Art. 6/7 purpose-bound consent,Immediate purge upon consent withdrawal
+organisations_merchants,E02: Organisations and merchants,2555,EU AMLR / DSA KYBC 5-7 yr retention,Archive upon MID termination
+agent_identities,E03: Agent identities,1825,EU AI Act / SG IMDA agent inventory & audit,Immutable registry retention 5y
+agent_capabilities,E04: Agent capabilities,1825,Access-control & least-privilege audit,Immutable versioned retention 5y
+model_versions,E05: Models and model versions,1825,EU AI Act / DORA / PLD 2024/2853 provenance,Immutable model registry 5y
+auth_proofs,E07a: Technical Authentication (Pillar 4),1825,EU PSD2/PSR SCA & eIDAS 2.0 proof,Immutable security archive 5y
+data_consent_receipts,E07b: Data-Processing Consent (Pillar 1),1825,GDPR Art. 7(1) / NG NDPA / IN DPDPA proof of consent,Retain consent proof 5y post-withdrawal
+commercial_mandates,"E06a: Commercial mandates (DCM, Pillar 2)",1825,Contract/agency law & PSD2/PSR mandate audit,Retain immutable signed DCM 5y post-expiry
+budget_reservations,E06b: Atomic budget reservations,1825,Financial integrity & concurrency audit (S06),Retain 5y with financial ledger
+catalogues,E09: Catalogues,730,EU Omnibus / CRD offer provenance,Retain versioned snapshots 2y
+products_services,E08: Products and services,730,EU PLD 2024/2853 & CRD conformity baseline,Retain referenced SKU snapshots 2y+
+prices_promotions,E11: Prices and promotions,1095,EU Omnibus 30-day prior-price & tax audit,Never expose cogs_floor_minor outside TB-04
+shopping_sessions,E13: Shopping sessions,365,IN DPDP Rule 6(1)(e) 1-yr operational log,Anonymise/purge behavioural session detail after 365d
+offers,E10: Offers,1825,EU CRD / ADEF offer-snapshot binding (S27),Retain signed offer_hash 5y
+approval_events,E07c: Consent and approval events,1825,EU CRD Art. 8(2) / SG IMDA override-rate audit,Immutable append-only 5y
+orders,E12: Orders,2555,Statutory tax/VAT/accounting 7-yr retention,Retain hashed delivery destination 7y
+payment_authorisations,E15: Payment authorisations (Pillar 3),1825,EU PSD2/PSR / Card Scheme / RBI 5-yr payment log,Zero raw PANs; retain surrogate audit 5y
+payments,E14: Payments,2555,EU AMLR / Tax / Accounting 7-yr financial record,Zero raw PANs; retain payment ledger 7y
+clearing_settlement_records,E16: Clearing and settlement records,2555,Central-bank / SEPA / ISO 20022 clearing audit,Immutable settlement archive 7y
+ledger_entries,E17a: Double-entry ledgers,2555,IFRS/GAAP double-entry statutory accounting,Append-only immutable 7y
+reconciliation_records,E17b: Reconciliation records,2555,PSD2/PSD3 safeguarding & DORA integrity (S29),Immutable reconciliation archive 7y
+fulfilment_records,E18: Fulfilment,1825,EU CRD Art. 20 passing of risk & PoD dispute proof,Retain carrier PoD hash 5y
+return_records,E19: Returns,1825,EU CRD / UK DMCC withdrawal compliance,Retain RMA records 5y
+refund_records,E20: Refunds,2555,EU CRD Art. 13 / AMLR original-rail refund audit,Immutable financial archive 7y
+adef_transaction_evidence,E22: Transaction evidence (ADEF),1825,ADEF dispute & regulatory audit (365-3650d configurable),Append-only SHA-256 chain; zero private CoT; role-scoped access
+dispute_cases,E21: Disputes,2555,Card scheme / Financial Ombudsman / ADR statutory archive,Mandatory human adjudicator record; retain 7y
+fraud_events,E23: Fraud events,1825,EU AMLR / Visa VAMP / PSD2 TRA audit,Retain fraud labels & scores 5y
+security_incidents,E24: Security incidents,1825,EU DORA / GDPR Art. 33 / Canada RPAA incident reporting,Immutable security incident log 5y
+customer_support_interactions,E27: Customer support interactions,730,EU AI Act Art. 50 disclosure & consumer complaints audit,Purge/anonymise support metadata after 2y
+operational_telemetry,E28: Operational telemetry,365,EU DORA / IN DPDP Rule 6(1)(e) 1-yr OTel logs,Roll up aggregates; purge raw spans after 365d
+satisfaction_outcome_measurements,E29: Satisfaction and outcome measurements,1095,ACSEE reproducible evaluation & MCUM benchmarking (DEC-005),Explicit is_synthetic_persona flag; k-anon >=10 if IRB human trial

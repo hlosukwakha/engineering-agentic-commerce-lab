@@ -1,0 +1,71 @@
+{
+  "model_id": "M17",
+  "title": "Merchant profitability (Monte Carlo SMB vs Enterprise)",
+  "seed": 42,
+  "draws_per_cell": 500,
+  "synthetic_calibration_caveat": "Uses STAKEHOLDER_BASELINE.md SYNTHETIC_CALIBRATION_TARGET ranges; not audited firm P&L.",
+  "segments": {
+    "SMB": {
+      "CONVENTIONAL_L0": {
+        "segment": "SMB",
+        "regime": "CONVENTIONAL_L0",
+        "mean_unit_margin_minor": 1268.4,
+        "p10_unit_margin_minor": 289.74,
+        "p90_unit_margin_minor": 2236.99,
+        "probability_positive_margin": 0.942,
+        "amortised_adaptation_cost_minor": 0.0
+      },
+      "BOUNDED_ACRA": {
+        "segment": "SMB",
+        "regime": "BOUNDED_ACRA",
+        "mean_unit_margin_minor": 1020.3,
+        "p10_unit_margin_minor": 81.95,
+        "p90_unit_margin_minor": 2022.47,
+        "probability_positive_margin": 0.92,
+        "amortised_adaptation_cost_minor": 720.0
+      },
+      "COMMODITISED_PRICE_COMPRESSION": {
+        "segment": "SMB",
+        "regime": "COMMODITISED_PRICE_COMPRESSION",
+        "mean_unit_margin_minor": 273.27,
+        "p10_unit_margin_minor": -574.8,
+        "p90_unit_margin_minor": 1130.88,
+        "probability_positive_margin": 0.62,
+        "amortised_adaptation_cost_minor": 720.0
+      }
+    },
+    "ENTERPRISE": {
+      "CONVENTIONAL_L0": {
+        "segment": "ENTERPRISE",
+        "regime": "CONVENTIONAL_L0",
+        "mean_unit_margin_minor": 2741.83,
+        "p10_unit_margin_minor": 1598.98,
+        "p90_unit_margin_minor": 3993.29,
+        "probability_positive_margin": 1.0,
+        "amortised_adaptation_cost_minor": 0.0
+      },
+      "BOUNDED_ACRA": {
+        "segment": "ENTERPRISE",
+        "regime": "BOUNDED_ACRA",
+        "mean_unit_margin_minor": 3226.13,
+        "p10_unit_margin_minor": 2069.9,
+        "p90_unit_margin_minor": 4368.59,
+        "probability_positive_margin": 1.0,
+        "amortised_adaptation_cost_minor": 75.0
+      },
+      "COMMODITISED_PRICE_COMPRESSION": {
+        "segment": "ENTERPRISE",
+        "regime": "COMMODITISED_PRICE_COMPRESSION",
+        "mean_unit_margin_minor": 2189.48,
+        "p10_unit_margin_minor": 1174.25,
+        "p90_unit_margin_minor": 3317.45,
+        "probability_positive_margin": 1.0,
+        "amortised_adaptation_cost_minor": 75.0
+      }
+    }
+  },
+  "total_ms": 173.338,
+  "negative_or_tradeoff_finding": "Confirms Zhao & Kang (2026): Enterprise merchants gain net margin under BOUNDED_ACRA through CAC & dispute savings, whereas small-volume SMBs face high amortised adaptation costs (720 minor units/order) and suffer severe negative-margin risk under COMMODITISED_PRICE_COMPRESSION\u2014proving open zero-lock-in protocols & shared GS1 tooling are essential for SMB viability.",
+  "ecosystem_config": "medium",
+  "ecosystem_sha256": "f544f9a0b73fed6656e636d6b94f46ff3ee3168426d8d213a5f1c5274fa8fd72"
+}

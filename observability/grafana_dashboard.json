@@ -1,0 +1,94 @@
+{
+  "uid": "eac-acra-control-plane",
+  "title": "EAC-2026 Agentic Commerce Control Plane (ACRA-C15)",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "tags": [
+    "eac-2026",
+    "acra",
+    "dora",
+    "imda-mgf"
+  ],
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Ledger Imbalance (Must = 0)",
+      "targets": [
+        {
+          "expr": "eac_ledger_imbalance_minor"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "ADEF Hash-Chain Integrity (Must = 1)",
+      "targets": [
+        {
+          "expr": "eac_adef_chain_integrity"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Enclave Policy Allows vs Denials",
+      "targets": [
+        {
+          "expr": "rate(eac_enclave_policy_allows_total[5m])"
+        },
+        {
+          "expr": "rate(eac_enclave_policy_denials_total[5m])"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "gauge",
+      "title": "Human Override Rate (IMDA MGF v1.5 Anti-Fatigue)",
+      "targets": [
+        {
+          "expr": "eac_human_override_rate"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Approval Review Latency p50/p95 (ms)",
+      "targets": [
+        {
+          "expr": "eac_approval_latency_p50_ms"
+        },
+        {
+          "expr": "eac_approval_latency_p95_ms"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "S29 Reconciliation Variance (minor units)",
+      "targets": [
+        {
+          "expr": "eac_s29_reconciliation_variance_minor"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "M08 Anomaly Suspensions & M13 Model Failovers",
+      "targets": [
+        {
+          "expr": "eac_m08_anomaly_suspensions_total"
+        },
+        {
+          "expr": "eac_m13_model_failovers_total"
+        }
+      ]
+    }
+  ]
+}

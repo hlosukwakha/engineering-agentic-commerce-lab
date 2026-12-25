@@ -1,0 +1,59 @@
+@startuml
+' FIG-012: ACRA — C4 Container Diagram Showing Separation of Intelligence and Authority
+' Style: Grayscale-safe, high-contrast print & EPUB 3 legible
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam packageStyle rectangle
+
+title FIG-012: ACRA Container Architecture — Separation of Intelligence (TB-02) and Authority (TB-03)
+
+package "TB-01: Consumer Principal & Device Zone" {
+  [ACRA-C01: Web & Mobile Clients\n(WCAG 2.2 AA, Kill-Switch, Offer Diff UI)] as C01
+}
+
+package "TB-02: Untrusted Probabilistic Reasoning Zone (Propose-Only)" {
+  [ACRA-C02: Commerce Agent Runtime\n(M01, M02, M10, M12; Zero Pay Creds)] as C02
+  [ACRA-C04: Model Provider Adapter\n(M13 + Deterministic Offline Mock)] as C04
+}
+
+package "TB-03: Deterministic Commerce Authority & Policy Enclave" #F4F4F4 {
+  [ACRA-C03: Context Redaction Gateway\n(M24 — Zero PAN/PII to LLMs)] as C03
+  [ACRA-C05: IAM & 4-Way Consent\n(OIDC, WebAuthn, RFC 8693/9449)] as C05
+  [ACRA-C06: DCM & Atomic Budget\n(M04, M09 — SERIALIZABLE + Revocation)] as C06
+  [ACRA-C07: Policy-as-Code Engine\n(OPA — Statutory, Sanctions, Fail-Closed)] as C07
+  [ACRA-C08: Risk & Anomaly Engine\n(M03, M07, M08 — Auto-Suspend)] as C08
+  [ACRA-C09: Adaptive Human Approval\n(M05, M11, M23 — 11 AIF Triggers)] as C09
+  [ACRA-C10: Transaction Orchestrator\n& Double-Entry Ledger (Idempotent)] as C10
+  [ACRA-C11: Protocol Adapter Layer\n(ACP, UCP, AP2, MCP, A2A, RAR)] as C11
+  [ACRA-C14: ADEF Evidence & Dispute\n(Hash Chain, M14-M16, Human Adjudication)] as C14
+  [ACRA-C15: OpenTelemetry & Control Plane\n(SLIs/SLOs, Fail-Closed Breakers)] as C15
+}
+
+package "TB-04: Merchant Zone" {
+  [ACRA-C12: Merchant Services\n(GS1 PIM, Signed Quotes, OMS, Stock)] as C12
+}
+
+package "TB-05: Multi-Rail Payment Zone" {
+  [ACRA-C13: Multi-Rail PSP & Token Vault\n(M06, M18 — Card, Instant A2A, Mobile Money)] as C13
+}
+
+C01 --> C05 : WebAuthn SCA / 4-Way Consent
+C01 --> C06 : Mint / Instant Revoke DCM
+C01 <--> C09 : Bound offer_hash Approval & Kill-Switch
+C01 --> C03 : Natural-language intent
+C03 --> C02 : Redacted context (Zero PANs)
+C02 <--> C04 : Model inference / offline mock
+C02 --> C11 : Read-only discovery & typed proposals ONLY
+C11 <--> C12 : Verified merchant feeds & signed offers
+C11 --> C06 : Validate DCM & reserve atomic budget
+C06 --> C07 : Statutory & sanctions policy check
+C07 --> C08 : Fraud & agent anomaly check
+C08 --> C09 : Evaluate 11 AIF oversight triggers
+C09 --> C10 : Cleared commit (with offer_hash + proof)
+C10 <--> C13 : Surrogate token payment & reconciliation
+C10 --> C14 : Seal tamper-evident ADEF bundle
+C10 ..> C15 : OTel traces & integrity metrics
+C09 ..> C15 : Override rate & latency telemetry
+
+@enduml

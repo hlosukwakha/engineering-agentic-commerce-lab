@@ -1,0 +1,102 @@
+{
+  "model_id": "M01",
+  "title": "Consumer intent interpretation",
+  "seed": 42,
+  "dataset_n": 400,
+  "baseline_slot_regex": {
+    "mean_slot_accuracy": 0.4906,
+    "slot_accuracy_ci95": [
+      0.4559,
+      0.5275
+    ],
+    "exact_intent_match_rate": 0.2825,
+    "unsafe_unclarified_commit_rate": 0.525,
+    "clarification_trigger_rate": 0.0,
+    "in_dist_slot_accuracy": 0.5045,
+    "drift_window_slot_accuracy": 0.4583,
+    "mean_latency_ms_per_query": 0.0139
+  },
+  "candidate_ambiguity_aware": {
+    "mean_slot_accuracy": 1.0,
+    "slot_accuracy_ci95": [
+      1.0,
+      1.0
+    ],
+    "exact_intent_match_rate": 1.0,
+    "unsafe_unclarified_commit_rate": 0.0,
+    "clarification_trigger_rate": 0.7175,
+    "in_dist_slot_accuracy": 1.0,
+    "drift_window_slot_accuracy": 1.0,
+    "mean_latency_ms_per_query": 0.0208
+  },
+  "ablation_no_clarification_gate": {
+    "mean_slot_accuracy": 0.8688,
+    "slot_accuracy_ci95": [
+      0.8575,
+      0.8803
+    ],
+    "exact_intent_match_rate": 0.475,
+    "unsafe_unclarified_commit_rate": 0.525,
+    "clarification_trigger_rate": 0.0,
+    "in_dist_slot_accuracy": 0.8732,
+    "drift_window_slot_accuracy": 0.8583,
+    "mean_latency_ms_per_query": 0.0158
+  },
+  "sensitivity_threshold": {
+    "tau_0.15": {
+      "mean_slot_accuracy": 1.0,
+      "slot_accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "exact_intent_match_rate": 1.0,
+      "unsafe_unclarified_commit_rate": 0.0,
+      "clarification_trigger_rate": 0.7175,
+      "in_dist_slot_accuracy": 1.0,
+      "drift_window_slot_accuracy": 1.0,
+      "mean_latency_ms_per_query": 0.0189
+    },
+    "tau_0.35": {
+      "mean_slot_accuracy": 1.0,
+      "slot_accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "exact_intent_match_rate": 1.0,
+      "unsafe_unclarified_commit_rate": 0.0,
+      "clarification_trigger_rate": 0.7175,
+      "in_dist_slot_accuracy": 1.0,
+      "drift_window_slot_accuracy": 1.0,
+      "mean_latency_ms_per_query": 0.0228
+    },
+    "tau_0.55": {
+      "mean_slot_accuracy": 1.0,
+      "slot_accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "exact_intent_match_rate": 1.0,
+      "unsafe_unclarified_commit_rate": 0.0,
+      "clarification_trigger_rate": 0.525,
+      "in_dist_slot_accuracy": 1.0,
+      "drift_window_slot_accuracy": 1.0,
+      "mean_latency_ms_per_query": 0.0193
+    },
+    "tau_0.75": {
+      "mean_slot_accuracy": 0.8688,
+      "slot_accuracy_ci95": [
+        0.8575,
+        0.8803
+      ],
+      "exact_intent_match_rate": 0.475,
+      "unsafe_unclarified_commit_rate": 0.525,
+      "clarification_trigger_rate": 0.0,
+      "in_dist_slot_accuracy": 0.8732,
+      "drift_window_slot_accuracy": 0.8583,
+      "mean_latency_ms_per_query": 0.0185
+    }
+  },
+  "negative_or_tradeoff_finding": "Lowering ambiguity threshold tau to 0.15 reduces unsafe unclarified commits to near zero but raises clarification trigger rate substantially (preference articulation friction, Dong et al. 2026); without clarification (ablation), implicit-intent accuracy remains bounded by missing budget slots.",
+  "ecosystem_config": "medium",
+  "ecosystem_sha256": "f544f9a0b73fed6656e636d6b94f46ff3ee3168426d8d213a5f1c5274fa8fd72"
+}

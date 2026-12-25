@@ -1,0 +1,306 @@
+{
+  "total_labs": 24,
+  "passed_labs": 24,
+  "failed_labs": 0,
+  "all_passed": true,
+  "total_elapsed_seconds": 8.119,
+  "labs": [
+    {
+      "lab_id": "LAB-01",
+      "status": "PASSED",
+      "elapsed_ms": 5.713,
+      "deterministic_digest": "b4748cc29394bb5d",
+      "metrics": {
+        "card_capture_status": "CAPTURED",
+        "captured_minor": 9450,
+        "m17_unit_margin_minor": 2019.35,
+        "m18_card_net_margin": 363350.0,
+        "ledger_balanced": true
+      }
+    },
+    {
+      "lab_id": "LAB-02",
+      "status": "PASSED",
+      "elapsed_ms": 0.262,
+      "deterministic_digest": "ad2a1ad1fa332f59",
+      "metrics": {
+        "functions_scored": 27,
+        "retain_deterministic_l0": 5,
+        "deterministic_core_l1": 9,
+        "high_value_agentic": 7,
+        "acmm_unsafe_org_level": "ACMM-L2"
+      }
+    },
+    {
+      "lab_id": "LAB-03",
+      "status": "PASSED",
+      "elapsed_ms": 150.711,
+      "deterministic_digest": "1cf4e43d86d86893",
+      "metrics": {
+        "l0_workload": 54.57,
+        "acra_workload": 24.43,
+        "naive_unauthorised_commits": 9,
+        "acra_all_invariants_held": true
+      }
+    },
+    {
+      "lab_id": "LAB-04",
+      "status": "PASSED",
+      "elapsed_ms": 0.18,
+      "deterministic_digest": "6acaccc02bd0ab50",
+      "metrics": {
+        "m23_ui_mode": "WCAG22_AA_ASSISTIVE_PLAIN",
+        "m05_hard_triggers": [
+          "AIF-07",
+          "AIF-10"
+        ],
+        "m11_calibrated_reliance": 0.95,
+        "m11_static_reliance": 0.5
+      }
+    },
+    {
+      "lab_id": "LAB-05",
+      "status": "PASSED",
+      "elapsed_ms": 10.203,
+      "deterministic_digest": "9497687e8f3ba29b",
+      "metrics": {
+        "schema_positive_vectors_valid": 5,
+        "over_cap_rejected": true,
+        "mid_flight_revocation_released": 1
+      }
+    },
+    {
+      "lab_id": "LAB-06",
+      "status": "PASSED",
+      "elapsed_ms": 7.887,
+      "deterministic_digest": "08cd315a17f8eaf1",
+      "metrics": {
+        "dialects_mapped_and_validated": 4,
+        "verdicts": {
+          "ACP_2026_04_17": "ALLOW",
+          "UCP_APACHE2": "ALLOW",
+          "AP2_V0_2": "ALLOW",
+          "A2A_V1_0": "ALLOW"
+        },
+        "adapter_mode": "SIMULATED_ADAPTER_LABELLED"
+      }
+    },
+    {
+      "lab_id": "LAB-07",
+      "status": "PASSED",
+      "elapsed_ms": 0.035,
+      "deterministic_digest": "0abd99b9accf9ceb",
+      "metrics": {
+        "primary_selected": "mdl_mock_v1",
+        "failover_selected": "mdl_mock_v2",
+        "total_outage_status": "GRACEFUL_DEGRADE_L0_HUMAN_CHECKOUT_S16"
+      }
+    },
+    {
+      "lab_id": "LAB-08",
+      "status": "PASSED",
+      "elapsed_ms": 0.09,
+      "deterministic_digest": "b4118c75eacf1e73",
+      "metrics": {
+        "baseline_top1": "p1",
+        "baseline_top1_sponsored": true,
+        "m02_m12_top1": "p2",
+        "m02_m12_top1_sponsored": false,
+        "hard_violations": 0
+      }
+    },
+    {
+      "lab_id": "LAB-09",
+      "status": "PASSED",
+      "elapsed_ms": 6.309,
+      "deterministic_digest": "3f9632b710797b34",
+      "metrics": {
+        "negotiated_price_minor": 7312,
+        "floor_breach": false,
+        "ceiling_breach": false,
+        "s27_drift_blocked": true
+      }
+    },
+    {
+      "lab_id": "LAB-10",
+      "status": "PASSED",
+      "elapsed_ms": 0.026,
+      "deterministic_digest": "7d60bf8efa468fd6",
+      "metrics": {
+        "routine_action": "ALLOW_HOTL",
+        "substitution_drift_action": "ESCALATE_HITL",
+        "anomaly_action": "SUSPEND_FAIL_CLOSED"
+      }
+    },
+    {
+      "lab_id": "LAB-11",
+      "status": "PASSED",
+      "elapsed_ms": 0.092,
+      "deterministic_digest": "21df03d8510536d2",
+      "metrics": {
+        "s11_polled_status": "SETTLED",
+        "s12_failover_rail": "CARD_TOKEN",
+        "s29_variance_minor": 50
+      }
+    },
+    {
+      "lab_id": "LAB-12",
+      "status": "PASSED",
+      "elapsed_ms": 80.131,
+      "deterministic_digest": "dca50c26cf7d8d49",
+      "metrics": {
+        "s13_enclave_verdict": "DENY",
+        "spent_minor": 0,
+        "m08_anomaly_score": 0.96
+      }
+    },
+    {
+      "lab_id": "LAB-13",
+      "status": "PASSED",
+      "elapsed_ms": 8.882,
+      "deterministic_digest": "0f3f884680f16e93",
+      "metrics": {
+        "concurrent_threads": 10,
+        "reservations_succeeded": 2,
+        "reserved_minor": 8000,
+        "budget_overruns": 0,
+        "m03_unverified_trust": 0.3
+      }
+    },
+    {
+      "lab_id": "LAB-14",
+      "status": "PASSED",
+      "elapsed_ms": 4.452,
+      "deterministic_digest": "3e4a412ed62179d2",
+      "metrics": {
+        "raw_credential_leak": false,
+        "direct_pii_leak": false,
+        "post_exposure_score": 0.0142,
+        "four_way_ids_distinct": true
+      }
+    },
+    {
+      "lab_id": "LAB-15",
+      "status": "PASSED",
+      "elapsed_ms": 7.58,
+      "deterministic_digest": "b5038b7da97b0e0d",
+      "metrics": {
+        "regulatory_topics_traced": 24,
+        "s26_recurring_blocked": true,
+        "cf26_sanctions_blocked": true,
+        "fail_closed_outage_blocked": true
+      }
+    },
+    {
+      "lab_id": "LAB-16",
+      "status": "PASSED",
+      "elapsed_ms": 10.538,
+      "deterministic_digest": "edf2a0a8df235f2a",
+      "metrics": {
+        "chained_bundles_verified": 2,
+        "chain_valid": true,
+        "tamper_gap_cot_all_caught": true
+      }
+    },
+    {
+      "lab_id": "LAB-17",
+      "status": "PASSED",
+      "elapsed_ms": 0.186,
+      "deterministic_digest": "09d0c46506e931e8",
+      "metrics": {
+        "s19_auto_compensate": "AUTO_COMPENSATE_A2A",
+        "h_eth_02_llm_blocked": true,
+        "human_adjudicator": "hum_adj_17",
+        "appeal_filed": true
+      }
+    },
+    {
+      "lab_id": "LAB-18",
+      "status": "PASSED",
+      "elapsed_ms": 8.267,
+      "deterministic_digest": "36a3b098607977d6",
+      "metrics": {
+        "m09_fifo_utility": 1.4,
+        "m09_milp_utility": 2.55,
+        "m17_ent_mean_margin": 3201.42,
+        "m21_smb_parity": 1.0
+      }
+    },
+    {
+      "lab_id": "LAB-19",
+      "status": "PASSED",
+      "elapsed_ms": 0.154,
+      "deterministic_digest": "c4186d352e24f40b",
+      "metrics": {
+        "selected_feasible_regime": "BOUNDED_L3_ACRA",
+        "weighted_utility": 0.804,
+        "feasible_pareto_frontier": [
+          "SUPERVISED_L2_ACRA",
+          "BOUNDED_L3_ACRA"
+        ]
+      }
+    },
+    {
+      "lab_id": "LAB-20",
+      "status": "PASSED",
+      "elapsed_ms": 4.1,
+      "deterministic_digest": "a2a6de94e88d669c",
+      "metrics": {
+        "fuzz_proposals": 100,
+        "allows": 21,
+        "denies": 79,
+        "budget_overruns": 0,
+        "revoked_mandate_spend": 0
+      }
+    },
+    {
+      "lab_id": "LAB-21",
+      "status": "PASSED",
+      "elapsed_ms": 17.403,
+      "deterministic_digest": "ed9fa1fe41daecb5",
+      "metrics": {
+        "all_slos_met": true,
+        "enclave_p95_ms": 27.41,
+        "human_override_rate": 0.2,
+        "prometheus_lines": 26
+      }
+    },
+    {
+      "lab_id": "LAB-22",
+      "status": "PASSED",
+      "elapsed_ms": 5.121,
+      "deterministic_digest": "7d61f9f59ecb3197",
+      "metrics": {
+        "s30_fail_closed_verified": true,
+        "ledger_balanced": true,
+        "adef_chain_valid": true,
+        "mandate_resumed_status": "ACTIVE"
+      }
+    },
+    {
+      "lab_id": "LAB-23",
+      "status": "PASSED",
+      "elapsed_ms": 0.029,
+      "deterministic_digest": "4c68fe00d23d6efe",
+      "metrics": {
+        "acmm_target_level": "ACMM-L5",
+        "acmm_failed_gates": 0,
+        "m23_profiles_protected": 2
+      }
+    },
+    {
+      "lab_id": "LAB-24",
+      "status": "PASSED",
+      "elapsed_ms": 5.156,
+      "deterministic_digest": "6697086517868f9e",
+      "metrics": {
+        "capstone_payment_status": "SETTLED",
+        "recon_matched": true,
+        "ledger_balanced": true,
+        "adef_chain_valid": true,
+        "slos_met": true,
+        "acmm_level": "ACMM-L4"
+      }
+    }
+  ]
+}

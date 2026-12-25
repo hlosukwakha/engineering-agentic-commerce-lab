@@ -1,0 +1,29 @@
+{
+  "model_id": "M23",
+  "title": "Consumer vulnerability and accessibility risk (Strictly Deterministic \u2014 DEC-017)",
+  "seed": 42,
+  "consumers_evaluated": 350,
+  "ml_used": false,
+  "baseline_uniform_defaults": {
+    "vulnerable_consumers_n": 180,
+    "accessibility_consumers_n": 121,
+    "vulnerable_exposed_to_high_autonomous_cap": 180,
+    "irrevocable_rail_users_without_hitl_lock": 224,
+    "accessibility_needs_matched_rate": 0.0,
+    "non_smartphone_sca_fallback_count": 0,
+    "enhanced_m23_tier_share": 0.0
+  },
+  "candidate_deterministic_m23": {
+    "vulnerable_consumers_n": 180,
+    "accessibility_consumers_n": 121,
+    "vulnerable_exposed_to_high_autonomous_cap": 0,
+    "irrevocable_rail_users_without_hitl_lock": 0,
+    "accessibility_needs_matched_rate": 1.0,
+    "non_smartphone_sca_fallback_count": 137,
+    "enhanced_m23_tier_share": 0.6543
+  },
+  "total_ms": 0.494,
+  "negative_or_tradeoff_finding": "Strict deterministic stratification protects 100% of vulnerable and accessibility-constrained consumers without opaque ML profiling, but adds extra step-up friction for ENHANCED_M23 users on medium-sized purchases (users may explicitly raise caps via authenticated HIC preferences if desired).",
+  "ecosystem_config": "medium",
+  "ecosystem_sha256": "f544f9a0b73fed6656e636d6b94f46ff3ee3168426d8d213a5f1c5274fa8fd72"
+}

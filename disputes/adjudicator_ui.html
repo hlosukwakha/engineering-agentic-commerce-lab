@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EAC Human Dispute Adjudicator Workbench (ACRA-C14)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; color: #111; background: #fff; margin: 0; padding: 1.25rem; line-height: 1.5; }
+    .banner { border: 2px solid #222; background: #f4f4f4; padding: 0.75rem 1rem; margin-bottom: 1rem; }
+    .card { border: 1px solid #222; padding: 1rem; margin-bottom: 1rem; }
+    button { min-width: 150px; min-height: 44px; padding: 0.5rem 1rem; font-weight: 600; border: 2px solid #111; background: #f5f5f5; color: #111; }
+    button:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #ffbf47; }
+  </style>
+</head>
+<body>
+  <header role="banner" class="banner">
+    <h1>ACRA-C14 Human Dispute Adjudicator Workbench</h1>
+    <p><strong>Governance Mandate (H-ETH-02 / GDPR Art. 22):</strong> M14/M15 outputs are <em>ADVISORY ONLY</em>. Unilateral LLM binding adjudication is technically disabled. Private model chain-of-thought is never stored or displayed (<code>store_private_cot = false</code>).</p>
+  </header>
+  <main role="main">
+    <section class="card" aria-labelledby="adef-panel">
+      <h2 id="adef-panel">1. Tamper-Evident ADEF Observable Evidence Bundle (M15)</h2>
+      <dl>
+        <dt>Advisory Taxonomy Class (M14)</dt><dd><code>DSP-17 / DSP-01</code> (Advisory Triage Only)</dd>
+        <dt>SHA-256 Hash Chain Integrity</dt><dd>Verified against enclave signing key (zero tampering)</dd>
+        <dt>Offer-Hash Alignment (S27)</dt><dd><code>approved_offer_hash == execution_offer_hash</code></dd>
+        <dt>Evidence Gap Status (S21)</dt><dd>Flagged explicitly; statutory burden-of-proof presumption favours consumer on incomplete merchant/PSP records</dd>
+      </dl>
+    </section>
+    <section class="card" aria-labelledby="human-decision-panel">
+      <h2 id="human-decision-panel">2. Mandatory Named Human Adjudicator Sign-Off</h2>
+      <form aria-label="Human Adjudication Decision Form">
+        <label for="adjudicator-id">Human Adjudicator ID (<code>hum_*</code>): </label>
+        <input id="adjudicator-id" type="text" placeholder="hum_adj_01" required /><br /><br />
+        <label for="outcome-select">Binding Decision Outcome: </label>
+        <select id="outcome-select">
+          <option value="REFUND_GRANTED">Refund Granted</option>
+          <option value="PARTIAL_REMEDY">Partial Remedy</option>
+          <option value="UPHELD_WITH_APPEAL_RIGHT">Upheld (Consumer Appeal &amp; External ADR Right Preserved)</option>
+          <option value="ESCALATED_EXTERNAL_ADR">Escalate to External Consumer ADR / Ombudsman</option>
+        </select><br /><br />
+        <label for="rationale-box">Written Adjudicator Rationale: </label><br />
+        <textarea id="rationale-box" rows="4" cols="60" required></textarea><br /><br />
+        <button type="submit">Record Signed Human Adjudication</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

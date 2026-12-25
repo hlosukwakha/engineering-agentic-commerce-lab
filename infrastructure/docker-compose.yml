@@ -1,0 +1,83 @@
+# =============================================================================
+# Engineering Agentic Commerce (EAC-2026) — Local Reference Stack (ADR-002)
+# Simplest viable reproducible stack: PostgreSQL 16 + Redis 7 + OPA + OTel +
+# Prometheus + EAC Core Enclave API.
+# Explicitly excludes Kafka/Redpanda and Kubernetes per Section 14.5 & DEC-008.
+# =============================================================================
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: eac-postgres
+    environment:
+      POSTGRES_DB: eac_commerce
+      POSTGRES_USER: eac_enclave
+      POSTGRES_PASSWORD: eac_local_dev_only
+    ports:
+      - "5432:5432"
+    volumes:
+      - ../data/schemas/canonical_ddl.sql:/docker-entrypoint-initdb.d/01_canonical_ddl.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eac_enclave -d eac_commerce"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: eac-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  opa:
+    image: openpolicyagent/opa:0.70.0-static
+    container_name: eac-opa
+    command: ["run", "--server", "--addr=0.0.0.0:8181", "/policies/commerce_policy.rego"]
+    ports:
+      - "8181:8181"
+    volumes:
+      - ../policies:/policies:ro
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.116.0
+    container_name: eac-otel-collector
+    command: ["--config=/etc/otelcol/config.yaml"]
+    ports:
+      - "4317:4317"
+      - "4318:4318"
+      - "8889:8889"
+    volumes:
+      - ./otel-collector-config.yaml:/etc/otelcol/config.yaml:ro
+
+  prometheus:
+    image: prom/prometheus:v3.0.1
+    container_name: eac-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - otel-collector
+
+  enclave-api:
+    build:
+      context: ..
+      dockerfile: infrastructure/Dockerfile.python
+    container_name: eac-enclave-api
+    environment:
+      EAC_DB_PATH: /tmp/eac_enclave.sqlite
+      OPA_URL: http://opa:8181/v1/data/eac/commerce/policy/decision
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      opa:
+        condition: service_started

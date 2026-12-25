@@ -1,0 +1,49 @@
+@startuml
+' FIG-027: ACRA End-to-End Trust Boundaries Across User, Agent, LLM, Merchant, and PSP
+' Style: Grayscale-safe, high-contrast print & EPUB 3 legible
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam rectangle {
+  BorderStyle dashed
+}
+
+title FIG-027: ACRA End-to-End Trust Boundaries (TB-01 through TB-06)
+
+rectangle "TB-01: Consumer Principal & Device\n[PRINCIPAL TRUSTED ENDPOINT]" as TB01 {
+  (Web/Mobile Client +\nWebAuthn + Kill-Switch) as U1
+}
+
+rectangle "TB-02: Untrusted Reasoning & LLMs\n[UNTRUSTED PROBABILISTIC]" as TB02 {
+  (Agent Runtime + LLM Adapters\nSusceptible to Prompt Injection\n& Hallucination) as A1
+}
+
+rectangle "TB-03: Deterministic Authority & Policy Enclave\n[HIGH-ASSURANCE DETERMINISTIC]" as TB03 #EEEEEE {
+  (IAM / 4-Way Consent + DCM Atomic Budget +\nOPA Policy + Risk/Anomaly + Adaptive Approval +\nRedaction Gateway + Double-Entry Ledger + ADEF) as E1
+}
+
+rectangle "TB-04: Merchants & Marketplaces\n[SEMI-TRUSTED COUNTERPARTY]" as TB04 {
+  (Merchant Catalogues, Pricing, OMS\nUntrusted Free Text Quarantined;\nSigned Identity & Offers Required) as M1
+}
+
+rectangle "TB-05: Multi-Rail Payment & Clearing\n[REGULATED FINANCIAL INFRASTRUCTURE]" as TB05 {
+  (PCI Token Vault + Card / Instant A2A /\nMobile Money Settlement Rails\nRaw PANs Never Exit TB-05) as P1
+}
+
+rectangle "TB-06: Fulfilment, Disputes & Oversight\n[EXTERNAL GOVERNANCE]" as TB06 {
+  (Carrier PoD + Human Adjudicators +\nADR / Supervisory Auditors) as G1
+}
+
+U1 <--> E1 : [Boundary 1] OIDC + FIDO2/WebAuthn SCA\nSigned DCM, offer_hash approvals, Revocation
+E1 <--> A1 : [Boundary 2] Redacted context ONLY (M24)\nDPoP + RFC 8693 act; Read/Propose ONLY
+E1 <--> M1 : [Boundary 3] Verified Merchant VC / Agent Card\nStructured offers (offer_hash); Untrusted text sanitised
+E1 <--> P1 : [Boundary 4] mTLS + Idempotency Keys\nSurrogate pm_ref tokens + DCM proof (Zero raw PANs)
+E1 <--> G1 : [Boundary 5] Signed PoD Webhooks &\nPrivacy-Scoped Hash-Chained ADEF Bundles
+
+note bottom of TB02
+  NON-NEGOTIABLE INVARIANT (ADR-001 / Principle 5.2):
+  No direct edge exists between TB-02 and TB-05 (Payment Zone)
+  or between TB-02 and authoritative Ledger/Policy writes.
+end note
+
+@enduml

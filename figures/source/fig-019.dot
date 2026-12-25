@@ -1,0 +1,111 @@
+// FIG-019: Canonical Commerce Ecosystem Entity-Relationship Diagram (34 Normalized Tables / 29 Section 12 Groups)
+// Editable Graphviz DOT source — monochrome/grayscale print & EPUB 3 safe
+digraph FIG_019 {
+  rankdir=LR;
+  graph [fontname="Helvetica", fontsize=11, label="FIG-019: EAC Canonical Data Model (34 Normalized Tables Across 6 Domain Clusters)", labelloc=t, splines=ortho];
+  node  [fontname="Helvetica", fontsize=8, shape=record, style="filled", fillcolor="#F8F8F8", color="#222222"];
+  edge  [fontname="Helvetica", fontsize=7, color="#333333"];
+
+  subgraph cluster_gov {
+    label="1. Governance, Identity & 4-Way Consent";
+    style=dashed;
+    jurisdictions [label="{jurisdictions|PK jurisdiction_code}"];
+    policy_versions [label="{policy_versions|PK policy_version\lFK jurisdiction_code}"];
+    consumers [label="{consumers|PK consumer_id\lFK jurisdiction_code\lvulnerability_tier}"];
+    consumer_preferences [label="{consumer_preferences|PK preference_id\lFK consumer_id}"];
+    auth_proofs [label="{auth_proofs (Pillar 4)|PK auth_proof_ref\lFK consumer_id}"];
+    data_consent_receipts [label="{data_consent_receipts (Pillar 1)|PK data_consent_receipt_id\lFK consumer_id}"];
+  }
+
+  subgraph cluster_agents {
+    label="2. Agents, Models & Mandates";
+    style=dashed;
+    agent_identities [label="{agent_identities|PK agent_id\lcredential_type}"];
+    agent_capabilities [label="{agent_capabilities|PK capability_id\lFK agent_id\ldirect_commit=0}"];
+    model_versions [label="{model_versions|PK model_version_id\lis_deterministic_mock}"];
+    commercial_mandates [label="{commercial_mandates (Pillar 2)|PK mandate_id\lFK consumer_id, agent_id\lFK auth_proof_ref, dcr_id\lmax_per_tx <= max_agg}"];
+    budget_reservations [label="{budget_reservations|PK reservation_id\lFK mandate_id\lUK (consumer, idem_key)}"];
+  }
+
+  subgraph cluster_commerce {
+    label="3. Merchants, Catalogues, Offers & Orders";
+    style=dashed;
+    organisations_merchants [label="{organisations_merchants|PK merchant_id\lkyb_status, trust_score}"];
+    catalogues [label="{catalogues|PK catalogue_id\lFK merchant_id}"];
+    products_services [label="{products_services|PK product_id\lFK catalogue_id\lgtin, is_sponsored}"];
+    prices_promotions [label="{prices_promotions|PK price_id\lFK product_id\lcogs_floor_minor}"];
+    shopping_sessions [label="{shopping_sessions|PK session_id\lFK consumer_id, agent_id}"];
+    offers [label="{offers|PK offer_id\lUK offer_hash (64-hex)}"];
+    approval_events [label="{approval_events|PK approval_id\lbound_offer_hash}"];
+    orders [label="{orders|PK order_id\lFK offer_id, mandate_id\lUK (consumer, idem_key)}"];
+  }
+
+  subgraph cluster_payments {
+    label="4. Multi-Rail Payments, Settlement & Ledger";
+    style=dashed;
+    payment_authorisations [label="{payment_authorisations (Pillar 3)|PK payment_auth_id\lsurrogate pm_ref_* ONLY}"];
+    payments [label="{payments|PK payment_id\lFK order_id, payment_auth_id\lcaptured <= authorised}"];
+    clearing_settlement_records [label="{clearing_settlement_records|PK settlement_id\lFK payment_id\luetr_or_batch_ref}"];
+    ledger_entries [label="{ledger_entries|PK ledger_entry_id\ljournal_id, DEBIT/CREDIT}"];
+    reconciliation_records [label="{reconciliation_records|PK reconciliation_id\lvariance_minor}"];
+  }
+
+  subgraph cluster_post {
+    label="5. Fulfilment, Refunds, ADEF & Disputes";
+    style=dashed;
+    fulfilment_records [label="{fulfilment_records|PK fulfilment_id\lFK order_id, pod_sha256}"];
+    return_records [label="{return_records|PK return_id\lFK order_id}"];
+    refund_records [label="{refund_records|PK refund_id\lFK payment_id\loriginal_rail_locked}"];
+    adef_transaction_evidence [label="{adef_transaction_evidence|PK bundle_id\lstore_private_cot=0\lbundle_sha256 chain}"];
+    dispute_cases [label="{dispute_cases|PK dispute_id\lFK adef_bundle_id\lhuman_adjudicator_id}"];
+  }
+
+  subgraph cluster_assurance {
+    label="6. Risk, Security, Support & Outcomes";
+    style=dashed;
+    fraud_events [label="{fraud_events|PK fraud_event_id\lrisk_score}"];
+    security_incidents [label="{security_incidents|PK incident_id\lthreat_id THR-01..25}"];
+    customer_support_interactions [label="{customer_support_interactions|PK interaction_id\lai_disclosed=1}"];
+    operational_telemetry [label="{operational_telemetry|PK telemetry_id\ltrace_id, latency_ms}"];
+    satisfaction_outcome_measurements [label="{satisfaction_outcome_measurements|PK measurement_id\lis_synthetic_persona}"];
+  }
+
+  jurisdictions -> policy_versions;
+  jurisdictions -> consumers;
+  jurisdictions -> organisations_merchants;
+  consumers -> consumer_preferences;
+  consumers -> auth_proofs;
+  consumers -> data_consent_receipts;
+  consumers -> commercial_mandates;
+  agent_identities -> agent_capabilities;
+  agent_identities -> commercial_mandates;
+  auth_proofs -> commercial_mandates;
+  data_consent_receipts -> commercial_mandates;
+  policy_versions -> commercial_mandates;
+  commercial_mandates -> budget_reservations;
+  organisations_merchants -> catalogues;
+  catalogues -> products_services;
+  products_services -> prices_promotions;
+  consumers -> shopping_sessions;
+  model_versions -> shopping_sessions;
+  shopping_sessions -> offers;
+  prices_promotions -> offers;
+  offers -> approval_events;
+  offers -> orders;
+  commercial_mandates -> orders;
+  orders -> payment_authorisations;
+  payment_authorisations -> payments;
+  payments -> clearing_settlement_records;
+  payments -> ledger_entries;
+  payments -> reconciliation_records;
+  orders -> fulfilment_records;
+  orders -> return_records;
+  payments -> refund_records;
+  orders -> adef_transaction_evidence;
+  adef_transaction_evidence -> dispute_cases;
+  orders -> fraud_events;
+  commercial_mandates -> security_incidents;
+  orders -> customer_support_interactions;
+  model_versions -> operational_telemetry;
+  shopping_sessions -> satisfaction_outcome_measurements;
+}

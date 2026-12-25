@@ -1,0 +1,35 @@
+table_name,section_12_entity_group,domain_cluster,trust_boundary,classification_tier,pii_or_pci_handling,m24_redaction_policy
+jurisdictions,E26: Jurisdictions,Governance,TB-03,PUBLIC_REFERENCE,NONE,PASS_ALLOWED
+policy_versions,E25: Policies and policy versions,Governance,TB-03,INTERNAL_AUDIT,NONE,PASS_VERSION_ID_ONLY
+consumers,E01a: Consumers,Identity & Consent,TB-03,PSEUDONYMISED_PII,PSEUDONYMISED_SYNTHETIC_ONLY,REDACT_TO_BANDS_ONLY_M24
+consumer_preferences,E01b: Consumer preferences,Identity & Consent,TB-03,PERSONAL_PREFERENCE,PSEUDONYMISED_SYNTHETIC_ONLY,REDACT_UNCONSENTED_M24
+organisations_merchants,E02: Organisations and merchants,Commerce,TB-04,COMMERCIAL_REGISTRY,NONE_B2B_ENTITY,PASS_VERIFIED_IDENTITY
+agent_identities,E03: Agent identities,Agents & Mandates,TB-03,SECURITY_IDENTITY,NONE,PASS_AGENT_ID_ONLY
+agent_capabilities,E04: Agent capabilities,Agents & Mandates,TB-03,SECURITY_POLICY,NONE,PASS_ALLOWED_VERBS_ONLY
+model_versions,E05: Models and model versions,Agents & Mandates,TB-02,INTERNAL_METADATA,NONE,PASS_VERSION_TAG
+auth_proofs,E07a: Technical Authentication (Pillar 4),Identity & Consent,TB-03,SECURITY_SENSITIVE,PSEUDONYMISED_AUTH_REF,BLOCK_FROM_LLM_M24
+data_consent_receipts,E07b: Data-Processing Consent (Pillar 1),Identity & Consent,TB-03,REGULATORY_CONSENT,PSEUDONYMISED_CONSENT_REF,BLOCK_FROM_LLM_M24
+commercial_mandates,"E06a: Commercial mandates (DCM, Pillar 2)",Agents & Mandates,TB-03,FINANCIAL_AUTHORITY,PSEUDONYMISED_MANDATE,SUMMARY_BOUNDS_ONLY_M24
+budget_reservations,E06b: Atomic budget reservations,Agents & Mandates,TB-03,FINANCIAL_LEDGER,NONE,BLOCK_FROM_LLM_M24
+catalogues,E09: Catalogues,Commerce,TB-04,PUBLIC_CATALOGUE,NONE,PASS_SIGNED_STRUCTURED
+products_services,E08: Products and services,Commerce,TB-04,PUBLIC_CATALOGUE,NONE,PASS_SANITIZED_STRUCTURED
+prices_promotions,E11: Prices and promotions,Commerce,TB-04,CONFIDENTIAL_MERCHANT_COGS,NONE,REDACT_COGS_FLOOR_M24
+shopping_sessions,E13: Shopping sessions,Commerce,TB-03,PERSONAL_BEHAVIOURAL,PSEUDONYMISED_SESSION,EPHEMERAL_REDACT_M24
+offers,E10: Offers,Commerce,TB-04,CONTRACTUAL_RECORD,NONE,PASS_BOUND_OFFER_SUMMARY
+approval_events,E07c: Consent and approval events,Identity & Consent,TB-03,LEGAL_EVIDENCE,PSEUDONYMISED_APPROVAL,BLOCK_FROM_LLM_M24
+orders,E12: Orders,Commerce,TB-03,FINANCIAL_CONTRACTUAL,HASHED_DESTINATION_ONLY,PASS_ORDER_STATUS_ONLY
+payment_authorisations,E15: Payment authorisations (Pillar 3),Payments & Ledger,TB-05,PCI_SCOPED_SURROGATE,SURROGATE_PM_REF_ONLY,STRICT_BLOCK_FROM_LLM_M24
+payments,E14: Payments,Payments & Ledger,TB-05,PCI_SCOPED_FINANCIAL,SURROGATE_PM_REF_ONLY,STRICT_BLOCK_FROM_LLM_M24
+clearing_settlement_records,E16: Clearing and settlement records,Payments & Ledger,TB-05,FINANCIAL_REGULATED,NONE,STRICT_BLOCK_FROM_LLM_M24
+ledger_entries,E17a: Double-entry ledgers,Payments & Ledger,TB-03,FINANCIAL_REGULATED,NONE,STRICT_BLOCK_FROM_LLM_M24
+reconciliation_records,E17b: Reconciliation records,Payments & Ledger,TB-03,FINANCIAL_AUDIT,NONE,STRICT_BLOCK_FROM_LLM_M24
+fulfilment_records,E18: Fulfilment,Post-Purchase & ADEF,TB-06,OPERATIONAL_EVIDENCE,HASHED_POD_ONLY,PASS_TRACKING_MILESTONE
+return_records,E19: Returns,Post-Purchase & ADEF,TB-04,CONTRACTUAL_REMEDY,NONE,PASS_RMA_STATUS
+refund_records,E20: Refunds,Post-Purchase & ADEF,TB-05,FINANCIAL_REGULATED,NONE,PASS_REFUND_STATUS_ONLY
+adef_transaction_evidence,E22: Transaction evidence (ADEF),Post-Purchase & ADEF,TB-03,TAMPER_EVIDENT_LEGAL,MINIMISED_ZERO_COT,STRICT_BLOCK_FROM_LLM_M24
+dispute_cases,E21: Disputes,Post-Purchase & ADEF,TB-03,LEGAL_SENSITIVE,PSEUDONYMISED_CASE,ADVISORY_REDACTED_ONLY
+fraud_events,E23: Fraud events,Assurance & Outcomes,TB-03,SECURITY_FINANCIAL,PSEUDONYMISED_RISK,STRICT_BLOCK_FROM_LLM_M24
+security_incidents,E24: Security incidents,Assurance & Outcomes,TB-03,SECURITY_CONFIDENTIAL,NONE,STRICT_BLOCK_FROM_LLM_M24
+customer_support_interactions,E27: Customer support interactions,Assurance & Outcomes,TB-03,PERSONAL_COMMUNICATION,PSEUDONYMISED_INTERACTION,REDACT_PII_M24
+operational_telemetry,E28: Operational telemetry,Assurance & Outcomes,TB-03,OPERATIONAL_METRIC,ZERO_PII_TELEMETRY,NO_PII_INGESTED
+satisfaction_outcome_measurements,E29: Satisfaction and outcome measurements,Assurance & Outcomes,TB-03,RESEARCH_ANALYTICS,SYNTHETIC_OR_K_ANON_ONLY,AGGREGATED_ONLY

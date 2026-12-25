@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" role="img" aria-label="FIG-010: Natural-Language Intent Translation to Verifiable Delegated Commerce Mandate (DCM)">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/>
+    </marker>
+    <pattern id="diagHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#CCCCCC" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+  <rect x="2" y="2" width="956" height="336" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="1.6"/>
+  <rect x="2" y="2" width="956" height="60" rx="8" fill="#F0F0F0" stroke="#222222" stroke-width="1.2"/>
+  <text x="20" y="28" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" fill="#111111">FIG-010: Natural-Language Intent Translation to Verifiable Delegated Commerce Mandate (DCM)</text>
+  <text x="20" y="48" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#333333">Two-Stage Compilation: Natural-Language Intent (M01) -&gt; Signed DCM (M04)</text>
+  <rect x="32.0" y="92" width="203.0" height="152" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.8" stroke-dasharray="none"/>
+  <rect x="32.0" y="92" width="203.0" height="46" rx="6" fill="#222222"/>
+  <text x="133.5" y="120" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF">User Query + M24</text>
+  <text x="133.5" y="166" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#111111">Zero PAN / PII egress</text>
+  <text x="133.5" y="187" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#111111">Consent-gated (dcr_*)</text>
+  <line x1="238.0" y1="168.0" x2="260.0" y2="168.0" stroke="#111111" stroke-width="2.0" marker-end="url(#arrow)"/>
+  <rect x="263.0" y="92" width="203.0" height="152" rx="6" fill="url(#diagHatch)" stroke="#222222" stroke-width="1.8" stroke-dasharray="none"/>
+  <rect x="263.0" y="92" width="203.0" height="46" rx="6" fill="#222222"/>
+  <text x="364.5" y="120" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF">M01 Intent Parser</text>
+  <text x="364.5" y="166" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#111111">Slot extraction +</text>
+  <text x="364.5" y="187" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#111111">Ambiguity A(q) &gt;= 0.55</text>
+  <line x1="469.0" y1="168.0" x2="491.0" y2="168.0" stroke="#111111" stroke-width="2.0" marker-end="url(#arrow)"/>
+  <rect x="494.0" y="92" width="203.0" height="152" rx="6" fill="#E6E6E6" stroke="#111111" stroke-width="1.8" stroke-dasharray="6,3"/>
+  <rect x="494.0" y="92" width="203.0" height="46" rx="6" fill="#222222"/>
+  <text x="595.5" y="112" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF">Clarification Loop</text>
+  <text x="595.5" y="128" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF">(AIF-03)</text>
+  <text x="595.5" y="166" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#111111">Ask missing budget /</text>
+  <text x="595.5" y="187" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#111111">recurring opt-in (S26)</text>
+  <line x1="700.0" y1="168.0" x2="722.0" y2="168.0" stroke="#111111" stroke-width="2.0" marker-end="url(#arrow)"/>
+  <rect x="725.0" y="92" width="203.0" height="152" rx="6" fill="#F9F9F9" stroke="#222222" stroke-width="1.8" stroke-dasharray="none"/>
+  <rect x="725.0" y="92" width="203.0" height="46" rx="6" fill="#222222"/>
+  <text x="826.5" y="120" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF">Signed DCM (M04)</text>
+  <text x="826.5" y="166" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#111111">Ed25519 + 4-way IDs</text>
+  <text x="826.5" y="187" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" fill="#111111">0.0% unsafe commits</text>
+  <rect x="20" y="282" width="920" height="40" rx="4" fill="#F7F7F7" stroke="#555555" stroke-width="1.0"/>
+  <text x="34" y="306" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" fill="#222222">M01 tau=0.55 cuts unsafe unclarified commits from 33.5% to 0.0%; M04 enforces deterministically (0 leaks).</text>
+</svg>

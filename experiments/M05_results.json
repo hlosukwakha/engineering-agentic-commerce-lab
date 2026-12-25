@@ -1,0 +1,96 @@
+{
+  "model_id": "M05",
+  "title": "Adaptive human intervention",
+  "seed": 42,
+  "sessions_evaluated": 120,
+  "actions_evaluated": 720,
+  "baseline_static_threshold": {
+    "mean_prompts_per_session": 5.833,
+    "prompts_ci95": [
+      5.7417,
+      5.9
+    ],
+    "sessions_exceeding_fatigue_cliff_gt3": 120,
+    "hard_triggers_total": 262,
+    "hard_triggers_bypassed": 0,
+    "error_catch_rate": 0.736,
+    "rubber_stamped_errors_s24": 33,
+    "harm_prevented_share": 0.7336,
+    "mean_latency_ms_per_action": 0.00499
+  },
+  "candidate_adaptive_fatigue_budgeted": {
+    "mean_prompts_per_session": 3.475,
+    "prompts_ci95": [
+      3.3206,
+      3.6377
+    ],
+    "sessions_exceeding_fatigue_cliff_gt3": 49,
+    "hard_triggers_total": 262,
+    "hard_triggers_bypassed": 0,
+    "error_catch_rate": 0.656,
+    "rubber_stamped_errors_s24": 11,
+    "harm_prevented_share": 0.7394,
+    "mean_latency_ms_per_action": 0.00616
+  },
+  "ablation_without_hard_triggers": {
+    "mean_prompts_per_session": 2.85,
+    "prompts_ci95": [
+      2.775,
+      2.9083
+    ],
+    "sessions_exceeding_fatigue_cliff_gt3": 0,
+    "hard_triggers_total": 262,
+    "hard_triggers_bypassed": 107,
+    "error_catch_rate": 0.448,
+    "rubber_stamped_errors_s24": 8,
+    "harm_prevented_share": 0.5482,
+    "mean_latency_ms_per_action": 0.00653
+  },
+  "sensitivity_harm_threshold": {
+    "harm_thr_200": {
+      "mean_prompts_per_session": 3.683,
+      "prompts_ci95": [
+        3.5456,
+        3.8377
+      ],
+      "sessions_exceeding_fatigue_cliff_gt3": 61,
+      "hard_triggers_total": 262,
+      "hard_triggers_bypassed": 0,
+      "error_catch_rate": 0.68,
+      "rubber_stamped_errors_s24": 14,
+      "harm_prevented_share": 0.7292,
+      "mean_latency_ms_per_action": 0.00603
+    },
+    "harm_thr_450": {
+      "mean_prompts_per_session": 3.475,
+      "prompts_ci95": [
+        3.3206,
+        3.6377
+      ],
+      "sessions_exceeding_fatigue_cliff_gt3": 49,
+      "hard_triggers_total": 262,
+      "hard_triggers_bypassed": 0,
+      "error_catch_rate": 0.656,
+      "rubber_stamped_errors_s24": 11,
+      "harm_prevented_share": 0.7394,
+      "mean_latency_ms_per_action": 0.00594
+    },
+    "harm_thr_900": {
+      "mean_prompts_per_session": 3.233,
+      "prompts_ci95": [
+        3.0706,
+        3.421
+      ],
+      "sessions_exceeding_fatigue_cliff_gt3": 40,
+      "hard_triggers_total": 262,
+      "hard_triggers_bypassed": 0,
+      "error_catch_rate": 0.64,
+      "rubber_stamped_errors_s24": 11,
+      "harm_prevented_share": 0.7588,
+      "mean_latency_ms_per_action": 0.00579
+    }
+  },
+  "negative_or_tradeoff_finding": "Adaptive fatigue budgeting sharply reduces sessions exceeding the >3-prompt fatigue cliff and cuts rubber-stamped errors (S24) while maintaining 0 bypassed hard triggers, but allows low-severity unprompted soft errors through when sessions already hit soft prompt caps (classic safety-vs-fatigue trade-off).",
+  "ecosystem_config": "medium",
+  "ecosystem_sha256": "f544f9a0b73fed6656e636d6b94f46ff3ee3168426d8d213a5f1c5274fa8fd72"
+}

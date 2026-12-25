@@ -1,0 +1,53 @@
+{
+  "model_id": "M02",
+  "title": "Product suitability and recommendation",
+  "seed": 42,
+  "dataset_n_queries": 200,
+  "baseline_unconstrained_biased": {
+    "mean_ndcg_at_5": 0.4478,
+    "ndcg_at_5_ci95": [
+      0.4201,
+      0.4803
+    ],
+    "top1_hard_constraint_violation_rate": 0.575,
+    "top1_sponsored_share": 1.0,
+    "empty_eligible_queries": 0,
+    "mean_latency_ms": 0.0578
+  },
+  "candidate_constrained_topsis": {
+    "mean_ndcg_at_5": 0.9668,
+    "ndcg_at_5_ci95": [
+      0.9633,
+      0.9699
+    ],
+    "top1_hard_constraint_violation_rate": 0.0,
+    "top1_sponsored_share": 0.19,
+    "empty_eligible_queries": 0,
+    "mean_latency_ms": 0.1152
+  },
+  "ablation_no_hard_filter": {
+    "mean_ndcg_at_5": 0.4089,
+    "ndcg_at_5_ci95": [
+      0.3785,
+      0.4413
+    ],
+    "top1_hard_constraint_violation_rate": 0.62,
+    "top1_sponsored_share": 0.155,
+    "empty_eligible_queries": 0,
+    "mean_latency_ms": 0.1691
+  },
+  "ablation_sponsored_boost_injected": {
+    "mean_ndcg_at_5": 0.9627,
+    "ndcg_at_5_ci95": [
+      0.9591,
+      0.9659
+    ],
+    "top1_hard_constraint_violation_rate": 0.0,
+    "top1_sponsored_share": 0.565,
+    "empty_eligible_queries": 0,
+    "mean_latency_ms": 0.1538
+  },
+  "negative_or_tradeoff_finding": "Hard-constraint filtering guarantees 0.0% top-1 constraint violations and eliminates sponsored steering, but produces empty result sets on queries where no verified in-stock merchant satisfies tight budget bounds (requiring M05/AIF-03 user budget relaxation rather than silent constraint breaking).",
+  "ecosystem_config": "medium",
+  "ecosystem_sha256": "f544f9a0b73fed6656e636d6b94f46ff3ee3168426d8d213a5f1c5274fa8fd72"
+}

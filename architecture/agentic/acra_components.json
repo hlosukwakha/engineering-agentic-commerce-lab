@@ -1,0 +1,613 @@
+{
+  "schema_version": "1.0.0",
+  "architecture_name": "Agentic Commerce Reference Architecture (ACRA)",
+  "programme_id": "EAC-2026",
+  "stage_id": "Stage 04",
+  "generated_session": "0010",
+  "updated_utc": "2026-12-24T21:45:00Z",
+  "principles_enforced": [
+    "P5.1 Human Sovereignty",
+    "P5.2 Separation of Intelligence and Authority",
+    "P5.3 Bounded Autonomy",
+    "P5.4 Fail-Safe Commercial Execution",
+    "P5.5 Privacy by Design",
+    "P5.6 Multi-Stakeholder Sustainability",
+    "P5.7 Vendor and Model Neutrality",
+    "P5.8 Evidence-Based Accountability"
+  ],
+  "trust_boundaries": [
+    {
+      "boundary_id": "TB-01",
+      "name": "Consumer Principal & Device Zone",
+      "trust_level": "PRINCIPAL_TRUSTED_ENDPOINT",
+      "actors": [
+        "ACT-01"
+      ],
+      "description": "Human principal's web browser, mobile app, hardware/platform WebAuthn authenticator, and accessible non-smartphone SCA channel. Sole origin of sovereign intent, DCM signing, explicit approvals, and emergency kill-switch."
+    },
+    {
+      "boundary_id": "TB-02",
+      "name": "Untrusted Reasoning & External Model Zone",
+      "trust_level": "UNTRUSTED_PROBABILISTIC",
+      "actors": [
+        "ACT-07",
+        "ACT-08"
+      ],
+      "description": "Consumer-agent LLM orchestration runtime, tool-calling loop, and external/local foundation model providers. Treated strictly as untrusted for financial authority, credential access, and policy enforcement due to indirect prompt injection and hallucination risk."
+    },
+    {
+      "boundary_id": "TB-03",
+      "name": "Deterministic Commerce Authority & Policy Enclave",
+      "trust_level": "HIGH_ASSURANCE_DETERMINISTIC",
+      "actors": [
+        "ACT-07",
+        "ACT-09"
+      ],
+      "description": "Isolated deterministic services enforcing identity/four-way consent, DCM validation, atomic aggregate budgets, policy-as-code (OPA), risk/anomaly checks, adaptive human escalation, context redaction, checkout orchestration, double-entry ledger, and ADEF evidence hashing."
+    },
+    {
+      "boundary_id": "TB-04",
+      "name": "Merchant & Marketplace Zone",
+      "trust_level": "SEMI_TRUSTED_EXTERNAL_COUNTERPARTY",
+      "actors": [
+        "ACT-02",
+        "ACT-03"
+      ],
+      "description": "External merchant and marketplace storefronts, PIM/GS1 catalogues, pricing/negotiation agents, OMS, and inventory services. Untrusted free-text content is quarantined from agent instructions; merchant identity and offers must be cryptographically verified."
+    },
+    {
+      "boundary_id": "TB-05",
+      "name": "Multi-Rail Payment & Financial Clearing Zone",
+      "trust_level": "REGULATED_FINANCIAL_INFRASTRUCTURE",
+      "actors": [
+        "ACT-04",
+        "ACT-05",
+        "ACT-06"
+      ],
+      "description": "PCI-scoped Token Vault, multi-rail Payment Orchestrator, PSPs, Card Networks (EMV/3DS), Instant A2A/Open Banking rails (ISO 20022/VRP/UPI), and Mobile Money operators. Raw PANs and payment credentials never exit TB-05 into TB-02."
+    },
+    {
+      "boundary_id": "TB-06",
+      "name": "Fulfilment, Dispute & Regulatory Oversight Zone",
+      "trust_level": "EXTERNAL_OPERATIONAL_AND_GOVERNANCE",
+      "actors": [
+        "ACT-10",
+        "ACT-11"
+      ],
+      "description": "Carriers/3PL fulfilment Proof-of-Delivery providers, human dispute adjudicators, ADR/ombudsmen, and supervisory audit interfaces."
+    }
+  ],
+  "components": [
+    {
+      "component_id": "ACRA-C01",
+      "name": "Consumer Web & Mobile Reference Clients",
+      "trust_boundary": "TB-01",
+      "execution_type": "DETERMINISTIC_UI",
+      "platform_path": "platform/consumer;platform/mobile",
+      "tech_baseline": "React/Next.js (Web) & Kotlin/Jetpack Compose (Mobile); WCAG 2.2 AA",
+      "responsibilities": "Natural-language intent entry, DCM authoring/signing, complete bound offer-snapshot review (`offer_hash`), explicit approval/SCA handoff, always-visible Emergency Suspend/Revoke kill-switch, activity/evidence history, and dispute submission.",
+      "conventional_functions": [
+        "CF02",
+        "CF08",
+        "CF09",
+        "CF20",
+        "CF22",
+        "CF23",
+        "CF24"
+      ],
+      "models": [
+        "M05",
+        "M11",
+        "M23"
+      ],
+      "reg_controls": [
+        "REG-01",
+        "REG-02",
+        "REG-07",
+        "REG-08",
+        "REG-18"
+      ],
+      "scenarios": [
+        "S01",
+        "S02",
+        "S03",
+        "S08",
+        "S17",
+        "S24",
+        "S25"
+      ],
+      "failure_mode": "Client offline or cross-device approval unreachable -> in-flight escalated checkouts fail closed and expire safely without charging."
+    },
+    {
+      "component_id": "ACRA-C02",
+      "name": "Commerce Agent Runtime & Sandboxed Tool Router",
+      "trust_boundary": "TB-02",
+      "execution_type": "PROBABILISTIC_ORCHESTRATOR",
+      "platform_path": "platform/agents",
+      "tech_baseline": "Python 3.12 async runtime; MCP/A2A client adapters; strict read vs propose tool allowlist",
+      "responsibilities": "Interprets user intent (`M01`), queries read-only structured merchant catalogues, ranks/compares candidates (`M02`, `M12`), conducts bounded negotiation proposals (`M10`), and submits typed action proposals to TB-03. Holds ZERO payment credentials and ZERO direct commit authority.",
+      "conventional_functions": [
+        "CF01",
+        "CF02",
+        "CF05",
+        "CF06",
+        "CF07",
+        "CF08",
+        "CF23"
+      ],
+      "models": [
+        "M01",
+        "M02",
+        "M10",
+        "M12"
+      ],
+      "reg_controls": [
+        "REG-10",
+        "REG-13",
+        "REG-14",
+        "REG-15"
+      ],
+      "scenarios": [
+        "S02",
+        "S03",
+        "S04",
+        "S07",
+        "S13",
+        "S15",
+        "S23",
+        "S28"
+      ],
+      "failure_mode": "Prompt injection, hallucination, or runaway loop -> blocked at TB-03 Policy/Mandate/Anomaly gates (`M04`, `M08`); agent token auto-suspended."
+    },
+    {
+      "component_id": "ACRA-C03",
+      "name": "Context Redaction & Privacy Minimisation Gateway",
+      "trust_boundary": "TB-03",
+      "execution_type": "DETERMINISTIC_SERVICE",
+      "platform_path": "platform/shared",
+      "tech_baseline": "Python/FastAPI proxy + deterministic field-sensitivity redactor (`M24`)",
+      "responsibilities": "Mediates every outbound prompt from TB-02 to external LLM providers and merchant endpoints; strips raw PANs, PINs, IBANs, and unconsented PII; substitutes opaque surrogate tokens (`pm_ref_xxxx`); enforces GDPR purpose/residency budgets (`PBD-01`\u2013`PBD-04`).",
+      "conventional_functions": [
+        "CF05",
+        "CF09",
+        "CF23",
+        "CF26"
+      ],
+      "models": [
+        "M24"
+      ],
+      "reg_controls": [
+        "REG-16",
+        "REG-23"
+      ],
+      "scenarios": [
+        "S02",
+        "S13",
+        "S22"
+      ],
+      "failure_mode": "Gateway unavailable -> fail-closed block on all outbound external LLM calls (fallback to local deterministic search/checkout)."
+    },
+    {
+      "component_id": "ACRA-C04",
+      "name": "Model Provider Adapter & Deterministic Mock Router",
+      "trust_boundary": "TB-02",
+      "execution_type": "ADAPTER_LAYER",
+      "platform_path": "platform/agents",
+      "tech_baseline": "Provider-neutral Python interface (`M13`) with deterministic offline mock adapter & optional hosted/local adapters",
+      "responsibilities": "Decouples commerce workflows from any single LLM vendor (`Principle 5.7`, `DORA` exit portability); routes by latency, cost, residency, and drift health; supplies deterministic reproducible mock responses for CI/labs (`DEC-007`).",
+      "conventional_functions": [
+        "CF02",
+        "CF05",
+        "CF06",
+        "CF23",
+        "CF27"
+      ],
+      "models": [
+        "M13"
+      ],
+      "reg_controls": [
+        "REG-21",
+        "REG-23"
+      ],
+      "scenarios": [
+        "S15",
+        "S16",
+        "S23"
+      ],
+      "failure_mode": "Primary LLM provider outage (`S16`) -> circuit breaker trips; switches to secondary resident adapter or degrades gracefully to deterministic human checkout (`L0`)."
+    },
+    {
+      "component_id": "ACRA-C05",
+      "name": "Identity, Authentication & Four-Way Consent Service (IAM)",
+      "trust_boundary": "TB-03",
+      "execution_type": "DETERMINISTIC_SERVICE",
+      "platform_path": "platform/shared",
+      "tech_baseline": "OIDC/OAuth 2.0 (`RFC 6749/8693/9396/9449 DPoP`), FIDO2/WebAuthn, W3C VC/DID verifier",
+      "responsibilities": "Manages principal authentication, registered agent identities (`act` chains + DPoP sender-constrained tokens), merchant cryptographic identity verification (`Visa TAP` / signed Agent Cards / VCs), and strictly separated Data-Processing Consent receipts.",
+      "conventional_functions": [
+        "CF04",
+        "CF10",
+        "CF26"
+      ],
+      "models": [
+        "M03",
+        "M04"
+      ],
+      "reg_controls": [
+        "REG-02",
+        "REG-04",
+        "REG-07",
+        "REG-16"
+      ],
+      "scenarios": [
+        "S09",
+        "S14",
+        "S25"
+      ],
+      "failure_mode": "IAM/verification outage -> fail-closed rejection of all unverified principals, agents, and merchants (`CF10`)."
+    },
+    {
+      "component_id": "ACRA-C06",
+      "name": "Delegated Commerce Mandate (DCM) & Atomic Budget Service",
+      "trust_boundary": "TB-03",
+      "execution_type": "DETERMINISTIC_SERVICE",
+      "platform_path": "platform/shared",
+      "tech_baseline": "FastAPI + PostgreSQL (`SERIALIZABLE` / row-locked budget ledger) + Redis synchronous revocation cache",
+      "responsibilities": "Mints, validates, suspends, and revokes canonical signed DCMs; enforces per-transaction and concurrent aggregate spending limits atomically (`S05`, `S06`); tracks independent `remedy_authority`; propagates instant revocation (`S09`, `S17`).",
+      "conventional_functions": [
+        "CF08",
+        "CF09",
+        "CF11",
+        "CF20",
+        "CF21",
+        "CF24"
+      ],
+      "models": [
+        "M04",
+        "M09"
+      ],
+      "reg_controls": [
+        "REG-03",
+        "REG-05",
+        "REG-08",
+        "REG-16"
+      ],
+      "scenarios": [
+        "S04",
+        "S05",
+        "S06",
+        "S09",
+        "S17",
+        "S26"
+      ],
+      "failure_mode": "Revocation store or PostgreSQL unreachable -> fail-closed rejection of every autonomous execution; zero speculative spend allowed."
+    },
+    {
+      "component_id": "ACRA-C07",
+      "name": "Deterministic Policy Engine (Policy-as-Code)",
+      "trust_boundary": "TB-03",
+      "execution_type": "DETERMINISTIC_SERVICE",
+      "platform_path": "policies;platform/shared",
+      "tech_baseline": "Open Policy Agent (OPA/Rego) or embedded deterministic rule evaluator with immutable policy version hashing",
+      "responsibilities": "Evaluates hard statutory, jurisdictional (`REG-01`\u2013`REG-24`), sanctions (`CF26`), merchant-allowlist, product-category, recurring-default-deny, and offer-hash integrity rules before any checkout, payment, or refund executes.",
+      "conventional_functions": [
+        "CF04",
+        "CF07",
+        "CF09",
+        "CF11",
+        "CF21",
+        "CF24",
+        "CF26"
+      ],
+      "models": [
+        "M04"
+      ],
+      "reg_controls": [
+        "REG-01",
+        "REG-05",
+        "REG-19",
+        "REG-20",
+        "REG-22"
+      ],
+      "scenarios": [
+        "S05",
+        "S09",
+        "S13",
+        "S22",
+        "S26",
+        "S27"
+      ],
+      "failure_mode": "Policy engine timeout or error -> strictly fail-closed (`DENY_POLICY_UNAVAILABLE`); never fails open (`H-ETH-08`)."
+    },
+    {
+      "component_id": "ACRA-C08",
+      "name": "Transaction Risk & Agent Behavioural Anomaly Engine",
+      "trust_boundary": "TB-03",
+      "execution_type": "CALIBRATED_STATISTICAL_AND_RULES",
+      "platform_path": "platform/shared",
+      "tech_baseline": "Deterministic velocity/blocklist rules + calibrated scikit-learn risk (`M07`), merchant trust (`M03`), and tool-sequence anomaly (`M08`) models",
+      "responsibilities": "Scores transaction fraud risk (`M07`), updates merchant reliability (`M03`), detects runaway/prompt-injected agent tool sequences (`M08`), and triggers automatic agent suspension (`AIF-09`) or step-up escalation (`AIF-02`).",
+      "conventional_functions": [
+        "CF04",
+        "CF16",
+        "CF27"
+      ],
+      "models": [
+        "M03",
+        "M07",
+        "M08"
+      ],
+      "reg_controls": [
+        "REG-06",
+        "REG-13",
+        "REG-19"
+      ],
+      "scenarios": [
+        "S10",
+        "S13",
+        "S14",
+        "S30"
+      ],
+      "failure_mode": "ML scoring timeout -> falls back deterministically to conservative hard velocity rules + mandatory HITL step-up above low threshold."
+    },
+    {
+      "component_id": "ACRA-C09",
+      "name": "Adaptive Human Approval & Oversight Service",
+      "trust_boundary": "TB-03",
+      "execution_type": "DETERMINISTIC_AND_CALIBRATED",
+      "platform_path": "platform/shared",
+      "tech_baseline": "FastAPI approval state machine (`M05`, `M11`, `M23`) + WebAuthn/cross-device push notifications",
+      "responsibilities": "Evaluates all 11 adaptive intervention factors (`AIF-01`\u2013`AIF-11`), applies deterministic vulnerability guardrails (`M23`), budgets approval frequency against fatigue (`S24`), binds approvals strictly to `offer_hash` (`S27`), and tracks override-rate/latency metrics (`IMDA MGF v1.5`).",
+      "conventional_functions": [
+        "CF08",
+        "CF09",
+        "CF20",
+        "CF22",
+        "CF24"
+      ],
+      "models": [
+        "M05",
+        "M11",
+        "M23"
+      ],
+      "reg_controls": [
+        "REG-01",
+        "REG-07",
+        "REG-13",
+        "REG-17",
+        "REG-18"
+      ],
+      "scenarios": [
+        "S03",
+        "S08",
+        "S17",
+        "S24",
+        "S25",
+        "S27"
+      ],
+      "failure_mode": "Approval timeout or user non-response -> pending checkout expires safely without payment execution; budget reservation released atomically."
+    },
+    {
+      "component_id": "ACRA-C10",
+      "name": "Deterministic Transaction & Checkout Orchestrator + Double-Entry Ledger",
+      "trust_boundary": "TB-03",
+      "execution_type": "DETERMINISTIC_SERVICE",
+      "platform_path": "platform/shared",
+      "tech_baseline": "FastAPI + PostgreSQL ACID double-entry ledger + idempotency store",
+      "responsibilities": "Executes the authoritative finite-state machine for checkout, atomic budget reservation, payment initiation, timeout reconciliation (`S11`), capture/void mutual exclusion, compensating refunds (`S19`), and merchant\u2013PSP reconciliation (`S29`).",
+      "conventional_functions": [
+        "CF09",
+        "CF11",
+        "CF13",
+        "CF15",
+        "CF17",
+        "CF21"
+      ],
+      "models": [
+        "M04",
+        "M16"
+      ],
+      "reg_controls": [
+        "REG-05",
+        "REG-09",
+        "REG-21"
+      ],
+      "scenarios": [
+        "S04",
+        "S05",
+        "S06",
+        "S10",
+        "S11",
+        "S12",
+        "S17",
+        "S19",
+        "S29",
+        "S30"
+      ],
+      "failure_mode": "Crash or network partition mid-payment -> idempotency keys prevent duplicates (`S10`); uncertain transitions enter `PENDING_UNCERTAIN` for deterministic status polling & reconciliation (`S11`, `S29`)."
+    },
+    {
+      "component_id": "ACRA-C11",
+      "name": "Protocol Adapter & Capability Negotiation Layer",
+      "trust_boundary": "TB-03",
+      "execution_type": "ADAPTER_LAYER",
+      "platform_path": "platform/shared;architecture/protocols",
+      "tech_baseline": "Typed OpenAPI 3.1 adapters mapping external ACP / UCP / AP2 v0.2 / MCP / A2A v1.0 / OAuth RAR payloads to canonical internal DCM & Offer schemas",
+      "responsibilities": "Shields internal commerce invariants from external protocol churn (`RSK-002`); negotiates supported capabilities; strictly quarantines untrusted external merchant payloads before passing sanitised structures to TB-02.",
+      "conventional_functions": [
+        "CF02",
+        "CF06",
+        "CF08",
+        "CF09",
+        "CF11"
+      ],
+      "models": [
+        "M04"
+      ],
+      "reg_controls": [
+        "REG-03",
+        "REG-15",
+        "REG-21"
+      ],
+      "scenarios": [
+        "S04",
+        "S07",
+        "S12",
+        "S13",
+        "S14"
+      ],
+      "failure_mode": "Unsupported or malformed external protocol payload -> deterministic schema rejection with structured error; never falls back to unverified raw text."
+    },
+    {
+      "component_id": "ACRA-C12",
+      "name": "Merchant Services (PIM/GS1, Pricing, Negotiation, OMS, Inventory, Fulfilment)",
+      "trust_boundary": "TB-04",
+      "execution_type": "HYBRID_DETERMINISTIC_CORE",
+      "platform_path": "platform/merchant",
+      "tech_baseline": "FastAPI merchant reference services + PostgreSQL atomic inventory + signed Offer Quote service",
+      "responsibilities": "Hosts verified merchant identity credentials, GS1-structured product catalogues (`CF03`), deterministic pricing/tax/margin-floor engine (`CF07`), bounded merchant negotiation agent (`M10`), atomic inventory (`CF18`), OMS (`CF17`), fulfilment/PoD webhooks (`CF19`), returns (`CF20`), and dispute evidence exchange.",
+      "conventional_functions": [
+        "CF03",
+        "CF04",
+        "CF07",
+        "CF17",
+        "CF18",
+        "CF19",
+        "CF20",
+        "CF24",
+        "CF25"
+      ],
+      "models": [
+        "M10",
+        "M17",
+        "M21"
+      ],
+      "reg_controls": [
+        "REG-01",
+        "REG-08",
+        "REG-10",
+        "REG-11",
+        "REG-15"
+      ],
+      "scenarios": [
+        "S01",
+        "S07",
+        "S08",
+        "S14",
+        "S18",
+        "S26",
+        "S27",
+        "S28"
+      ],
+      "failure_mode": "Merchant API timeout or offer price change after quote -> expired/mismatched `offer_hash` rejected deterministically (`S27`); delayed fulfilment triggers `S18` SLA alert."
+    },
+    {
+      "component_id": "ACRA-C13",
+      "name": "Multi-Rail PSP Services & PCI Token Vault",
+      "trust_boundary": "TB-05",
+      "execution_type": "DETERMINISTIC_SERVICE",
+      "platform_path": "platform/psp",
+      "tech_baseline": "FastAPI Card + Instant A2A (ISO 20022/VRP/UPI) + Mobile-Money simulators + constrained payment router (`M06`)",
+      "responsibilities": "Isolates raw payment credentials inside Token Vault (EMV/SPT surrogates); routes payments across Card, Instant A2A, and Mobile Money respecting distinct auth/capture/settlement/reversibility semantics (`M06`, `M18`); executes settlement, reconciliation files (`camt.054`), refunds, and scheme dispute exchange.",
+      "conventional_functions": [
+        "CF11",
+        "CF12",
+        "CF13",
+        "CF14",
+        "CF15",
+        "CF16",
+        "CF21"
+      ],
+      "models": [
+        "M06",
+        "M07",
+        "M18"
+      ],
+      "reg_controls": [
+        "REG-05",
+        "REG-06",
+        "REG-07",
+        "REG-09",
+        "REG-19",
+        "REG-20"
+      ],
+      "scenarios": [
+        "S04",
+        "S10",
+        "S11",
+        "S12",
+        "S19",
+        "S25",
+        "S29"
+      ],
+      "failure_mode": "Primary rail decline or timeout -> polls status for uncertain outcome (`S11`) before any permitted alternative routing (`S12`); never double-charges across rails."
+    },
+    {
+      "component_id": "ACRA-C14",
+      "name": "ADEF Evidence Store & Human-Adjudicated Dispute Service",
+      "trust_boundary": "TB-03",
+      "execution_type": "DETERMINISTIC_AND_ADVISORY",
+      "platform_path": "disputes;platform/shared",
+      "tech_baseline": "Append-only hash-chained PostgreSQL evidence ledger + advisory classification (`M14`, `M15`, `M16`) + human adjudicator UI",
+      "responsibilities": "Records tamper-evident observable evidence bundles (intent, signed DCM, `offer_hash`, policy/model versions, approvals, PSP receipts, carrier PoD \u2014 zero private CoT); verifies bundle integrity; classifies disputes advisory-only; enforces mandatory human adjudication & appeal paths (`H-ETH-02`).",
+      "conventional_functions": [
+        "CF20",
+        "CF21",
+        "CF22"
+      ],
+      "models": [
+        "M14",
+        "M15",
+        "M16"
+      ],
+      "reg_controls": [
+        "REG-04",
+        "REG-06",
+        "REG-09",
+        "REG-12",
+        "REG-17",
+        "REG-24"
+      ],
+      "scenarios": [
+        "S18",
+        "S19",
+        "S20",
+        "S21",
+        "S26",
+        "S27",
+        "S29"
+      ],
+      "failure_mode": "Evidence service unavailable -> financially consequential commits halt fail-closed (`Principle 5.8`); missing historical evidence explicitly flagged (`S21`) for human adjudication."
+    },
+    {
+      "component_id": "ACRA-C15",
+      "name": "OpenTelemetry Observability, Audit & Fail-Closed Control Plane",
+      "trust_boundary": "TB-03",
+      "execution_type": "DETERMINISTIC_INFRASTRUCTURE",
+      "platform_path": "observability",
+      "tech_baseline": "OpenTelemetry SDK/Collector (CNCF Graduated 2026) + Prometheus + Grafana + immutable audit sink",
+      "responsibilities": "Captures distributed traces & SLIs/SLOs across agent, tool, LLM latency/cost/drift, mandate, policy, approval override rates, payment, reconciliation, and security events; triggers fail-closed circuit breakers and incident runbooks (`S30`).",
+      "conventional_functions": [
+        "CF26",
+        "CF27"
+      ],
+      "models": [
+        "M08",
+        "M13",
+        "M20"
+      ],
+      "reg_controls": [
+        "REG-13",
+        "REG-21"
+      ],
+      "scenarios": [
+        "S11",
+        "S16",
+        "S24",
+        "S29",
+        "S30"
+      ],
+      "failure_mode": "Collector lag -> local synchronous audit buffer preserves mandatory financial audit events without blocking fail-closed safety triggers."
+    }
+  ]
+}

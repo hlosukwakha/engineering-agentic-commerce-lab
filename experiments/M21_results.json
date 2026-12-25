@@ -1,0 +1,37 @@
+{
+  "model_id": "M21",
+  "title": "Merchant exposure fairness (Gini / HHI / SMB Visibility)",
+  "seed": 42,
+  "merchants_n": 50,
+  "baseline_closed_gatekeeper": {
+    "gini_concentration": 0.5847,
+    "hhi_concentration": 0.0496,
+    "top5_merchant_share": 0.326,
+    "smb_impression_share": 0.1555,
+    "smb_population_share": 0.6,
+    "smb_parity_ratio": 0.2592,
+    "new_entrant_discovery_rate": 1.0
+  },
+  "comparison_unfair_agent_scraping": {
+    "gini_concentration": 0.4385,
+    "hhi_concentration": 0.0345,
+    "top5_merchant_share": 0.2625,
+    "smb_impression_share": 0.3005,
+    "smb_population_share": 0.6,
+    "smb_parity_ratio": 0.5008,
+    "new_entrant_discovery_rate": 1.0
+  },
+  "candidate_open_protocol_acra": {
+    "gini_concentration": 0.1429,
+    "hhi_concentration": 0.0215,
+    "top5_merchant_share": 0.1305,
+    "smb_impression_share": 0.5975,
+    "smb_population_share": 0.6,
+    "smb_parity_ratio": 0.9958,
+    "new_entrant_discovery_rate": 1.0
+  },
+  "total_ms": 151.191,
+  "negative_or_tradeoff_finding": "Open-protocol ACRA with M12 exposure-parity re-ranking reduces merchant Gini concentration and lifts SMB parity ratio toward 1.0 while keeping unverified merchants suppressed, but requires subsidised GS1/MCP catalogue onboarding so low-tech SMBs can participate.",
+  "ecosystem_config": "medium",
+  "ecosystem_sha256": "f544f9a0b73fed6656e636d6b94f46ff3ee3168426d8d213a5f1c5274fa8fd72"
+}

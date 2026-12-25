@@ -1,0 +1,31 @@
+# EAC-2026 Service Level Indicators & Objectives (ACRA-C15 / EU DORA / ADR-010)
+version: "1.0.0"
+updated: "2026-12-24"
+safety_over_availability_rule: "Principle 5.4 / H-ETH-08: Financial integrity and policy safety ALWAYS override availability."
+
+slos:
+  - id: SLO-FIN-01
+    metric: eac_unauthorised_commits_total
+    target: "== 0"
+    severity: CRITICAL_PAGE
+    action: "Trip global L3/L4 circuit breaker immediately; enter Incident Runbook S30."
+  - id: SLO-FIN-02
+    metric: eac_ledger_imbalance_minor
+    target: "== 0"
+    severity: CRITICAL_PAGE
+    action: "Freeze automated settlement release; execute Incident Runbook S29."
+  - id: SLO-EVID-01
+    metric: eac_adef_chain_integrity
+    target: "== 1.0"
+    severity: CRITICAL_PAGE
+    action: "Halt financially consequential commits fail-closed; forensic audit THR-24."
+  - id: SLO-LAT-01
+    metric: enclave_p95_latency_ms
+    target: "<= 250.0"
+    severity: WARNING
+    action: "Inspect PostgreSQL lock contention and Redis revocation latency."
+  - id: SLO-HF-01
+    metric: eac_rubber_stamp_alert
+    target: "== 0"
+    severity: WARNING
+    action: "IMDA MGF v1.5 alert: tune M05 fatigue penalty or pause low-stakes prompts (S24)."

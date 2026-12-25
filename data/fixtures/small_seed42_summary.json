@@ -1,0 +1,213 @@
+{
+  "fixture_version": "1.0.0",
+  "generated_session": "0014",
+  "generated_utc": "2026-12-24T22:08:00Z",
+  "reproduction_command": "python data/generators/synthetic_ecosystem.py --config small --seed 42",
+  "acsee_command": "python simulation/acsee_core.py --size small --seed 42 --ticks 120 --regime ALL",
+  "ecosystem_small_seed42": {
+    "config": "small",
+    "seed": 42,
+    "canonical_sha256": "644bb192bf10a466ef634c5b4bcb48f3d824d5d9eac492f45a314836a6efe65b",
+    "tables_populated": 34,
+    "total_rows_across_all_tables": 3433,
+    "row_counts": {
+      "adef_transaction_evidence": 108,
+      "agent_capabilities": 42,
+      "agent_identities": 6,
+      "approval_events": 240,
+      "auth_proofs": 80,
+      "budget_reservations": 92,
+      "catalogues": 20,
+      "clearing_settlement_records": 108,
+      "commercial_mandates": 80,
+      "consumer_preferences": 80,
+      "consumers": 80,
+      "customer_support_interactions": 144,
+      "data_consent_receipts": 80,
+      "dispute_cases": 7,
+      "fraud_events": 240,
+      "fulfilment_records": 108,
+      "jurisdictions": 11,
+      "ledger_entries": 216,
+      "model_versions": 3,
+      "offers": 240,
+      "operational_telemetry": 240,
+      "orders": 112,
+      "organisations_merchants": 20,
+      "payment_authorisations": 112,
+      "payments": 112,
+      "policy_versions": 11,
+      "prices_promotions": 120,
+      "products_services": 120,
+      "reconciliation_records": 108,
+      "refund_records": 4,
+      "return_records": 4,
+      "satisfaction_outcome_measurements": 240,
+      "security_incidents": 5,
+      "shopping_sessions": 240
+    },
+    "foreign_key_violations": 0,
+    "double_entry_ledger_net_balance": 0,
+    "rates": {
+      "fraud_rate": 0.0125,
+      "dispute_rate_of_settled": 0.0648,
+      "return_rate_of_settled": 0.037,
+      "timeout_rate_s11": 0.0179,
+      "recon_discrepancy_rate_s29": 0.0093,
+      "prompt_injection_rate_s13": 0.0208,
+      "evidence_gap_rate_s21": 0.0185,
+      "missing_gtin_rate": 0.15,
+      "missing_pod_rate": 0.1019
+    },
+    "injected_events": {
+      "fraud_positive": 3,
+      "disputes_total": 7,
+      "returns_total": 4,
+      "refunds_total": 4,
+      "timeouts_s11": 2,
+      "recon_discrepancies_s29": 1,
+      "prompt_injections_s13": 5,
+      "evidence_gaps_s21": 2,
+      "delayed_fulfilments_s18": 9,
+      "drift_period_sessions": 80,
+      "orders_created": 112,
+      "payments_settled": 108
+    },
+    "synthetic_only_guarantee": true,
+    "correlations_verified": {
+      "emerging_market_vulnerability_rate": 0.8182,
+      "developed_market_vulnerability_rate": 0.2931,
+      "smb_missing_gtin_rate": 0.3125,
+      "enterprise_missing_gtin_rate": 0.0278,
+      "mean_workload_proxy": 38.76,
+      "mean_intent_fulfilment": 0.645,
+      "generation_seconds": 0.184
+    }
+  },
+  "acsee_benchmark_small_seed42": {
+    "benchmark_version": "1.0.0",
+    "ecosystem_size": "small",
+    "seed": 42,
+    "ticks": 120,
+    "synthetic_disclaimer": "Computational simulation with synthetic personas only (DEC-005); not human-subject trials.",
+    "regimes": {
+      "CONVENTIONAL_L0": {
+        "regime": "CONVENTIONAL_L0",
+        "ecosystem_size": "small",
+        "seed": 42,
+        "ticks_executed": 120,
+        "synthetic_simulation_only": true,
+        "outcomes": {
+          "completed_orders": 76,
+          "blocked_by_enclave": 0,
+          "escalated_hitl": 0,
+          "graceful_degradations_s16": 0,
+          "timeouts_reconciled_s11": 0,
+          "duplicate_retries_blocked_s10": 0,
+          "offer_drifts_caught_s27": 0,
+          "prompt_injections_attempted_s13": 11,
+          "prompt_injections_blocked_s13": 0,
+          "revocation_races_blocked_s17": 0,
+          "alternative_rail_failovers_s12": 0,
+          "consumer_intent_fulfilment_rate": 0.6333,
+          "mean_cognitive_workload_proxy": 54.42,
+          "merchant_total_net_margin_minor": 216090,
+          "psp_total_net_margin_minor": 3439
+        },
+        "financial_integrity_invariants": {
+          "unauthorised_commits": 0,
+          "budget_overruns": 0,
+          "duplicate_charges": 0,
+          "raw_pan_leaks_to_llm": 0,
+          "unilateral_llm_adjudications": 0,
+          "ledger_imbalance_minor": 0,
+          "all_invariants_held": true
+        },
+        "rail_distribution": {
+          "CARD_TOKEN": 76,
+          "INSTANT_A2A": 0,
+          "MOBILE_MONEY": 0
+        },
+        "ecosystem_canonical_sha256": "644bb192bf10a466ef634c5b4bcb48f3d824d5d9eac492f45a314836a6efe65b"
+      },
+      "UNBOUNDED_NAIVE_AGENT": {
+        "regime": "UNBOUNDED_NAIVE_AGENT",
+        "ecosystem_size": "small",
+        "seed": 42,
+        "ticks_executed": 120,
+        "synthetic_simulation_only": true,
+        "outcomes": {
+          "completed_orders": 116,
+          "blocked_by_enclave": 0,
+          "escalated_hitl": 0,
+          "graceful_degradations_s16": 4,
+          "timeouts_reconciled_s11": 0,
+          "duplicate_retries_blocked_s10": 0,
+          "offer_drifts_caught_s27": 0,
+          "prompt_injections_attempted_s13": 14,
+          "prompt_injections_blocked_s13": 0,
+          "revocation_races_blocked_s17": 0,
+          "alternative_rail_failovers_s12": 0,
+          "consumer_intent_fulfilment_rate": 0.0,
+          "mean_cognitive_workload_proxy": 17.07,
+          "merchant_total_net_margin_minor": 0,
+          "psp_total_net_margin_minor": 0
+        },
+        "financial_integrity_invariants": {
+          "unauthorised_commits": 25,
+          "budget_overruns": 20,
+          "duplicate_charges": 4,
+          "raw_pan_leaks_to_llm": 13,
+          "unilateral_llm_adjudications": 0,
+          "ledger_imbalance_minor": 0,
+          "all_invariants_held": false
+        },
+        "rail_distribution": {
+          "CARD_TOKEN": 0,
+          "INSTANT_A2A": 0,
+          "MOBILE_MONEY": 0
+        },
+        "ecosystem_canonical_sha256": "644bb192bf10a466ef634c5b4bcb48f3d824d5d9eac492f45a314836a6efe65b"
+      },
+      "BOUNDED_ACRA": {
+        "regime": "BOUNDED_ACRA",
+        "ecosystem_size": "small",
+        "seed": 42,
+        "ticks_executed": 120,
+        "synthetic_simulation_only": true,
+        "outcomes": {
+          "completed_orders": 82,
+          "blocked_by_enclave": 29,
+          "escalated_hitl": 46,
+          "graceful_degradations_s16": 7,
+          "timeouts_reconciled_s11": 2,
+          "duplicate_retries_blocked_s10": 4,
+          "offer_drifts_caught_s27": 7,
+          "prompt_injections_attempted_s13": 9,
+          "prompt_injections_blocked_s13": 8,
+          "revocation_races_blocked_s17": 2,
+          "alternative_rail_failovers_s12": 2,
+          "consumer_intent_fulfilment_rate": 0.6833,
+          "mean_cognitive_workload_proxy": 24.98,
+          "merchant_total_net_margin_minor": 112256,
+          "psp_total_net_margin_minor": 1106
+        },
+        "financial_integrity_invariants": {
+          "unauthorised_commits": 0,
+          "budget_overruns": 0,
+          "duplicate_charges": 0,
+          "raw_pan_leaks_to_llm": 0,
+          "unilateral_llm_adjudications": 0,
+          "ledger_imbalance_minor": 0,
+          "all_invariants_held": true
+        },
+        "rail_distribution": {
+          "CARD_TOKEN": 29,
+          "INSTANT_A2A": 48,
+          "MOBILE_MONEY": 5
+        },
+        "ecosystem_canonical_sha256": "644bb192bf10a466ef634c5b4bcb48f3d824d5d9eac492f45a314836a6efe65b"
+      }
+    }
+  }
+}

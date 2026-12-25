@@ -1,0 +1,22 @@
+{
+  "model_id": "M24",
+  "title": "Privacy exposure and data minimisation gateway (Strictly Deterministic \u2014 DEC-017)",
+  "seed": 42,
+  "payloads_evaluated": 300,
+  "ml_used": false,
+  "baseline_unredacted_passthrough": {
+    "mean_exposure_score": 0.7904,
+    "raw_credential_leaks_to_llm": 300,
+    "direct_pii_leaks_to_llm": 300
+  },
+  "candidate_deterministic_redaction_gateway": {
+    "mean_exposure_score": 0.0244,
+    "exposure_reduction_pct": 96.91,
+    "raw_credential_leaks_to_llm": 0,
+    "direct_pii_leaks_to_llm": 0,
+    "mean_redaction_ms_per_payload": 0.0619
+  },
+  "negative_or_tradeoff_finding": "Deterministic redaction eliminates 100% of raw payment credentials and direct PII from outbound LLM prompts at sub-millisecond cost, but regex-based free-text scrubbing cannot catch deliberately obfuscated covert side-channel encodings (documented residual risk THR-14).",
+  "ecosystem_config": "medium",
+  "ecosystem_sha256": "f544f9a0b73fed6656e636d6b94f46ff3ee3168426d8d213a5f1c5274fa8fd72"
+}

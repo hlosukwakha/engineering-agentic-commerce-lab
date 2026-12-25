@@ -1,0 +1,56 @@
+{
+  "model_id": "M07",
+  "title": "Agent transaction risk",
+  "seed": 42,
+  "temporal_split": {
+    "train_days": [
+      0,
+      55
+    ],
+    "test_drift_days": [
+      56,
+      84
+    ],
+    "train_n": 797,
+    "train_fraud_positives": 23,
+    "test_n": 288,
+    "test_fraud_positives": 9,
+    "strict_zero_temporal_leakage": true
+  },
+  "baseline_deterministic_rules": {
+    "roc_auc": 0.6768,
+    "pr_auc": 0.1868,
+    "brier_score": 0.0376,
+    "ece": 0.0638,
+    "false_decline_rate_at_70pct_recall": 1.0,
+    "inference_ms": 0.3005
+  },
+  "candidate_calibrated_logistic": {
+    "roc_auc": 0.642,
+    "pr_auc": 0.1634,
+    "brier_score": 0.0288,
+    "ece": 0.0113,
+    "false_decline_rate_at_70pct_recall": 0.6523,
+    "inference_ms": 45.992,
+    "in_dist_train_pr_auc": 0.128
+  },
+  "candidate_monotonic_gbdt": {
+    "roc_auc": 0.7519,
+    "pr_auc": 0.1384,
+    "brier_score": 0.069,
+    "ece": 0.135,
+    "false_decline_rate_at_70pct_recall": 0.4373,
+    "inference_ms": 304.4164
+  },
+  "ablation_logistic_without_m03_trust": {
+    "roc_auc": 0.5106,
+    "pr_auc": 0.0579,
+    "brier_score": 0.0302,
+    "ece": 0.0028,
+    "false_decline_rate_at_70pct_recall": 0.6703,
+    "inference_ms": 36.7105
+  },
+  "negative_or_honest_finding": "Under strong class imbalance (~3% fraud) and 28-day post-drift evaluation with limited positive examples, the simpler calibrated L2 logistic regression delivers better probability calibration (lower Brier/ECE) and competitive or superior PR-AUC compared to GBDT, while removing M03 merchant trust degrades PR-AUC sharply.",
+  "ecosystem_config": "medium",
+  "ecosystem_sha256": "f544f9a0b73fed6656e636d6b94f46ff3ee3168426d8d213a5f1c5274fa8fd72"
+}

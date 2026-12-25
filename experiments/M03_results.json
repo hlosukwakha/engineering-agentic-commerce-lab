@@ -1,0 +1,33 @@
+{
+  "model_id": "M03",
+  "title": "Merchant trust assessment",
+  "seed": 42,
+  "merchants_n": 50,
+  "reliable_class_share": 0.92,
+  "baseline_rule_scorecard": {
+    "roc_auc": 0.9755,
+    "pr_auc": 0.9963,
+    "brier_score": 0.1138,
+    "ece": 0.281,
+    "total_inference_ms": 0.1381
+  },
+  "candidate_bayesian_beta_binomial": {
+    "roc_auc": 0.9701,
+    "pr_auc": 0.9972,
+    "brier_score": 0.0839,
+    "ece": 0.2212,
+    "total_inference_ms": 0.266,
+    "novel_merchants_flagged_aif05": 50,
+    "mean_ci95_width": 0.5403
+  },
+  "candidate_logistic_regression": {
+    "roc_auc": 0.9565,
+    "pr_auc": 0.996,
+    "brier_score": 0.0597,
+    "ece": 0.1491,
+    "total_inference_ms": 7.3615
+  },
+  "model_selection_verdict": "Bayesian Beta-Binomial selected as primary M03 formulation: matches or outperforms logistic regression with zero ML training variance on small merchant cohorts (N=50) while natively producing 95% credible intervals required by AIF-05 novel-merchant escalation (Section 13 simplicity-first discipline).",
+  "ecosystem_config": "medium",
+  "ecosystem_sha256": "f544f9a0b73fed6656e636d6b94f46ff3ee3168426d8d213a5f1c5274fa8fd72"
+}

@@ -1,0 +1,35 @@
+{
+  "model_id": "M11",
+  "title": "Consumer trust calibration",
+  "seed": 42,
+  "synthetic_personas_n": 150,
+  "trials_per_persona": 25,
+  "synthetic_only_caveat_dec005": true,
+  "baseline_static_overconfident_display": {
+    "mean_appropriate_reliance_rate": 0.5581,
+    "appropriate_reliance_ci95": [
+      0.5276,
+      0.5883
+    ],
+    "mean_misuse_rate": 0.1381,
+    "mean_disuse_rate": 0.3037,
+    "mean_reliance_brier": 0.221,
+    "mean_post_error_reliance_rate": 0.5214,
+    "total_ms": 9.184
+  },
+  "candidate_calibrated_uncertainty_display": {
+    "mean_appropriate_reliance_rate": 0.8307,
+    "appropriate_reliance_ci95": [
+      0.8203,
+      0.8388
+    ],
+    "mean_misuse_rate": 0.1163,
+    "mean_disuse_rate": 0.0531,
+    "mean_reliance_brier": 0.1384,
+    "mean_post_error_reliance_rate": 0.8148,
+    "total_ms": 9.666
+  },
+  "negative_or_tradeoff_finding": "Computational simulation only (DEC-005): calibrated uncertainty cues reduce both misuse (error following) and post-error algorithm aversion (disuse), but empirical human calibration slopes require the IRB-ready study protocol (research/human_factors/ETHICS_STUDY_PROTOCOL.md) before clinical/UX generalisation.",
+  "ecosystem_config": "medium",
+  "ecosystem_sha256": "f544f9a0b73fed6656e636d6b94f46ff3ee3168426d8d213a5f1c5274fa8fd72"
+}
